@@ -1,85 +1,66 @@
 # Fieldwork
 
-A frontend learning workspace with one job preparation guide. Its chapters contain the related templates and files. Daily tasks, chapter checklists, reading progress, the focus timer, and application records use the browser's `localStorage`.
+A job preparation guide you can work through, not just read. It has eleven short chapters on resumes, projects, applications and recruiters, in **English and Hinglish**, with a study plan and an application tracker beside them. It is free, needs no account, and keeps your notes in your own browser.
+
+**[Open Fieldwork](https://mohsinakh.github.io/fieldwork-learning-platform/)** · [Download the guide as a PDF](resources/files/job-ready-playbook.pdf)
+
+![The Fieldwork overview page](docs/overview.png)
+
+## What is inside
+
+- **The guide.** Eleven chapters with checklists that remember what you have done. You can search the text and switch language at any time.
+- **A chapter for freshers.** [Start here](https://mohsinakh.github.io/fieldwork-learning-platform/#booklet/fresher-actions) if you have no experience yet. It has introductions you can copy and a checklist for applying from your phone.
+- **Templates.** A resume checklist, a project case study, messages to recruiters and a phone application kit, each in the chapter where you need it.
+- **A study plan.** Daily tasks, your own tasks and a 25-minute focus timer.
+- **An application tracker.** Roles, notes and follow-up dates, with export to CSV.
+- **Dark and light themes.**
+
+![A chapter of the guide](docs/reader.png)
+
+## Your data
+
+Progress, tasks and applications are saved in your browser's `localStorage`. They are not sent to a server, and they do not follow you to another browser or device. **Clearing your browser data deletes them**, so export your applications if you want a backup.
+
+The page loads Google Tag Manager, which can collect visit statistics. The app does not pass your tasks, notes or applications to it.
+
+Fieldwork does not apply for jobs or send messages for you.
 
 ## Run it locally
 
-You need Node.js 18 or later to use the preview server. From this folder, run:
+You need Node.js 18 or later. There is nothing to install.
 
-```sh
-npm start
+```bash
+git clone https://github.com/mohsinakh/fieldwork-learning-platform.git
+cd fieldwork-learning-platform
+npm start          # http://localhost:4173
+npm run check      # checks the scripts, chapters, translations and files
 ```
 
-Open **http://localhost:4173**. On macOS/Linux, `PORT=4174 npm start` uses a different port.
+Use `PORT=4174 npm start` for a different port. Opening `index.html` directly does not work, because browsers block it from loading the guide.
 
-The preview server only serves static files. It has no API, database, or storage for user data. All application logic runs in the browser. There are no packages to install for the frontend.
+## How it is built
 
-## GitHub Pages
+Plain HTML, CSS and JavaScript, with no framework, build step or backend. GitHub Pages publishes the root of `main` on every push. Any other static host works too, as long as the folder structure stays the same.
 
-The public site is published from the root of `main`. The `.nojekyll` file lets GitHub Pages serve the files directly. Updates pushed to `main` publish automatically. The Node preview server and Python PDF tool are not needed to run the hosted site.
+| Path | What it holds |
+|---|---|
+| `app.js` | Pages, tracker, timer and saved data |
+| `localization.js` | Interface text in both languages |
+| `styles.css` | Both themes. The design is described in [DESIGN.md](DESIGN.md) |
+| `resources/booklet.json` | The original guide, also used for the PDF |
+| `resources/languages.json` | The English and Hinglish text shown in the reader |
+| `resources/manifest.json` | Which files belong to which chapters |
+| `scripts/` | Preview server, checks and PDF generator |
 
-The hosted site has its own browser storage, separate from a localhost preview. Task checks and other records stay on the device where you use the site.
+## Change the guide
 
-## Static hosting
+1. Edit `resources/booklet.json`, and make the same change in `resources/languages.json`.
+2. Keep chapter IDs and the order of checklist items, because readers' saved progress depends on them.
+3. Run `npm run check`.
+4. To update the PDF, run `python3 -m pip install reportlab`, then `npm run booklet`.
 
-To host the site, copy `index.html`, `styles.css`, `localization.js`, `app.js`, `assets/`, and `resources/` to a static host. Keep the relative paths. Navigation uses URL hashes, so you do not need a rewrite rule. Fonts come from the device; the site makes no external font requests.
+To attach a file to a chapter, follow [resources/README.md](resources/README.md).
 
-Opening `index.html` directly through `file://` prevents the browser from loading the JSON files. Use the preview server or a static host.
+---
 
-## What is included
-
-- One guide with eleven chapters in English and Roman Hinglish, plus the original downloadable PDF.
-- Header switches for reading language and dark/light mode. Dark mode is the default; English is the initial reading language.
-- Checkboxes for each chapter's tasks, saved when you click them.
-- Templates in the chapters about resumes, projects, and contacting recruiters.
-- A direct Hinglish action chapter for freshers, with copyable introduction templates and a phone clipboard checklist.
-- Search across the guide's text.
-- A dated study plan with custom tasks and a 25-minute focus timer.
-- An application tracker with notes, follow-up dates, and CSV export.
-
-The interface follows the Swiss design described in `DESIGN.md`. The guide and interface copy were edited using the humanizer skill.
-
-## Where your data goes
-
-The browser saves state under `fieldwork.v1` in `localStorage`. This includes daily task checks, custom tasks, chapter checklists, finished chapters, your last chapter, timer state, and application records. The timer keeps its deadline across a reload and saves its remaining time when paused.
-
-Data stays with the browser and origin you used. A different port, another browser, or clearing site data gives you a separate or empty workspace. Export application records if you want a backup. There is no sign-in or server sync.
-
-Display preferences are stored separately under `fieldwork.preferences.v1`. Changing language keeps the same chapter and checklist keys; it does not reset progress. The theme is applied before the stylesheet loads so returning light-mode readers do not see a dark flash. Preferences still work for the current session if storage is unavailable.
-
-The app does not submit applications or send recruiter messages. Those actions happen on the relevant job site or in your own email app.
-
-## Analytics
-
-The page loads the supplied Google Tag Manager container, `GTM-PT7FJCB9`, using Google's current installation snippet. Tags and their destinations are managed in that container. The application code does not push task checks, application notes, or clipboard text into the data layer. Analytics reporting depends on the tags published in the container.
-
-The former separate library has been removed. Its old `#resources` URL opens the guide. Existing localStorage task and application records are retained. This version does not import personal files or use IndexedDB; any files imported into an earlier version's IndexedDB are left untouched.
-
-## Add files to a chapter
-
-Put the file in `resources/files/` and add an entry to `resources/manifest.json`. The entry's `chapters` array determines where it appears. See `resources/README.md` for an example.
-
-## Edit the guide
-
-The original guide and PDF use `resources/booklet.json`. The reader overlays `resources/languages.json` for English and Hinglish. Update translations when editing prose. Keep translation section and checklist order aligned with the original. `localization.js` contains interface labels; user-entered text is never translated. Application-message templates stay in professional English in both reading languages. Downloaded files keep their original language and formatting. Chapter IDs identify saved reading progress. Checklist checks use the chapter ID and item index, so keep checklist order stable when you want existing checks to keep the same meaning.
-
-To rebuild the PDF, use Python with ReportLab:
-
-```sh
-python3 -m pip install reportlab
-npm run booklet
-```
-
-The output is `resources/files/job-ready-playbook.pdf`. It is already included; Python is only needed to rebuild it. The generation script is a local authoring tool, not part of the running website.
-
-## Check changes
-
-```sh
-npm run check
-```
-
-This checks JavaScript syntax, guide structure, source references, file paths, and whether attached files name existing chapters. Browser checks cover saved state and the main interactions. The PDF is also rendered for visual review after changes.
-
-The full 25-minute timer completion has not been waited through. Start, pause, reset, and reload persistence are checked separately.
-
-Direct chapter links use `#booklet/<chapter-id>`, for example `#booklet/fresher-actions`. Adding a chapter updates the cover count, progress totals, and chapter selector automatically.
+[Mohsin Abbas](https://github.com/mohsinakh) · [Portfolio](https://mohsinkhan.online) · [LinkedIn](https://www.linkedin.com/in/mohsin-abbas-7252b126b)
