@@ -1,4 +1,27 @@
-# Files inside the guide
+# Career routes and guide files
+
+## Add a career route
+
+Each route is one JSON file. The site builds its navigation link, home card, topic pages, progress, search and interview questions from that file, so a new route needs no code change.
+
+1. Copy `routes/ai-engineer.json` to `routes/<id>.json`, for example `routes/cloud-engineer.json`. Use lowercase words joined by hyphens.
+2. Set `id` inside the file to the same value, then replace the stages, lessons and text.
+3. Add the ID to `routes/index.json`. The order there is the order on the site.
+4. Run `npm run check`. It reports missing text, hours, files or translations.
+
+| Part of the file | What it holds |
+|---|---|
+| `stages` | Stage IDs in study order |
+| `lessons` | Each lesson's `id`, `stage`, `type`, and study `links` or `files`. Lessons must follow the stage order |
+| `text.en`, `text.hinglish` | Titles and all reading text, keyed by stage and lesson ID |
+
+A `topic` lesson needs `hours` and a `depth` of `deep`, `working` or `optional`. Its text has `title`, `summary`, `learn`, `enough`, `deeper`, `build` and `check`. An `interview` lesson needs `minutes`. Its text has `title`, `summary`, `sections`, `questions`, `example` and `check`. Keep interview questions in English in both languages, and translate the answers.
+
+Do not rename a published lesson ID or reorder its `learn` and `check` items. Readers' saved progress depends on them.
+
+This site is public. Leave client names, employer details and private results out of every route.
+
+# Files inside the job guide
 
 Each file appears in the chapters named by its manifest entry. There is no separate resource library.
 
@@ -35,16 +58,8 @@ The chapter IDs are:
 - `routine`
 - `review`
 - `fresher-actions`
-- `interview-projects`
-- `interview-ai`
-- `interview-coding`
-- `interview-design`
-- `interview-case`
-- `interview-behavioural`
 
 ## Change the guide
-
-Interview chapters use `"track": "interview"` and a `questions` list. Keep the questions in English in both languages, and translate only the answers.
 
 Edit `booklet.json`, then run `npm run booklet` to update the PDF. PDF generation needs Python with ReportLab. The frontend itself has no Python dependency.
 

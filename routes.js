@@ -1,0 +1,129 @@
+'use strict';
+
+// Career routes. Each route is one JSON file in resources/routes, listed in index.json.
+// Nothing in this file names a specific route, so a new route needs no code change.
+let careerRoutes = [];
+const depthLabels = { deep: 'Learn in depth', working: 'Working knowledge', optional: 'Optional' };
+const depthNotes = {
+  deep: 'Know this well enough to teach it and defend your choices.',
+  working: 'Know the main ideas and be able to use them with the docs open.',
+  optional: 'Learn this if the jobs you want ask for it.'
+};
+const paceOptions = [4, 8, 12, 20];
+
+async function loadCareerRoutes() {
+  const read = async path => { const response = await fetch(path); if (!response.ok) throw new Error(`Could not load ${path}`); return response.json(); };
+  const ids = await read('resources/routes/index.json');
+  careerRoutes = await Promise.all(ids.map(id => read(`resources/routes/${id}.json`)));
+}
+const routeText = item => item.text[preferences.language] || item.text.en;
+const lessonText = (item, lesson) => routeText(item).lessons[lesson.id];
+const lessonURL = (item, lesson) => `#route/${item.id}/${lesson.id}`;
+function routeState(id) {
+  const saved = state.routes[id];
+  if (!saved || !Array.isArray(saved.done) || !Array.isArray(saved.checks)) state.routes[id] = { done: [], checks: [] };
+  return state.routes[id];
+}
+function currentRoute() {
+  const [page, id, lessonId] = location.hash.slice(1).split('/');
+  const item = page === 'route' ? careerRoutes.find(entry => entry.id === id) : careerRoutes.length === 1 ? careerRoutes[0] : null;
+  return { item, lesson: page === 'route' && item ? item.lessons.find(entry => entry.id === lessonId) : null };
+}
+function routeProgress(item) {
+  const done = item.lessons.filter(lesson => routeState(item.id).done.includes(lesson.id));
+  const left = item.lessons.filter(lesson => !done.includes(lesson));
+  return { done: done.length, total: item.lessons.length, next: left.find(lesson => lesson.depth !== 'optional') || left[0], hours: left.reduce((sum, lesson) => sum + (lesson.depth === 'optional' ? 0 : lesson.hours || 0), 0) };
+}
+function progressBar(done, total, label) {
+  return `<div class="progress" role="progressbar" aria-label="${esc(ui(label))}" aria-valuenow="${done}" aria-valuemin="0" aria-valuemax="${total}"><span style="width:${total ? done / total * 100 : 0}%"></span></div>`;
+}
+const lessonLength = lesson => lesson.hours ? `${lesson.hours} hours` : `${lesson.minutes} min read`;
+
+function routeCard(item) {
+  const text = routeText(item), progress = routeProgress(item);
+  const target = progress.next ? lessonURL(item, progress.next) : `#route/${item.id}`;
+  return `<section class="card start-card"><h2><a href="#route/${item.id}" data-guide-content>${esc(text.title)}</a></h2><p data-guide-content>${esc(text.summary)}</p>
+    <div class="card-progress">${progressBar(progress.done, progress.total, 'Route progress')}<span>${progress.done} of ${progress.total} topics done</span></div>
+    ${progress.next ? `<p class="next-up"><span>Next up</span> <strong data-guide-content>${esc(lessonText(item, progress.next).title)}</strong></p>` : ''}
+    <div class="button-row"><a class="btn" href="${target}">${progress.done ? 'Continue' : 'Start route'}</a><a class="btn secondary" href="#route/${item.id}">See all topics</a></div></section>`;
+}
+function routesPage() {
+  const { item, lesson } = currentRoute();
+  if (item) return lesson ? lessonPage(item, lesson) : routePage(item);
+  return `${heading('Career routes', 'Pick the job you want. Each route takes you from the basics to interviews.')}<div class="start-grid">${careerRoutes.map(routeCard).join('')}</div>`;
+}
+function routePage(item) {
+  const text = routeText(item), progress = routeProgress(item), done = routeState(item.id).done;
+  const pace = paceOptions.includes(state.pace) ? state.pace : 8, weeks = Math.ceil(progress.hours / pace);
+  const hasQuestions = item.lessons.some(lesson => lessonText(item, lesson).questions);
+  const openStage = progress.next?.stage;
+  return `<div class="page-heading"><div><h1 data-guide-content>${esc(text.title)}</h1><p data-guide-content>${esc(text.summary)}</p></div></div>
+    <section class="route-summary card">
+      <div><strong class="figure">${progress.done} of ${progress.total} topics done</strong>${progressBar(progress.done, progress.total, 'Route progress')}
+        <div class="button-row">${progress.next ? `<a class="btn" href="${lessonURL(item, progress.next)}">${progress.done ? 'Continue' : 'Start with the first topic'}</a>` : ''}${hasQuestions ? `<button class="btn secondary" data-random-question="${item.id}">Try an interview question</button>` : ''}</div></div>
+      <div class="pace"><label for="pace">Time I can study each week</label><select class="input" id="pace">${paceOptions.map(hours => `<option value="${hours}" ${hours === pace ? 'selected' : ''}>${esc(ui(`${hours} hours`))}</option>`).join('')}</select><p>${weeks ? `<strong>About ${weeks} ${weeks === 1 ? 'week' : 'weeks'} to go</strong>` : '<strong>Study topics finished</strong>'}<small>This is an estimate. It leaves out optional topics and interview practice.</small></p></div>
+    </section>
+    <div class="stages">${item.stages.map(stage => {
+      const lessons = item.lessons.filter(lesson => lesson.stage === stage.id), stageText = text.stages[stage.id];
+      const finished = lessons.filter(lesson => done.includes(lesson.id)).length;
+      return `<details class="stage" ${stage.id === openStage ? 'open' : ''}><summary><span class="stage-title"><span class="level" data-guide-content>${esc(stageText.level)}</span><strong data-guide-content>${esc(stageText.title)}</strong></span><span class="stage-count">${finished} of ${lessons.length} done</span></summary>
+        <p class="stage-text" data-guide-content>${esc(stageText.text)}</p>
+        <ul class="topic-list">${lessons.map(lesson => `<li><a href="${lessonURL(item, lesson)}"><span class="topic-state ${done.includes(lesson.id) ? 'done' : ''}">${done.includes(lesson.id) ? icon('check') : ''}</span><span class="topic-name"><strong data-guide-content>${esc(lessonText(item, lesson).title)}</strong><span class="topic-meta"><span>${lessonLength(lesson)}</span>${lesson.depth ? `<span>${depthLabels[lesson.depth]}</span>` : ''}${done.includes(lesson.id) ? '<span class="sr-only">Done</span>' : ''}</span></span>${icon('next')}</a></li>`).join('')}</ul></details>`;
+    }).join('')}</div>`;
+}
+function checkList(item, lesson, entries, prefix) {
+  const checks = routeState(item.id).checks;
+  return `<ul class="check-list">${entries.map((entry, i) => { const key = `${lesson.id}:${prefix}${i}`; return `<li><label><input type="checkbox" data-route-check="${key}" data-route="${item.id}" ${checks.includes(key) ? 'checked' : ''}><span data-guide-content>${esc(entry)}</span></label></li>`; }).join('')}</ul>`;
+}
+function questionList(questions) {
+  return questions.map(entry => `<details class="question" data-guide-content><summary>${esc(entry.question)}</summary><p>${esc(entry.answer)}</p></details>`).join('');
+}
+function lessonPage(item, lesson) {
+  const text = lessonText(item, lesson), stage = routeText(item).stages[lesson.stage];
+  const index = item.lessons.indexOf(lesson), previous = item.lessons[index - 1], next = item.lessons[index + 1];
+  const done = routeState(item.id).done.includes(lesson.id);
+  const block = (title, body) => `<section><h2>${title}</h2>${body}</section>`;
+  const guide = value => `<p data-guide-content>${esc(value)}</p>`;
+  const body = lesson.type === 'interview' ? `
+      ${text.sections.map(section => `<section data-guide-content><h2>${esc(section.title)}</h2><p>${esc(section.text)}</p></section>`).join('')}
+      ${block('Practice questions', `<p class="hint">Answer aloud first, then open the suggested approach.</p>${questionList(text.questions)}`)}
+      <aside class="callout" data-guide-content><h2>${esc(text.example.label)}</h2><p>${esc(text.example.text)}</p></aside>
+      ${block('Before you move on', checkList(item, lesson, text.check, 'c'))}` : `
+      ${block('What to understand', `<p class="hint">Tick each one when you can explain it without notes.</p>${checkList(item, lesson, text.learn, 'l')}`)}
+      <aside class="callout"><h2>How deep to go</h2><p><strong>${depthLabels[lesson.depth]}.</strong> <span>${depthNotes[lesson.depth]}</span></p>${guide(text.enough)}</aside>
+      ${block('Build this', guide(text.build))}
+      ${block('Test yourself', checkList(item, lesson, text.check, 'c'))}
+      ${block('Study deeper later', guide(text.deeper))}`;
+  return `<article class="lesson"><a class="back-link" href="#route/${item.id}">${icon('back')}<span>All topics</span></a>
+    <header><p class="lesson-meta"><span data-guide-content>${esc(stage.level)}</span><span>${lessonLength(lesson)}</span><span>${index + 1} of ${item.lessons.length}</span></p><h1 data-guide-content>${esc(text.title)}</h1><p class="lead" data-guide-content>${esc(text.summary)}</p></header>
+    ${body}
+    ${lesson.links?.length || lesson.files?.length ? `<section><h2>Study material</h2><ul class="link-list">${(lesson.links || []).map(link => `<li><a href="${esc(safeURL(link.url))}" target="_blank" rel="noopener noreferrer"><span data-guide-content>${esc(link.title)}</span>${icon('up')}</a></li>`).join('')}${(lesson.files || []).map(file => `<li><a href="${esc(file.path)}" download><span>${esc(file.title)}</span>${icon('download')}</a></li>`).join('')}</ul></section>` : ''}
+    <div class="lesson-actions"><button class="btn" data-finish-lesson="${lesson.id}" data-route="${item.id}">${done ? next ? 'Next topic' : 'Back to the route' : next ? 'Mark done and continue' : 'Mark done'}</button>${done ? `<button class="btn secondary" data-reopen-lesson="${lesson.id}" data-route="${item.id}">Mark as not done</button>` : ''}${previous ? `<a class="btn quiet" href="${lessonURL(item, previous)}">Previous topic</a>` : ''}</div></article>`;
+}
+function askQuestion(id) {
+  const item = careerRoutes.find(entry => entry.id === id);
+  const all = item.lessons.flatMap(lesson => lessonText(item, lesson).questions || []);
+  const shown = $('#modal').open ? $('#modal .asked')?.textContent : '';
+  const pool = all.filter(entry => entry.question !== shown), pick = pool[Math.floor(Math.random() * pool.length)];
+  openModal('Interview question', `<p class="asked" data-guide-content>${esc(pick.question)}</p><details class="question answer"><summary>Show the suggested approach</summary><p data-guide-content>${esc(pick.answer)}</p></details><div class="button-row"><button class="btn" data-random-question="${item.id}">Another question</button><button class="btn secondary" data-action="close-modal">Close</button></div>`);
+}
+function searchRoutes(needle) {
+  return careerRoutes.flatMap(item => item.lessons.filter(lesson => JSON.stringify(lessonText(item, lesson)).toLowerCase().includes(needle)).map(lesson => ({ href: lessonURL(item, lesson), place: routeText(item).title, title: lessonText(item, lesson).title, text: lessonText(item, lesson).summary })));
+}
+function handleRouteClick(el) {
+  const { route: id, finishLesson, reopenLesson, randomQuestion } = el.dataset;
+  if (randomQuestion) { askQuestion(randomQuestion); return true; }
+  if (reopenLesson) { const saved = routeState(id); saved.done = saved.done.filter(entry => entry !== reopenLesson); persist(); render(); return true; }
+  if (finishLesson) {
+    const item = careerRoutes.find(entry => entry.id === id), saved = routeState(id);
+    const next = item.lessons[item.lessons.findIndex(lesson => lesson.id === finishLesson) + 1];
+    if (!saved.done.includes(finishLesson)) { saved.done.push(finishLesson); persist(); notify(saved.done.length === item.lessons.length ? 'You finished the whole route.' : 'Topic done. Nice work.'); }
+    location.hash = next ? lessonURL(item, next) : `#route/${id}`;
+    return true;
+  }
+  return false;
+}
+function handleRouteChange(el) {
+  if (el.id === 'pace') { state.pace = Number(el.value); persist(); render(); $('#pace').focus({ preventScroll: true }); }
+  if (el.dataset.routeCheck) { const saved = routeState(el.dataset.route), key = el.dataset.routeCheck; saved.checks = saved.checks.filter(entry => entry !== key); if (el.checked) saved.checks.push(key); persist(); }
+}
