@@ -15,6 +15,8 @@ for (const chapter of book.chapters) {
   for (const key of ['id', 'title', 'label', 'intro']) assert.ok(chapter[key], `Missing ${key}`);
   assert.ok(chapter.sections.length && chapter.checklist.length && chapter.minutes > 0);
   if(chapter.copyBlocks) { assert.equal(new Set(chapter.copyBlocks.map(block=>block.id)).size,chapter.copyBlocks.length); for(const block of chapter.copyBlocks)assert.ok(block.id && block.label && block.text); }
+  if (chapter.track === 'interview') assert.ok(chapter.questions?.length, `Missing questions in ${chapter.id}`);
+  if (chapter.questions) for (const item of chapter.questions) assert.ok(item.question && item.answer);
   for (const match of JSON.stringify(chapter).matchAll(/\[(S\d+)\]/g)) assert.ok(sourceIds.has(match[1]), `Missing source ${match[1]}`);
 }
 for (const language of ['en', 'hinglish']) {
@@ -33,6 +35,10 @@ for (const language of ['en', 'hinglish']) {
     }
     assert.ok(translated.checklist.every(item => typeof item === 'string' && item));
     if (chapter.example) assert.ok(translated.example?.label && translated.example?.text);
+    if (chapter.questions) {
+      assert.deepEqual(translated.questions.map(item => item.question), chapter.questions.map(item => item.question), 'Interview questions stay in English');
+      assert.ok(translated.questions.every(item => item.answer));
+    }
     if (chapter.copyBlocks) assert.deepEqual(translated.copyBlocks.map(block => [block.id, block.text]), chapter.copyBlocks.map(block => [block.id, block.text]), 'Application templates stay in professional English');
     assert.ok(!Object.hasOwn(translated, 'id') && !Object.hasOwn(translated, 'minutes'), 'Translation cannot change chapter identity');
   }

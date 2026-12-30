@@ -42,5 +42,20 @@
     "chapters": [
       "fresher-actions"
     ]
+  },
+  {
+    "id": "interview-practice",
+    "title": "Interview practice sheet",
+    "description": "A six-week plan, a design template, a story bank, and a mock interview log.",
+    "format": "MD",
+    "path": "resources/files/interview-practice-sheet.md",
+    "chapters": [
+      "interview-projects",
+      "interview-ai",
+      "interview-coding",
+      "interview-design",
+      "interview-case",
+      "interview-behavioural"
+    ]
   }
 ]

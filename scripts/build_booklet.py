@@ -20,6 +20,7 @@ styles = {
     'cover-intro': ParagraphStyle('cover-intro', fontName='Helvetica', fontSize=11, leading=18, textColor=HexColor('#ffffff')),
     'intro': ParagraphStyle('intro', fontName='Helvetica', fontSize=11, leading=17.5, textColor=MUTED),
     'body': ParagraphStyle('body', fontName='Helvetica', fontSize=10, leading=15.7, textColor=MUTED),
+    'question': ParagraphStyle('question', fontName='Helvetica-Bold', fontSize=10.5, leading=15, textColor=INK),
     'small': ParagraphStyle('small', fontName='Helvetica', fontSize=8.5, leading=13, textColor=MUTED),
     'example': ParagraphStyle('example', fontName='Helvetica', fontSize=9.2, leading=14, textColor=INK),
     'takeaway': ParagraphStyle('takeaway', fontName='Helvetica', fontSize=14, leading=19.5, textColor=ACCENT),
@@ -113,7 +114,7 @@ def build(output, total_pages=0, known_pages=None):
      c.setFont('Helvetica',8);c.drawString(x+9,143,f'{i+1:02d}')
     label('FOR FRESHERS & EXPERIENCED PROFESSIONALS',M,100,HexColor('#ffffff'),6.5)
     c.setStrokeColor(HexColor('#ffffff'));c.line(M,78,W-M,78)
-    c.setFont('Helvetica',8);c.drawString(M,55,'November 2026 edition')
+    c.setFont('Helvetica',8);c.drawString(M,55,DATA['edition']+' edition')
     c.drawRightString(W-M,55,'Resume / Job search / Interviews')
     c.showPage()
 
@@ -123,7 +124,7 @@ def build(output, total_pages=0, known_pages=None):
     fitted_title('Inside the playbook.',H-133,30)
     y=paragraph('Read the chapter you need now, or work through the guide in order. Use the checklists to keep track of what you have done.',M,H-160,W-2*M,'intro')-28
     for i,ch in enumerate(DATA['chapters']):
-        c.setFillColor(PALE);c.rect(M,y-22,23,23,fill=1,stroke=0)
+        c.setFillColor(PALE);c.rect(M,y-20,23,19,fill=1,stroke=0)
         c.setFillColor(MUTED);c.setFont('Helvetica',8);c.drawString(M+5,y-14,f'{i+1:02d}')
         c.setFillColor(INK);c.setFont('Helvetica',10);c.drawString(M+37,y-13,clean(ch['title']))
         c.setFillColor(MUTED);c.setFont('Helvetica',9);c.drawRightString(W-M,y-13,f'{known_pages.get(ch["id"],i+3):02d}')
@@ -146,6 +147,15 @@ def build(output, total_pages=0, known_pages=None):
             y=ensure_space(y,13+paragraph_height(section['text'],W-2*M)+18,ch['title'])
             c.setFont('Helvetica-Bold',10.5);c.setFillColor(INK);c.drawString(M,y,clean(section['title']))
             y=paragraph(section['text'],M,y-13,W-2*M)-18
+        if ch.get('questions'):
+            y=ensure_space(y,60,ch['title'])
+            label('PRACTICE QUESTIONS',M,y,ACCENT,7)
+            y-=20
+            for item in ch['questions']:
+                height=paragraph_height(item['question'],W-2*M,'question')+paragraph_height(item['answer'],W-2*M)+20
+                y=ensure_space(y,height,ch['title'])
+                y=paragraph(item['question'],M,y+9,W-2*M,'question')-4
+                y=paragraph(item['answer'],M,y,W-2*M)-25
         examples=([ch['example']] if ch.get('example') else [])+ch.get('copyBlocks',[])
         if ch.get('copyNote'):
             height=paragraph_height(ch['copyNote'],W-2*M,'body')+18
@@ -185,7 +195,7 @@ def build(output, total_pages=0, known_pages=None):
     base(c.getPageNumber(),'Sources & reading notes')
     label('SOURCES & READING NOTES',M,H-91)
     fitted_title('Sources',H-133,32)
-    y=paragraph('These pages were checked on 15 November 2026. Adjust the study routine and application targets to fit your day.',M,H-161,W-2*M,'intro')-31
+    y=paragraph('Sources 1 to 5 were checked on 15 November 2026, and 6 to 9 on 30 December 2026. Adjust the study routine and application targets to fit your day.',M,H-161,W-2*M,'intro')-31
     for s in DATA['sources']:
         needed=14+paragraph_height(s['note'],W-2*M-36)+8+paragraph_height(s['url'].replace('https://',''),W-2*M-36,'small')+29
         y=ensure_space(y,needed,'Sources')

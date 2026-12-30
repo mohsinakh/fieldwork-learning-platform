@@ -1,6 +1,6 @@
 # Fieldwork
 
-A job preparation guide you can work through, not just read. It has eleven short chapters on resumes, projects, applications and recruiters, in **English and Hinglish**, with a study plan and an application tracker beside them. It is free, needs no account, and keeps your notes in your own browser.
+A job preparation guide you can work through, not just read. It has seventeen short chapters on resumes, projects, applications, recruiters and technical interviews, in **English and Hinglish**, with a study plan and an application tracker beside them. It is free, needs no account, and keeps your notes in your own browser.
 
 **[Open Fieldwork](https://mohsinakh.github.io/fieldwork-learning-platform/)** · [Download the guide as a PDF](resources/files/job-ready-playbook.pdf)
 
@@ -8,9 +8,10 @@ A job preparation guide you can work through, not just read. It has eleven short
 
 ## What is inside
 
-- **The guide.** Eleven chapters with checklists that remember what you have done. You can search the text and switch language at any time.
+- **The guide.** Seventeen chapters with checklists that remember what you have done. You can search the text and switch language at any time.
 - **A chapter for freshers.** [Start here](https://mohsinakh.github.io/fieldwork-learning-platform/#booklet/fresher-actions) if you have no experience yet. It has introductions you can copy and a checklist for applying from your phone.
-- **Templates.** A resume checklist, a project case study, messages to recruiters and a phone application kit, each in the chapter where you need it.
+- **An interview track.** Six chapters with 40 practice questions on [projects](https://mohsinakh.github.io/fieldwork-learning-platform/#booklet/interview-projects), LLMs and RAG, coding, system design, client cases and behavioural rounds. Suggested answers stay hidden until you open them.
+- **Templates.** An interview practice sheet, a resume checklist, a project case study, messages to recruiters and a phone application kit, each in the chapter where you need it.
 - **A study plan.** Daily tasks, your own tasks and a 25-minute focus timer.
 - **An application tracker.** Roles, notes and follow-up dates, with export to CSV.
 - **Dark and light themes.**

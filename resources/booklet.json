@@ -1,7 +1,7 @@
 {
   "title": "The job-ready playbook",
   "subtitle": "Help with your resume, projects, job search, and interviews, whether you are applying for your first role or changing jobs.",
-  "edition": "November 2026",
+  "edition": "December 2026",
   "chapters": [
     {
       "id": "direction",
@@ -347,6 +347,364 @@
         "Apni details wala short intro save kiya",
         "Relevant applications aur follow-up dates tracker mein likhi"
       ]
+    },
+    {
+      "id": "interview-projects",
+      "track": "interview",
+      "minutes": 8,
+      "title": "Explain and defend your projects",
+      "label": "Interview round: projects",
+      "intro": "Interviewers often start with something on your resume and keep asking why. Prepare two projects well enough to answer five follow-up questions on each.",
+      "sections": [
+        {
+          "title": "Know what each round tests",
+          "text": "Loops differ by company, so ask the recruiter for the format. A common loop has a screening call, a project discussion, a coding round, a system design round, and a behavioural round. Client-facing AI roles often add an open-ended case and a client role-play. The next chapters take these one at a time. [S9]"
+        },
+        {
+          "title": "Prepare a two-minute version and a ten-minute version",
+          "text": "In two minutes, cover the user, the problem, what you built, one hard decision, and the result. In ten minutes, draw the flow from input to output and explain what happens when each step fails. Practise both aloud and record yourself once."
+        },
+        {
+          "title": "Protect confidential work",
+          "text": "Describe work projects by their type, such as a voice agent or a document review agent. Leave out client names, real documents, internal prompts, screenshots, and numbers you have not been cleared to share. If someone presses, say that the detail is confidential and explain the approach with a made-up example. Good interviewers respect this."
+        }
+      ],
+      "example": {
+        "label": "A two-minute project opening",
+        "text": "I built [system] for [type of user], who had to [slow or risky task]. I owned [part]. The hard part was [constraint], so I chose [approach] over [alternative]. We checked it with [test set and metric]. The main limit today is [limit], and I would fix it by [next step]."
+      },
+      "questions": [
+        {
+          "question": "Walk me through your most important project.",
+          "answer": "Start with the user and the problem, not the tools. Give the flow in four or five steps, name the part you owned, then stop at one decision that had a real alternative. Finish with how you tested it and one limit. Aim for two minutes and let them choose where to go deeper."
+        },
+        {
+          "question": "Your resume gives a recall and a precision figure. How did you measure them?",
+          "answer": "Say what counted as a correct item, how many cases were in the test set, who labelled them, and which version of the system was tested. Explain why the test cases represent real use. Mention what the number does not cover. If the set was small, say so before they ask."
+        },
+        {
+          "question": "Why would you favour recall over precision, or the other way round?",
+          "answer": "Compare the cost of each mistake. When a person reviews the output and a missed item is dangerous, such as missing evidence in a medical document, favour recall and accept some extra items to review. When every false alarm triggers an expensive or irreversible action, favour precision. Say who made that choice with you."
+        },
+        {
+          "question": "What part of this project did AI tools write?",
+          "answer": "Answer plainly. Say what you used the tool for, how you reviewed and tested the output, and one thing you changed because it was wrong. Then offer to explain any function. Being unable to explain your own code hurts more than admitting you had help."
+        },
+        {
+          "question": "What broke, and how did you find out?",
+          "answer": "Pick a real failure. Describe the first sign, how you narrowed it down with logs or traces, the cause, the fix, and the test or alert you added so it would be caught next time. If a user found it before you did, say so and explain what changed."
+        },
+        {
+          "question": "What would you do differently if you started again?",
+          "answer": "Choose something specific that you learned from evidence, such as building the evaluation set before tuning prompts. Explain what it would have saved. Avoid answers that hide a strength as a weakness, and avoid blaming the team."
+        }
+      ],
+      "checklist": [
+        "Record a two-minute walkthrough of two projects",
+        "Write down how every number on your resume was measured",
+        "Prepare a safe way to describe confidential work"
+      ]
+    },
+    {
+      "id": "interview-ai",
+      "track": "interview",
+      "minutes": 12,
+      "title": "Answer questions on LLMs, RAG and agents",
+      "label": "Interview round: AI concepts",
+      "intro": "This round checks whether you understand the tools you list. Practise one-minute spoken answers that define the idea, explain when it helps, and name a way it fails.",
+      "sections": [
+        {
+          "title": "Learn the core ideas first",
+          "text": "Be able to explain tokens, embeddings, attention, context windows, and temperature without notes. Then cover retrieval: chunking, dense and keyword search, and reranking. Then agents: tool calling, state, stopping conditions, and when a fixed workflow is the better choice."
+        },
+        {
+          "title": "Be ready to talk about evaluation",
+          "text": "Many candidates can build a demo, and fewer can show that it works. Learn to separate retrieval quality from answer quality. Context recall asks whether the needed information was retrieved. Context precision asks how much of what was retrieved is relevant. Faithfulness asks whether the answer is supported by the retrieved text. [S7]"
+        },
+        {
+          "title": "Treat security as a design question",
+          "text": "Prompt injection cannot be removed by prompting or filtering alone. Explain the layers you would add outside the model: least privilege for tools, authorisation checks in code, and human approval for actions that are high impact or hard to undo. [S6]"
+        }
+      ],
+      "example": {
+        "label": "A one-minute answer shape",
+        "text": "[Idea] is [plain definition]. It helps when [situation]. The trade-off is [cost or risk]. In my project I used it for [use], and I checked it by [test]."
+      },
+      "questions": [
+        {
+          "question": "What is RAG, and when would you not use it?",
+          "answer": "RAG retrieves relevant text at question time and gives it to the model, so answers can use private or recent information and point to a source. Skip it when the content is small enough to fit in the prompt, when the task needs a skill or style rather than facts, or when a normal database query gives an exact answer."
+        },
+        {
+          "question": "Why combine keyword search with vector search?",
+          "answer": "Vector search finds text with similar meaning but can miss exact terms such as codes, names, and abbreviations. BM25 keyword search is strong on exact terms but misses paraphrases. Hybrid search runs both and merges the ranked lists, for example with reciprocal rank fusion, which uses rank positions so the two score scales do not need to match."
+        },
+        {
+          "question": "How do you choose a chunk size?",
+          "answer": "Start from the document structure, such as headings, paragraphs, and tables, instead of a fixed number. Small chunks match precisely but lose context; large chunks keep context but add noise and cost. Try two or three settings on a labelled question set and compare retrieval recall before looking at final answers."
+        },
+        {
+          "question": "The answer is wrong. How do you find out why?",
+          "answer": "Look at the trace and check each stage in order. Was the right document ingested and parsed? Was the right chunk retrieved? Did it survive reranking and fit in the prompt? If the evidence was in the prompt and the answer still ignored it, the problem is generation. Add the case to the test set before fixing it."
+        },
+        {
+          "question": "How do you reduce hallucinations?",
+          "answer": "Ground the answer in retrieved evidence, ask for a citation for each claim, and check in code that each cited passage exists. Allow the system to say it does not know. Measure faithfulness on a fixed test set and send low-evidence cases to a person. You can reduce the rate; do not claim you removed it."
+        },
+        {
+          "question": "When should you use an agent instead of a fixed workflow?",
+          "answer": "Use a fixed workflow when you know the steps. It is cheaper, faster, and easier to test. Use an agent when the next step depends on what the last step found and you cannot list the paths in advance. Many good systems mix both: a fixed flow with one agentic step, a step limit, and a clear way to stop or hand over."
+        },
+        {
+          "question": "What is MCP, and what makes a good tool description?",
+          "answer": "The Model Context Protocol is an open standard for connecting AI applications to tools and data through a common interface. A good tool has one clear job, typed inputs, and a description that says when to use it and when not to. Return short, useful errors so the model can recover. Test tool selection the same way you test answers."
+        },
+        {
+          "question": "How would you use an LLM as a judge, and what can go wrong?",
+          "answer": "Give the judge a narrow question and a clear rubric, and prefer pass or fail over a ten-point score. Judges can favour longer answers, the first option shown, or text in their own style. Label a sample by hand, measure how often the judge agrees with people, and repeat that check when you change the judge model or prompt."
+        },
+        {
+          "question": "Where does the delay come from in a voice agent, and how do you cut it?",
+          "answer": "Add up the stages: detecting that the caller has stopped, speech to text, retrieval or tools, the first tokens from the model, and the first audio back. Stream every stage, keep prompts short, run independent calls in parallel, and use a smaller model for simple turns. Report p95 as well as the average, because callers notice the slow turns. Say exactly where your timer starts and stops."
+        },
+        {
+          "question": "Explain self-attention in simple words.",
+          "answer": "Each token makes a query, a key, and a value. Its query is compared with the keys of other tokens, the scores are scaled by the square root of the key size and passed through softmax, and the result is a weighted sum of the values. In a GPT-style model, a causal mask stops a token from looking at later tokens. Several heads do this in parallel, so each can learn different relationships."
+        }
+      ],
+      "checklist": [
+        "Answer all ten questions aloud without notes",
+        "Draw a RAG pipeline and mark where it can fail",
+        "Explain one evaluation metric using your own project"
+      ]
+    },
+    {
+      "id": "interview-coding",
+      "track": "interview",
+      "minutes": 8,
+      "title": "Prepare for the coding round",
+      "label": "Interview round: coding",
+      "intro": "Expect one or two problems in Python. Some companies ask standard data structure questions. Applied AI roles often use practical tasks with messy input, so practise both.",
+      "sections": [
+        {
+          "title": "Cover the common patterns in order",
+          "text": "Move past arrays and hashing into two pointers, sliding window, stacks, binary search, linked lists, trees, and graphs. Do two or three problems on each pattern before adding harder ones. Solve one again a week later without looking. Being able to repeat it matters more than the total count."
+        },
+        {
+          "title": "Practise practical tasks too",
+          "text": "Write small programs that parse broken JSON, call an API with retries, join two files with missing fields, and process a file that does not fit in memory. Write SQL by hand: joins, grouping, and window functions."
+        },
+        {
+          "title": "Use the same routine every time",
+          "text": "Restate the problem and ask about input size and edge cases. Describe a simple solution and its cost. Improve it, then write the code while explaining. Run through one example by hand and test an empty input. If you get stuck, say what you are considering so the interviewer can help."
+        }
+      ],
+      "example": {
+        "label": "What to say in the first two minutes",
+        "text": "Let me restate it: given [input], return [output]. Can the input be empty or contain duplicates? How large can it get? A simple approach is [approach], which takes [cost]. I think I can improve it using [idea]."
+      },
+      "questions": [
+        {
+          "question": "Given a query vector and a list of document vectors, return the top k by cosine similarity.",
+          "answer": "Cosine similarity is the dot product divided by the product of the two lengths. Normalise the vectors once, compute the dot products, and keep a min-heap of size k. That costs O(n × d + n log k). Handle zero vectors and k larger than n. For very large collections, mention an approximate index and the recall it gives up."
+        },
+        {
+          "question": "A model returns JSON that is sometimes broken. Parse it safely.",
+          "answer": "Remove any code fence, parse, then validate against a schema so that wrong types and missing fields are caught. On failure, retry a limited number of times and include the validation error in the retry. After that, return a clear error instead of guessing. Mention structured output features, and that you would still validate."
+        },
+        {
+          "question": "Write a function that calls an API with retries.",
+          "answer": "Retry only errors that may go away, such as timeouts, 429, and 5xx. Wait longer after each attempt, add random jitter, respect a Retry-After header, and stop after a fixed number of tries or a total time. Do not retry a 400. For calls that change data, use an idempotency key so a retry cannot repeat the action."
+        },
+        {
+          "question": "Find the length of the longest substring without repeating characters.",
+          "answer": "Use a sliding window and a dictionary of each character and its last position. Move the right edge one step at a time. If the character was already seen inside the window, move the left edge just past that position. Update the best length each step. Time is O(n). Test an empty string and a string such as \"abba\"."
+        },
+        {
+          "question": "Find the ten most common error codes in a log file that does not fit in memory.",
+          "answer": "Read the file line by line and count codes in a dictionary; the number of different codes is usually small even when the file is huge. Then take the top ten with a heap. If there are too many distinct keys to hold, split the lines into smaller files by a hash of the key, count each file, and merge the results. Ask how to treat malformed lines."
+        },
+        {
+          "question": "In SQL, return the latest application for each user.",
+          "answer": "Use a window function: number the rows with ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY applied_at DESC) in a subquery, then keep the rows where the number is 1. Ask what to do with ties and add a second sort column if the answer must be stable. An index on user_id and applied_at helps."
+        }
+      ],
+      "checklist": [
+        "Solve two problems from each common pattern",
+        "Finish the six practical exercises with a 40-minute timer",
+        "Do one mock round while speaking aloud"
+      ]
+    },
+    {
+      "id": "interview-design",
+      "track": "interview",
+      "minutes": 9,
+      "title": "Design an AI system in 45 minutes",
+      "label": "Interview round: system design",
+      "intro": "The interviewer wants to see how you handle an unclear request. A simple design with clear trade-offs is better than a long list of tools.",
+      "sections": [
+        {
+          "title": "Follow a fixed order",
+          "text": "Spend about five minutes on users, scale, and what a wrong answer costs. Take ten minutes to draw the main flow. Spend fifteen on the hardest part, which is usually retrieval, state, or latency. Use the rest for evaluation, failures, security, and cost. Say the order aloud at the start."
+        },
+        {
+          "title": "Always cover what happens when it fails",
+          "text": "For each box in the drawing, say what happens if it is slow, down, or wrong. Queues can deliver a message more than once, so make handlers safe to repeat and send messages that keep failing to a dead-letter queue. [S8]"
+        },
+        {
+          "title": "Estimate before you optimise",
+          "text": "Work out requests per day, tokens per request, and the cost of each. A rough figure shows which part deserves attention. Say which numbers are assumptions."
+        }
+      ],
+      "example": {
+        "label": "An opening for any design question",
+        "text": "Before I draw anything, I want to know who uses this, how many requests we expect, how quickly they need an answer, and what happens if the answer is wrong. I will then cover the main flow, the hardest part, evaluation, and failure handling."
+      },
+      "questions": [
+        {
+          "question": "Design an agent that reads long documents and shows evidence for a human reviewer.",
+          "answer": "Upload to storage, put a job on a queue, and let workers parse, split, and index the pages. For each question on the review form, retrieve passages, extract the answer with a page reference, and check in code that the quote exists. Show the reviewer the answer beside its source and save corrections as new test cases. Discuss scanned pages, duplicate jobs, audit logs, access control, and why recall may matter most."
+        },
+        {
+          "question": "Design a voice agent that answers calls and books appointments.",
+          "answer": "Draw telephony, speech to text, the dialogue manager, tools, and text to speech, with streaming between them. Set a latency budget for each stage. Keep booking logic in code, confirm details aloud before saving, and make the booking call safe to repeat. Cover interruptions, background noise, silence, and handing over to a person. Measure task completion as well as latency."
+        },
+        {
+          "question": "Design document search for a company where people have different access rights.",
+          "answer": "Store access rules with every chunk and filter by the user’s permissions inside the search query, before anything reaches the model. Filtering afterwards risks leaks and can leave too few results. Sync permission changes quickly, include permissions in the cache key, and test with users who should not see a document. Then discuss hybrid search, freshness, and citations."
+        },
+        {
+          "question": "An LLM feature costs too much. How do you bring the cost down?",
+          "answer": "Measure cost per successful task by step before changing anything. Then try the cheap fixes: shorter prompts, fewer retrieved chunks, output limits, and prompt caching for repeated prefixes. Send easy requests to a smaller model and batch work that is not urgent. Run the evaluation set after each change so that you know what quality it cost."
+        },
+        {
+          "question": "How do you release a prompt or model change safely?",
+          "answer": "Version prompts with the code. Run a fixed evaluation set in CI and block the release if key scores drop. Send a small share of traffic to the new version, compare quality, latency, and cost, and keep a quick way back. Pin the model version where you can, because a provider update can change behaviour without a code change."
+        },
+        {
+          "question": "How would you defend an agent that reads untrusted documents?",
+          "answer": "Assume a document can contain instructions aimed at the model. Treat its text as data, give the agent only the tools this task needs, and check authorisation in code using the user’s identity. Ask for human approval before sending, paying, or deleting. Limit where data can be sent, log tool calls, and keep attack examples in the test set. Filters help but are not enough alone."
+        }
+      ],
+      "checklist": [
+        "Do one timed design each week on paper",
+        "Practise a cost estimate with made-up numbers",
+        "Explain the failure plan for every box you draw"
+      ]
+    },
+    {
+      "id": "interview-case",
+      "track": "interview",
+      "minutes": 7,
+      "title": "Work through a client case",
+      "label": "Interview round: client case",
+      "intro": "Forward deployed and solutions roles often include an open problem and a role-play. They want to see how you find the real need, choose a first step, and speak to people who are not engineers.",
+      "sections": [
+        {
+          "title": "Break the problem down aloud",
+          "text": "Ask who has the problem, what they do today, and how success would be measured. Split the work into parts, choose the smallest part that proves value, and say what you are leaving out. State your assumptions and invite correction. [S9]"
+        },
+        {
+          "title": "Look at the work before choosing the AI",
+          "text": "Ask to watch someone do the task. Find where time is lost and which mistakes cost the most. Sometimes the right first step is a form, a rule, or a report. Saying so builds trust."
+        },
+        {
+          "title": "Practise plain words",
+          "text": "Replace technical terms with effects. Say that the system shows the source line beside each answer so staff can check it, instead of naming the retrieval method. Practise with a friend outside technology and ask them to repeat your point."
+        }
+      ],
+      "example": {
+        "label": "A first plan for a client",
+        "text": "You told us that [task] takes [time] and that [mistake] is the biggest risk. In the first two weeks we will handle only [small part] for [small group], with a person checking every result. We will compare [measure] before and after, and then decide together whether to expand."
+      },
+      "questions": [
+        {
+          "question": "An insurance company says its claims process is slow and asks for AI. Where do you start?",
+          "answer": "Ask to follow a few claims from arrival to decision. Find out how many arrive, where they wait, which information is missing, and who is responsible for the decision. Propose a small first version that gathers evidence for staff and leaves the decision with them. Agree on a baseline, a measure, and how customer data will be handled before building."
+        },
+        {
+          "question": "The client wants full automation in two weeks. What do you say?",
+          "answer": "Find out what is behind the date. Offer something useful by then: one narrow case, with a person approving each result. Explain what evidence would allow more automation, such as an agreed accuracy over an agreed number of cases. Be clear about what will not be ready. Avoid both a flat no and a promise you cannot keep."
+        },
+        {
+          "question": "Your demo fails in front of the client. What do you do?",
+          "answer": "Say what happened in one sentence and move to a saved example or recording so the meeting stays useful. Do not debug in front of them for ten minutes. Promise a time for an explanation and keep it. Afterwards, send the cause, the fix, and what you will check before the next demo."
+        },
+        {
+          "question": "Explain to a non-technical manager why the system is sometimes wrong.",
+          "answer": "Say that it writes the most likely answer from what it was shown, so it can sound sure and still be mistaken. Then explain the protection: it shows its source, it passes unclear cases to staff, and you track the error rate each week. Use one example from their own work. Do not promise that it will never be wrong."
+        },
+        {
+          "question": "Staff are not using the tool you deployed. What next?",
+          "answer": "Sit with a few users and watch before changing anything. The cause may be an extra login, slow answers, one bad early result, or worry about their jobs. Fix the most common blocker, find one respected user to help shape the next version, and track weekly active use as well as accuracy."
+        },
+        {
+          "question": "The client’s IT team refuses to send data to an outside model. What are the options?",
+          "answer": "Ask which rule or risk is behind the refusal. Options include a model hosted inside their cloud account, an open model on their own servers, removing personal details before the call, or limiting the first version to data that is not sensitive. Compare quality, cost, and upkeep for each, and bring their security team in early."
+        }
+      ],
+      "checklist": [
+        "Practise one case each week with a timer",
+        "Explain one of your projects to someone outside technology",
+        "Write six questions you would ask in a first client meeting"
+      ]
+    },
+    {
+      "id": "interview-behavioural",
+      "track": "interview",
+      "minutes": 7,
+      "title": "Tell your work stories and discuss the offer",
+      "label": "Interview round: behavioural",
+      "intro": "Prepare about eight true stories. One good story can answer several questions if you know which part to emphasise.",
+      "sections": [
+        {
+          "title": "Build a story bank",
+          "text": "Write a few lines for each: the situation, your task, what you did, the result, and what you learned. Cover a conflict, a failure, a deadline, unclear requirements, helping someone, disagreeing with a senior, learning quickly, and work you are proud of. Spend most of the time on your actions. [S9]"
+        },
+        {
+          "title": "Keep stories true and safe",
+          "text": "Use I for your work and we for the team’s. Do not invent a result; describe what changed and what you could not measure. Remove client names and private details before you practise, so that you do not reveal them under pressure."
+        },
+        {
+          "title": "Prepare for the salary question",
+          "text": "Check several sources for the role, city, and experience level, and decide your range and your minimum before the call. You can ask for the budgeted range first. Compare fixed pay, variable pay, equity, notice period, and any bond. Get the offer in writing before you resign."
+        }
+      ],
+      "example": {
+        "label": "A story outline",
+        "text": "In [situation], I was responsible for [task]. The difficulty was [obstacle]. I [action one], then [action two], because [reason]. As a result, [outcome you can support]. Since then, I [what you do differently]."
+      },
+      "questions": [
+        {
+          "question": "Tell me about yourself.",
+          "answer": "Take 60 to 90 seconds. Say what you do now, one or two pieces of work that match this role, how you got there, and why this job is the next step. Do not read out your whole resume. End on the link to their work so the next question is easy to ask."
+        },
+        {
+          "question": "Tell me about a time you failed.",
+          "answer": "Choose a real mistake that was yours, with a result that mattered. Explain what you knew at the time, what you missed, how you repaired it, and what you do differently now. Give a later example where the new habit helped. Do not pick something harmless to avoid the question."
+        },
+        {
+          "question": "Tell me about a disagreement with a colleague or a senior.",
+          "answer": "Describe their view fairly first. Explain what evidence you brought, such as a small test, and how the decision was made. If you lost the argument, say how you supported the decision afterwards. The interviewer is checking whether people can work with you."
+        },
+        {
+          "question": "Why are you leaving your job so soon?",
+          "answer": "Answer in two sentences and stay positive about your employer. Say what the new role gives you that you cannot get where you are, such as more ownership of client delivery. If you had a contract that ended, say so plainly. Show one long commitment from your work or studies."
+        },
+        {
+          "question": "This role asks for more years than you have. Why should we consider you?",
+          "answer": "Agree on the number, then move to evidence. Match two of their main responsibilities to work you have done and say what you owned. Name one gap and how you are closing it. Offer to show it through a task or a walkthrough."
+        },
+        {
+          "question": "What questions do you have for us?",
+          "answer": "Ask things that help you decide. How will success be judged after six months? What does the team find hardest right now? How do you evaluate the AI systems you ship? How much time is spent with clients? Leave salary and leave policy for the recruiter unless they raise it."
+        }
+      ],
+      "checklist": [
+        "Write eight stories in the practice sheet",
+        "Tell each story aloud in under two minutes",
+        "Decide your salary range and minimum before a recruiter call"
+      ]
     }
   ],
   "sources": [
@@ -379,6 +737,30 @@
       "title": "Gboard Help - Copy and paste sections of text",
       "url": "https://support.google.com/gboard/answer/10742542?hl=en-GB",
       "note": "Saving and pinning copied text in Gboard. See the fresher action chapter. Other keyboards can work differently."
+    },
+    {
+      "id": "S6",
+      "title": "Cloud Security Alliance - The OWASP Top 10 for LLM Applications 2026",
+      "url": "https://cloudsecurityalliance.org/blog/2026/10/21/the-owasp-top-10-for-llm-applications-2026-what-changed-and-why-it-matters",
+      "note": "A summary of the main security risks for LLM applications. See chapter 13."
+    },
+    {
+      "id": "S7",
+      "title": "NVIDIA NeMo - RAG evaluation metrics",
+      "url": "https://docs.nvidia.com/nemo-platform/documentation/evaluate-models/metrics/rag-metrics",
+      "note": "Definitions of context recall, context precision, and faithfulness. See chapter 13."
+    },
+    {
+      "id": "S8",
+      "title": "Microsoft Learn - Message transfers, locks, and settlement",
+      "url": "https://learn.microsoft.com/en-us/azure/service-bus-messaging/message-transfers-locks-settlement",
+      "note": "How a queue redelivers messages and uses a dead-letter queue. See chapter 15."
+    },
+    {
+      "id": "S9",
+      "title": "Aced - Forward deployed engineer interview guide",
+      "url": "https://www.aced.io/blog/forward-deployed-engineer-interview-the-definitive-2026-guide-fde",
+      "note": "A training company’s description of a common interview loop. See chapters 12, 16, and 17. Formats vary by employer."
     }
   ]
 }

@@ -142,8 +142,9 @@ main { max-width: 1550px; min-height: calc(100vh - 165px); margin: auto; padding
 .empty-state h3 { font-size: 30px; font-weight: 400; line-height: 1.15; letter-spacing: -1px; margin: 24px 0 15px; }
 .empty-state p { font-size: 13px; color: var(--muted); line-height: 1.9; max-width: 470px; margin: 0 0 24px; }
 .reader-layout { display: grid; grid-template-columns: 228px minmax(0,1fr); gap: 26px; align-items: start; }
-.contents { border-top: 1px solid var(--ink); position: sticky; top: 20px; }
+.contents { border-top: 1px solid var(--ink); position: sticky; top: 20px; max-height: calc(100vh - 40px); overflow-y: auto; }
 .contents>.eyebrow { padding: 17px 0 8px; margin: 0; }
+.contents>.contents-group { padding-top: 24px; }
 .chapter-nav { display: flex; align-items: baseline; gap: 10px; width: 100%; text-align: left; background: none; border: 0; border-bottom: 1px solid var(--line); padding: 13px 8px 13px 0; font-size: 11px; line-height: 1.5; color: var(--muted); }
 .chapter-nav.active { color: var(--accent); font-weight: 500; }
 .chapter-nav:hover { color: var(--accent); }
@@ -498,3 +499,10 @@ html[data-language="en"] #language-en, html[data-language="hinglish"] #language-
     --line: #dfdfe3; --accent: #002fa7; --body-text: #505057; color-scheme: light;
   }
 }
+.interview-shortcut { margin-top: 14px; }
+.practice-questions { margin-top: 30px; padding-top: 23px; border-top: 1px solid var(--line); }
+.practice-questions h3 { font-size: 15px; font-weight: 500; margin: 0; }
+.practice-question { border-bottom: 1px solid var(--line); }
+.practice-question summary { cursor: pointer; padding: 15px 0; font-size: 14px; line-height: 1.6; color: var(--ink); }
+.practice-question summary:hover, .practice-question[open] summary { color: var(--accent); }
+.practice-question p { font-size: 14px; line-height: 1.9; color: var(--body-text); margin: 0; padding: 0 0 20px; }

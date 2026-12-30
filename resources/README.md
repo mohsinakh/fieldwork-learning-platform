@@ -35,8 +35,16 @@ The chapter IDs are:
 - `routine`
 - `review`
 - `fresher-actions`
+- `interview-projects`
+- `interview-ai`
+- `interview-coding`
+- `interview-design`
+- `interview-case`
+- `interview-behavioural`
 
 ## Change the guide
+
+Interview chapters use `"track": "interview"` and a `questions` list. Keep the questions in English in both languages, and translate only the answers.
 
 Edit `booklet.json`, then run `npm run booklet` to update the PDF. PDF generation needs Python with ReportLab. The frontend itself has no Python dependency.
 
