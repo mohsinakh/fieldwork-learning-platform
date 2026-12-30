@@ -1,27 +1,36 @@
 # Fieldwork design
 
-The interface uses the Swiss anchor from the user-selected [frontend-design skill](https://github.com/Ilm-Alan/frontend-design/blob/main/SKILL.md). The guide and interface copy follow the humanizer skill, using direct instructions and examples without repeated summary lines.
+The site is for reading and studying, often on a phone. Content comes first, and each page has one obvious next step.
+
+## Rules
+
+- Body text is 18 px. Supporting text is 16 px. Only the phone navigation labels are smaller, at 13 px.
+- Write phone styles first, then add wider layouts at 700 px and 1000 px.
+- Buttons and form fields are at least 44 px high.
+- Keep the reading column under about 70 characters.
+- Use sentence case. Avoid decorative numbers, labels above headings, and counters that do not help someone decide what to do.
+- Filled buttons are for the next step. Everything else is outlined or a link.
 
 ## Layout
 
-The home page has one guide and today's study tasks. Files appear in the relevant guide chapters. There is no separate library or catalog of guides that have not been added.
-
-Large chapter numbers connect the overview and reader. Counts come from the guide data. Desktop readers get a sticky contents list; smaller screens use a chapter selector. The study plan and application tracker use the same grid and form styles.
+Phones have a bottom navigation bar. From 1000 px it becomes a sidebar that also lists each career route. Home shows one card per route and one for the job guide, then today's tasks. A route page opens the stage you are working on and keeps the others closed.
 
 ## Tokens
 
-| Role | Value |
-| --- | --- |
-| Main surface | Dark `#101114`; light `#FFFFFF` |
-| Secondary surface | Dark `#191B20`; light `#F7F7F8` |
-| Accent | Dark text `#91ADFF`; light text and cover `#002FA7` |
-| Main text | Dark `#F1F2F6`; light `#171719` |
-| Secondary text | Dark `#A7ACB9`; light `#68686F` |
-| Rules | Dark `#343842`; light `#DFDFE3`, 1 px |
-| Typography | Helvetica Neue, with Helvetica and generic sans-serif fallbacks |
+Colours are variables at the top of `styles.css`.
 
-Dark is the default website theme. A header switch restores the light palette. The blue cover stays the same in both themes. Language and theme switches remain visible in a second header row on small screens. The PDF uses Helvetica and the light palette. Counts show saved user activity; empty records stay empty.
+| Role | Dark | Light |
+| --- | --- | --- |
+| Page | `#14161c` | `#ffffff` |
+| Card | `#1d2029` | `#f4f6fb` |
+| Text | `#f2f3f7` | `#191b22` |
+| Supporting text | `#b0b6c5` | `#565d6e` |
+| Links | `#a3bbff` | `#002fa7` |
+| Buttons | `#3d63d2` | `#002fa7` |
+| Finished work | `#7bd3a4` | `#17754a` |
+
+Type is Atkinson Hyperlegible Next, which was designed to keep similar letters easy to tell apart. The font file and its licence are in `assets/fonts/`. The PDF keeps its own Helvetica layout.
 
 ## Storage
 
-User state uses browser `localStorage`. The site reads its guide and attachment manifest from static JSON files. It makes no requests to an application backend.
+User state uses browser `localStorage`. Career routes keep their progress under their own ID, separate from the job guide. The site reads its content from static JSON files and makes no requests to an application backend.

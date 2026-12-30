@@ -20,66 +20,53 @@
     } catch { /* Dark mode and English remain available without storage. */ }
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#002FA7">
-  <meta name="description" content="Prepare for your next role with a practical job preparation playbook, study resources, and an application tracker that saves your notes in this browser.">
-  <title>Fieldwork — Career preparation</title>
+  <meta name="theme-color" content="#14161c">
+  <meta name="description" content="Career routes from basics to interviews, a job preparation guide, and an application tracker. Free, in English and Hinglish.">
+  <title>Fieldwork</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/atkinson-hyperlegible-next.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <script src="localization.js" defer></script>
+  <script src="routes.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
     <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 5C9 3 5 3 2 4v15c3-1 7-1 10 1 3-2 7-2 10-1V4c-3-1-7-1-10 1Zm0 0v15"/></symbol>
-    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
-    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Z"/></symbol>
     <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 11h18m-14 4h3m4 0h3m-10 3h3"/></symbol>
     <symbol id="i-case" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V4h8v3M3 12c5 4 13 4 18 0m-9 1v4"/></symbol>
     <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
-    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
     <symbol id="i-up" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
     <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
-    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
-    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
-    <symbol id="i-save" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4Z"/></symbol>
-    <symbol id="i-file" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5Zm9 0v6h5M8 13h8m-8 4h5"/></symbol>
     <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
     <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
-    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
     <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></symbol>
-    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 18C-1 5 14 3 21 3c0 14-6 21-16 15Zm0 0L16 8"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3Z"/></symbol>
+    <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H16a3.5 3.5 0 0 0 0-7H8a3.5 3.5 0 0 1 0-7h7.5"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
   </defs></svg>
-  <aside class="sidebar" id="sidebar" aria-label="Main navigation">
-    <a href="#overview" class="brand"><span class="brand-mark"><svg class="icon"><use href="#i-book"/></svg></span>fieldwork.</a>
-    <div class="workspace-label">Learning workspace</div>
-    <nav class="main-nav">
-      <a href="#overview" data-nav="overview"><span class="nav-index" aria-hidden="true">01</span>Overview</a>
-      <a href="#booklet" data-nav="booklet"><span class="nav-index" aria-hidden="true">02</span>Job-ready playbook</a>
-      <a href="#planner" data-nav="planner"><span class="nav-index" aria-hidden="true">03</span>My study plan</a>
-      <a href="#applications" data-nav="applications"><span class="nav-index" aria-hidden="true">04</span>Application tracker</a>
+  <header class="topbar">
+    <a href="#overview" class="brand">Fieldwork</a>
+    <form id="global-search" class="search-box" role="search"><input name="q" type="search" aria-label="Search topics" placeholder="Search topics" autocomplete="off"><button class="icon-button search-trigger" type="button" aria-label="Search"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></button></form>
+    <div class="preferences" role="group" aria-label="Display preferences">
+      <button id="language-toggle" class="language-toggle" type="button" role="switch" aria-checked="false" aria-label="Read in Hinglish"><span>English</span><span>Hinglish</span></button>
+      <button id="theme-toggle" class="icon-button" type="button" role="switch" aria-checked="true" aria-label="Dark mode"><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg><span id="theme-label" class="sr-only">Dark</span></button>
+    </div>
+  </header>
+  <div class="layout">
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#overview" data-nav="overview"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg><span>Home</span></a>
+      <a href="#routes" data-nav="routes"><svg class="icon" aria-hidden="true"><use href="#i-route"/></svg><span>Routes</span></a>
+      <div id="route-links"></div>
+      <a href="#booklet" data-nav="booklet"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg><span>Job guide</span></a>
+      <a href="#planner" data-nav="planner"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg><span>Study plan</span></a>
+      <a href="#applications" data-nav="applications"><svg class="icon" aria-hidden="true"><use href="#i-case"/></svg><span>Applications</span></a>
+      <p class="saved-note">Your progress is saved in this browser only.</p>
     </nav>
-    <a class="sidebar-guide" href="#booklet"><span>Start with the guide</span><strong>Resume, job search,<br>and interview advice.</strong><svg class="icon"><use href="#i-arrow"/></svg></a>
-    <div class="sidebar-bottom"><svg class="icon" aria-hidden="true"><use href="#i-save"/></svg><p>Saved on this browser<small>Your progress stays on this device.</small></p></div>
-  </aside>
-  <div class="site-content">
-    <header class="topbar">
-      <button class="icon-button mobile-menu" id="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="sidebar"><svg class="icon"><use href="#i-menu"/></svg></button>
-      <div class="breadcrumb">Workspace <span>/</span> <strong id="breadcrumb" data-guide-content>Overview</strong></div>
-      <form id="global-search" class="search-box" role="search"><button class="icon-button search-trigger" type="button" aria-label="Search the guide"><svg class="icon"><use href="#i-search"/></svg></button><input name="q" aria-label="Search the guide" placeholder="Search the guide" autocomplete="off"><kbd>/</kbd></form>
-      <a class="header-guide" href="#booklet">Read the guide<svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></a>
-      <div class="preferences" aria-label="Display preferences">
-        <div class="language-control" role="group" aria-label="Reading language">
-          <span id="language-en">English</span>
-          <button id="language-toggle" class="preference-switch" type="button" role="switch" aria-checked="false" aria-label="Read in Hinglish" aria-describedby="language-en language-hinglish"><span class="switch-knob"></span></button>
-          <span id="language-hinglish">Hinglish</span>
-        </div>
-        <button id="theme-toggle" class="theme-control" type="button" role="switch" aria-checked="true" aria-label="Dark mode"><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg><span id="theme-label">Dark</span><span class="preference-switch" aria-hidden="true"><span class="switch-knob"></span></span></button>
-      </div>
-    </header>
-    <main id="main" tabindex="-1"><div class="loading">Loading workspace…</div></main>
-    <footer class="site-footer"><a href="#overview">fieldwork.</a><nav aria-label="Footer navigation"><a href="#booklet">Playbook</a><a href="#applications">Applications</a><a href="#planner">Study plan</a></nav></footer>
+    <main id="main" tabindex="-1"><p class="loading">Loading…</p></main>
   </div>
   <dialog id="modal" aria-labelledby="modal-title"></dialog>
   <div id="toast" role="status" aria-live="polite"></div>

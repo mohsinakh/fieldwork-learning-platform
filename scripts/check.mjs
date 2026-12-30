@@ -45,7 +45,46 @@ for (const resource of resources) {
   await access(resolve(root, resource.path));
 }
 await access(resolve(root, 'resources/files/job-ready-playbook.pdf'));
-const publicContent = JSON.stringify({book,resources,languages}) + await readFile(resolve(root,'index.html'),'utf8');
+const routeIds = JSON.parse(await readFile(resolve(root, 'resources/routes/index.json')));
+assert.ok(routeIds.length && new Set(routeIds).size === routeIds.length, 'Route list must have unique ids');
+const routes = [];
+let lessonCount = 0;
+for (const id of routeIds) {
+  assert.match(id, /^[a-z0-9-]+$/, `Route id ${id} must be lowercase words joined by hyphens`);
+  const route = JSON.parse(await readFile(resolve(root, `resources/routes/${id}.json`)));
+  const at = lesson => `${id}/${lesson.id}`;
+  assert.equal(route.id, id, `${id}.json must have the same id as its file name`);
+  const stages = route.stages.map(stage => stage.id), lessons = route.lessons.map(lesson => lesson.id);
+  assert.equal(new Set(stages).size, stages.length); assert.equal(new Set(lessons).size, lessons.length);
+  const order = route.lessons.map(lesson => stages.indexOf(lesson.stage));
+  assert.ok(order.every((stage, i) => stage >= 0 && stage >= (order[i - 1] ?? 0)), `${id}: lessons must follow the stage order`);
+  for (const stage of stages) assert.ok(order.includes(stages.indexOf(stage)), `${id}: stage ${stage} has no lessons`);
+  for (const lesson of route.lessons) {
+    assert.ok(['topic', 'interview'].includes(lesson.type), `Unknown lesson type in ${at(lesson)}`);
+    if (lesson.type === 'topic') assert.ok(lesson.hours > 0 && ['deep', 'working', 'optional'].includes(lesson.depth), `Hours or depth missing in ${at(lesson)}`);
+    else assert.ok(lesson.minutes > 0, `Minutes missing in ${at(lesson)}`);
+    for (const link of lesson.links || []) assert.ok(link.title && link.url.startsWith('https://'), `Bad link in ${at(lesson)}`);
+    for (const file of lesson.files || []) { assert.ok(file.path.startsWith('resources/files/') && !file.path.includes('..')); await access(resolve(root, file.path)); }
+  }
+  for (const language of ['en', 'hinglish']) {
+    const text = route.text[language];
+    assert.ok(text?.title && text.summary, `${id}: missing ${language} title or summary`);
+    assert.deepEqual(Object.keys(text.stages).sort(), [...stages].sort(), `${id}: ${language} stages do not match`);
+    assert.deepEqual(Object.keys(text.lessons).sort(), [...lessons].sort(), `${id}: ${language} lessons do not match`);
+    for (const stage of Object.values(text.stages)) assert.ok(stage.level && stage.title && stage.text);
+    for (const lesson of route.lessons) {
+      const own = text.lessons[lesson.id], original = route.text.en.lessons[lesson.id];
+      assert.ok(own.title && own.summary && own.check.length && own.check.length === original.check.length, `${language} text incomplete in ${at(lesson)}`);
+      if (lesson.type === 'topic') assert.ok(own.enough && own.deeper && own.build && own.learn.length && own.learn.length === original.learn.length, `${language} text incomplete in ${at(lesson)}`);
+      else {
+        assert.ok(own.sections.length === original.sections.length && own.example.label && own.example.text && own.questions.length && own.questions.every(item => item.answer), `${language} text incomplete in ${at(lesson)}`);
+        assert.deepEqual(own.questions.map(item => item.question), original.questions.map(item => item.question), 'Interview questions stay in English');
+      }
+    }
+  }
+  lessonCount += lessons.length; routes.push(route);
+}
+const publicContent = JSON.stringify({book,resources,languages,routes}) + await readFile(resolve(root,'index.html'),'utf8');
 assert.ok(!/linkedin\.com\/in\/|github\.com\/|mailto:|[\w.+-]+@[\w.-]+\.[a-z]{2,}/i.test(publicContent), 'Personal profile or email found in public content');
 await access(resolve(root, 'assets/favicon.svg'));
-console.log(`Checked ${book.chapters.length} chapters, ${book.sources.length} source references, ${resources.length} resource files, both reading languages, and public content privacy.`);
+console.log(`Checked ${routeIds.length} career ${routeIds.length === 1 ? 'route' : 'routes'} with ${lessonCount} topics, ${book.chapters.length} chapters, ${book.sources.length} source references, ${resources.length} resource files, both reading languages, and public content privacy.`);

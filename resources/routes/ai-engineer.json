@@ -1,0 +1,2019 @@
+{
+  "id": "ai-engineer",
+  "stages": [
+    {
+      "id": "basics"
+    },
+    {
+      "id": "llm"
+    },
+    {
+      "id": "rag"
+    },
+    {
+      "id": "agents"
+    },
+    {
+      "id": "production"
+    },
+    {
+      "id": "depth"
+    },
+    {
+      "id": "interview"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "python",
+      "stage": "basics",
+      "type": "topic",
+      "hours": 20,
+      "depth": "deep",
+      "links": [
+        {
+          "title": "The Python tutorial",
+          "url": "https://docs.python.org/3/tutorial/"
+        }
+      ]
+    },
+    {
+      "id": "sql-git",
+      "stage": "basics",
+      "type": "topic",
+      "hours": 12,
+      "depth": "working",
+      "links": [
+        {
+          "title": "SQLBolt interactive lessons",
+          "url": "https://sqlbolt.com/"
+        }
+      ]
+    },
+    {
+      "id": "apis",
+      "stage": "basics",
+      "type": "topic",
+      "hours": 14,
+      "depth": "working",
+      "links": [
+        {
+          "title": "FastAPI tutorial",
+          "url": "https://fastapi.tiangolo.com/tutorial/"
+        }
+      ]
+    },
+    {
+      "id": "ml-basics",
+      "stage": "basics",
+      "type": "topic",
+      "hours": 18,
+      "depth": "working",
+      "links": [
+        {
+          "title": "Google Machine Learning Crash Course",
+          "url": "https://developers.google.com/machine-learning/crash-course"
+        }
+      ]
+    },
+    {
+      "id": "llm-basics",
+      "stage": "llm",
+      "type": "topic",
+      "hours": 10,
+      "depth": "deep",
+      "links": [
+        {
+          "title": "Hugging Face LLM Course",
+          "url": "https://huggingface.co/learn/llm-course/chapter1/1"
+        }
+      ]
+    },
+    {
+      "id": "prompting",
+      "stage": "llm",
+      "type": "topic",
+      "hours": 8,
+      "depth": "working",
+      "links": [
+        {
+          "title": "Prompt Engineering Guide",
+          "url": "https://www.promptingguide.ai/"
+        }
+      ]
+    },
+    {
+      "id": "llm-apis",
+      "stage": "llm",
+      "type": "topic",
+      "hours": 10,
+      "depth": "deep",
+      "links": [
+        {
+          "title": "Pydantic validation",
+          "url": "https://pydantic.dev/docs/validation/latest/get-started/"
+        }
+      ]
+    },
+    {
+      "id": "embeddings",
+      "stage": "rag",
+      "type": "topic",
+      "hours": 8,
+      "depth": "working",
+      "links": [
+        {
+          "title": "Vector similarity explained",
+          "url": "https://www.pinecone.io/learn/vector-similarity/"
+        }
+      ]
+    },
+    {
+      "id": "ingestion",
+      "stage": "rag",
+      "type": "topic",
+      "hours": 10,
+      "depth": "deep",
+      "links": [
+        {
+          "title": "Chunking strategies",
+          "url": "https://www.pinecone.io/learn/chunking-strategies/"
+        }
+      ]
+    },
+    {
+      "id": "hybrid",
+      "stage": "rag",
+      "type": "topic",
+      "hours": 12,
+      "depth": "deep",
+      "links": [
+        {
+          "title": "Hybrid search and rank fusion",
+          "url": "https://learn.microsoft.com/en-us/azure/search/hybrid-search-ranking"
+        }
+      ]
+    },
+    {
+      "id": "evaluation",
+      "stage": "rag",
+      "type": "topic",
+      "hours": 14,
+      "depth": "deep",
+      "links": [
+        {
+          "title": "Ragas metrics",
+          "url": "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/"
+        }
+      ]
+    },
+    {
+      "id": "tools",
+      "stage": "agents",
+      "type": "topic",
+      "hours": 8,
+      "depth": "deep",
+      "links": [
+        {
+          "title": "Building effective agents",
+          "url": "https://www.anthropic.com/engineering/building-effective-agents"
+        }
+      ]
+    },
+    {
+      "id": "workflows",
+      "stage": "agents",
+      "type": "topic",
+      "hours": 12,
+      "depth": "working",
+      "links": [
+        {
+          "title": "LangGraph overview",
+          "url": "https://docs.langchain.com/oss/python/langgraph/overview"
+        }
+      ]
+    },
+    {
+      "id": "mcp",
+      "stage": "agents",
+      "type": "topic",
+      "hours": 6,
+      "depth": "working",
+      "links": [
+        {
+          "title": "Introduction to MCP",
+          "url": "https://modelcontextprotocol.io/docs/getting-started/intro"
+        }
+      ]
+    },
+    {
+      "id": "voice",
+      "stage": "agents",
+      "type": "topic",
+      "hours": 12,
+      "depth": "optional",
+      "links": [
+        {
+          "title": "LiveKit Agents documentation",
+          "url": "https://docs.livekit.io/agents/"
+        }
+      ]
+    },
+    {
+      "id": "pipelines",
+      "stage": "production",
+      "type": "topic",
+      "hours": 10,
+      "depth": "working",
+      "links": [
+        {
+          "title": "Queue messages, locks and settlement",
+          "url": "https://learn.microsoft.com/en-us/azure/service-bus-messaging/message-transfers-locks-settlement"
+        }
+      ]
+    },
+    {
+      "id": "deployment",
+      "stage": "production",
+      "type": "topic",
+      "hours": 12,
+      "depth": "working",
+      "links": [
+        {
+          "title": "Get started with Docker",
+          "url": "https://docs.docker.com/get-started/"
+        }
+      ]
+    },
+    {
+      "id": "observability",
+      "stage": "production",
+      "type": "topic",
+      "hours": 8,
+      "depth": "working",
+      "links": [
+        {
+          "title": "Langfuse observability",
+          "url": "https://langfuse.com/docs/observability/overview"
+        }
+      ]
+    },
+    {
+      "id": "security",
+      "stage": "production",
+      "type": "topic",
+      "hours": 8,
+      "depth": "deep",
+      "links": [
+        {
+          "title": "OWASP risks for LLM applications",
+          "url": "https://genai.owasp.org/llm-top-10/"
+        }
+      ]
+    },
+    {
+      "id": "transformers",
+      "stage": "depth",
+      "type": "topic",
+      "hours": 14,
+      "depth": "working",
+      "links": [
+        {
+          "title": "Hugging Face: how Transformers work",
+          "url": "https://huggingface.co/learn/llm-course/chapter1/4"
+        }
+      ]
+    },
+    {
+      "id": "fine-tuning",
+      "stage": "depth",
+      "type": "topic",
+      "hours": 14,
+      "depth": "working",
+      "links": [
+        {
+          "title": "Hugging Face PEFT",
+          "url": "https://huggingface.co/docs/peft/index"
+        }
+      ]
+    },
+    {
+      "id": "serving",
+      "stage": "depth",
+      "type": "topic",
+      "hours": 8,
+      "depth": "optional",
+      "links": [
+        {
+          "title": "vLLM documentation",
+          "url": "https://docs.vllm.ai/en/latest/"
+        }
+      ]
+    },
+    {
+      "id": "interview-projects",
+      "stage": "interview",
+      "type": "interview",
+      "minutes": 8,
+      "links": [
+        {
+          "title": "Common interview rounds, from a training company",
+          "url": "https://www.aced.io/blog/forward-deployed-engineer-interview-the-definitive-2026-guide-fde"
+        }
+      ],
+      "files": [
+        {
+          "title": "Interview practice sheet",
+          "path": "resources/files/interview-practice-sheet.md"
+        }
+      ]
+    },
+    {
+      "id": "interview-ai",
+      "stage": "interview",
+      "type": "interview",
+      "minutes": 12,
+      "links": [
+        {
+          "title": "RAG metric definitions",
+          "url": "https://docs.nvidia.com/nemo-platform/documentation/evaluate-models/metrics/rag-metrics"
+        },
+        {
+          "title": "LLM security risks, 2026 summary",
+          "url": "https://cloudsecurityalliance.org/blog/2026/10/21/the-owasp-top-10-for-llm-applications-2026-what-changed-and-why-it-matters"
+        }
+      ],
+      "files": [
+        {
+          "title": "Interview practice sheet",
+          "path": "resources/files/interview-practice-sheet.md"
+        }
+      ]
+    },
+    {
+      "id": "interview-coding",
+      "stage": "interview",
+      "type": "interview",
+      "minutes": 8,
+      "links": [
+        {
+          "title": "NeetCode roadmap",
+          "url": "https://neetcode.io/roadmap"
+        }
+      ],
+      "files": [
+        {
+          "title": "Interview practice sheet",
+          "path": "resources/files/interview-practice-sheet.md"
+        }
+      ]
+    },
+    {
+      "id": "interview-design",
+      "stage": "interview",
+      "type": "interview",
+      "minutes": 9,
+      "links": [
+        {
+          "title": "How a queue redelivers messages",
+          "url": "https://learn.microsoft.com/en-us/azure/service-bus-messaging/message-transfers-locks-settlement"
+        }
+      ],
+      "files": [
+        {
+          "title": "Interview practice sheet",
+          "path": "resources/files/interview-practice-sheet.md"
+        }
+      ]
+    },
+    {
+      "id": "interview-case",
+      "stage": "interview",
+      "type": "interview",
+      "minutes": 7,
+      "links": [
+        {
+          "title": "Case and client rounds, from a training company",
+          "url": "https://www.aced.io/blog/forward-deployed-engineer-interview-the-definitive-2026-guide-fde"
+        }
+      ],
+      "files": [
+        {
+          "title": "Interview practice sheet",
+          "path": "resources/files/interview-practice-sheet.md"
+        }
+      ]
+    },
+    {
+      "id": "interview-behavioural",
+      "stage": "interview",
+      "type": "interview",
+      "minutes": 7,
+      "links": [],
+      "files": [
+        {
+          "title": "Interview practice sheet",
+          "path": "resources/files/interview-practice-sheet.md"
+        }
+      ]
+    }
+  ],
+  "text": {
+    "en": {
+      "title": "AI engineer",
+      "summary": "A route from Python basics to running AI systems in production. Each topic says what to understand, how deep to go, and what to build before you move on.",
+      "stages": {
+        "basics": {
+          "level": "Basic",
+          "title": "Programming and data basics",
+          "text": "The skills every later step depends on. If you already write Python at work, take the self-test and move on."
+        },
+        "llm": {
+          "level": "Basic",
+          "title": "How LLMs work and how to call them",
+          "text": "Enough theory to predict how a model will behave, and enough practice to use it reliably from code."
+        },
+        "rag": {
+          "level": "Intermediate",
+          "title": "Retrieval and RAG",
+          "text": "Give a model the right information, then prove that it used it."
+        },
+        "agents": {
+          "level": "Intermediate",
+          "title": "Agents, tools and voice",
+          "text": "Let a model choose actions while you keep control of what it can do."
+        },
+        "production": {
+          "level": "Advanced",
+          "title": "Running AI in production",
+          "text": "Many demos stop before this stage. It is where you learn to make a system safe, fast, and possible to debug."
+        },
+        "depth": {
+          "level": "Advanced",
+          "title": "Going deeper into models",
+          "text": "Learn this after you can ship. You need the ideas for interviews and the details only when a project calls for them."
+        },
+        "interview": {
+          "level": "Interview",
+          "title": "Interview rounds",
+          "text": "Practise once you have finished the intermediate stage. Start earlier if you already have an interview date."
+        }
+      },
+      "lessons": {
+        "python": {
+          "title": "Python for real programs",
+          "summary": "Almost all AI application code you will read or write is Python. Aim for clean, tested programs, beyond short notebook cells.",
+          "learn": [
+            "Functions, classes, modules, and virtual environments",
+            "Lists, dictionaries, sets, and what each operation costs",
+            "Type hints, dataclasses, and validation with Pydantic",
+            "Exceptions, logging, files, and JSON",
+            "Testing with pytest",
+            "async and await, and when they help"
+          ],
+          "enough": "Stop when you can build a small command-line tool with tests in one sitting. You do not need metaclasses or advanced decorators yet.",
+          "deeper": "Generators, context managers, concurrency limits, and profiling slow code.",
+          "build": "Write a tool that reads a folder of messy JSON files, validates each one, and reports the errors in a CSV.",
+          "check": [
+            "I can explain when async helps and when it does not",
+            "I can write a test for a function that calls an API"
+          ]
+        },
+        "sql-git": {
+          "title": "SQL, Git and the command line",
+          "summary": "Business data usually sits in a database, and teams share code through Git. Interviewers assume you know both.",
+          "learn": [
+            "SELECT, WHERE, GROUP BY, and the main joins",
+            "Window functions such as ROW_NUMBER",
+            "Indexes, and how to read a simple query plan",
+            "Git branches, pull requests, conflicts, and undoing a change",
+            "Shell basics: paths, pipes, environment variables, and processes"
+          ],
+          "enough": "You should be able to write a join with grouping without looking it up. You do not need to manage a database server.",
+          "deeper": "Transactions, isolation levels, and choosing between relational and document databases.",
+          "build": "Load a public CSV into PostgreSQL and answer ten questions with SQL. Keep the work in a Git repository with small commits.",
+          "check": [
+            "I can get the latest row for each user with a window function",
+            "I can resolve a merge conflict without losing work"
+          ]
+        },
+        "apis": {
+          "title": "APIs and backend basics",
+          "summary": "An AI feature usually reaches users through an API. You need to build one and call others safely.",
+          "learn": [
+            "HTTP methods, status codes, headers, and JSON bodies",
+            "Building endpoints with FastAPI and validating input",
+            "Authentication basics: API keys, tokens, and keeping secrets out of code",
+            "Timeouts, retries with backoff, and rate limits",
+            "Saving data, and caching with Redis"
+          ],
+          "enough": "You should be able to build, test, and document a three-endpoint service. Leave microservice theory for later.",
+          "deeper": "Streaming responses, WebSockets, background jobs, and idempotency keys.",
+          "build": "Build a notes API with login, search, and tests. Add one endpoint that calls an outside API with a timeout and retries.",
+          "check": [
+            "I can explain which errors are safe to retry",
+            "My service returns a clear error for bad input"
+          ]
+        },
+        "ml-basics": {
+          "title": "Machine learning basics",
+          "summary": "You may never train a model from scratch at work, but you must understand data, errors, and metrics to judge any AI system.",
+          "learn": [
+            "Training, validation, and test sets, and why they stay separate",
+            "Overfitting, and how to notice it",
+            "Precision, recall, F1, and the confusion matrix",
+            "Loss and gradient descent as ideas",
+            "What a neural network layer does",
+            "Vectors, dot products, and basic probability"
+          ],
+          "enough": "Understand the ideas and use the metrics correctly. You do not need to derive backpropagation by hand at this stage.",
+          "deeper": "Class imbalance, calibration, data leakage, and choosing a decision threshold.",
+          "build": "Train a simple text classifier with scikit-learn. Write half a page on which errors it makes and why.",
+          "check": [
+            "I can choose between precision and recall for a real case",
+            "I can explain data leakage with an example"
+          ]
+        },
+        "llm-basics": {
+          "title": "How a language model produces text",
+          "summary": "When you know how the model works, its mistakes stop being surprising.",
+          "learn": [
+            "Tokens, and why they decide cost and limits",
+            "Next-token prediction, one token at a time",
+            "Context window, and what happens to long input",
+            "Temperature and top-p",
+            "Embeddings as a way to represent meaning",
+            "Attention, explained in words",
+            "Pretraining, instruction tuning, and preference tuning",
+            "Why hallucinations happen"
+          ],
+          "enough": "You should be able to explain each idea to a friend in one minute. Leave the matrix maths for the advanced stage.",
+          "deeper": "Reasoning models, mixture of experts, and how context length affects attention to detail.",
+          "build": "Send one prompt twenty times at two temperatures. Compare how the answers vary, and count the tokens.",
+          "check": [
+            "I can explain why the model can sound sure and be wrong",
+            "I can estimate the cost of a request from its tokens"
+          ]
+        },
+        "prompting": {
+          "title": "Prompting and context",
+          "summary": "Prompting is writing a clear specification. The bigger skill is deciding what the model needs to see and what to leave out.",
+          "learn": [
+            "Clear instructions, role, constraints, and output format",
+            "Examples, and when they help or mislead",
+            "Separating instructions from user data",
+            "Breaking a task into smaller calls",
+            "Managing long conversations: trimming and summarising",
+            "Versioning prompts and testing changes"
+          ],
+          "enough": "Stop collecting prompt tricks. You are done when you improve a prompt by checking it against test cases, not by feeling.",
+          "deeper": "Prompt caching, choosing context for long tasks, and automatic prompt optimisation.",
+          "build": "Write a prompt that extracts five fields from an email. Test it on twenty varied emails and record what each change fixed or broke.",
+          "check": [
+            "I have a test set for at least one prompt",
+            "I can show a prompt change that made results worse"
+          ]
+        },
+        "llm-apis": {
+          "title": "Using LLM APIs reliably",
+          "summary": "A model call is a slow network call with an unpredictable answer. Your code has to expect that.",
+          "learn": [
+            "Message roles and multi-turn conversations",
+            "Structured output, plus validation in your own code",
+            "Streaming, and why it feels faster",
+            "Timeouts, retries, and rate limits",
+            "Token counting, cost tracking, and output limits",
+            "Comparing models on quality, speed, and price",
+            "Running a small open model locally"
+          ],
+          "enough": "You are ready to move on when your code survives a timeout, a refusal, and broken output without crashing.",
+          "deeper": "Batch processing, fallback between providers, and routing easy requests to smaller models.",
+          "build": "Build an email extractor behind an API. Validate its output, log the cost per request, and add a fallback for failures.",
+          "check": [
+            "My code handles invalid model output",
+            "I know the average cost and p95 latency of my endpoint"
+          ]
+        },
+        "embeddings": {
+          "title": "Embeddings and vector search",
+          "summary": "Embeddings turn text into numbers so that similar meanings sit close together. This is how a system finds text that does not share the same words.",
+          "learn": [
+            "What an embedding model does",
+            "Cosine similarity, dot product, and Euclidean distance",
+            "Exact search and approximate indexes such as HNSW",
+            "FAISS, and databases with vector support",
+            "Filtering by metadata",
+            "Why you must re-embed when you change the model"
+          ],
+          "enough": "You should be able to build a small search by hand and explain the speed and recall trade-off. You do not need to write an index algorithm.",
+          "deeper": "Index tuning, vector compression, and embeddings for more than one language.",
+          "build": "Embed 500 short texts. Build exact search with NumPy, then FAISS, and compare results and speed.",
+          "check": [
+            "I can explain why search missed an obvious match",
+            "I know which similarity metric my embedding model expects"
+          ]
+        },
+        "ingestion": {
+          "title": "Document parsing and chunking",
+          "summary": "If the text is parsed badly, nothing later can fix it. Spend real time here.",
+          "learn": [
+            "Reading PDFs, scans, tables, and headings",
+            "OCR, and how to spot poor output",
+            "Splitting by structure instead of a fixed length",
+            "Overlap, and keeping the parent section",
+            "Storing source, page, date, and access rights with every chunk",
+            "Updating and deleting documents"
+          ],
+          "enough": "You are done when you can open any chunk and trace it back to the exact page. Read fifty chunks yourself before tuning anything.",
+          "deeper": "Layout-aware parsing, vision models for complex pages, and adding context to each chunk.",
+          "build": "Parse ten varied PDFs, including one scan and one with tables. Write down every way the parsing failed.",
+          "check": [
+            "Each chunk carries its source and page",
+            "I have read my own chunks and fixed the worst cases"
+          ]
+        },
+        "hybrid": {
+          "title": "Hybrid search, reranking and grounded answers",
+          "summary": "This is the main RAG flow: find candidates in two ways, put the best first, and make the model answer from them.",
+          "learn": [
+            "BM25 keyword search beside vector search",
+            "Merging ranked lists with reciprocal rank fusion",
+            "Reranking the top results with a cross-encoder",
+            "Rewriting unclear or multi-part questions",
+            "Citations, checked in code",
+            "Saying that the answer was not found"
+          ],
+          "enough": "You should be able to draw the flow from memory and say what each stage adds, with numbers from your own test.",
+          "deeper": "Agentic retrieval, graph-based retrieval, and long context compared with retrieval.",
+          "build": "Build question answering over fifty documents with citations. Compare vector only, hybrid, and hybrid with reranking on the same questions.",
+          "check": [
+            "I can show that each stage improved a metric",
+            "My system refuses when the evidence is missing"
+          ]
+        },
+        "evaluation": {
+          "title": "Evaluation",
+          "summary": "This skill separates someone who built a demo from someone trusted with a real system. Give it more time than feels natural.",
+          "learn": [
+            "Building a test set from real or realistic questions",
+            "Labelling, and checking that two people agree",
+            "Recall@k, context recall, and context precision",
+            "Faithfulness and answer correctness",
+            "LLM as a judge, and testing the judge",
+            "Error analysis: reading failures and grouping them",
+            "Running evaluation in CI"
+          ],
+          "enough": "Go deep here. You are done when you can defend every number: how many cases, who labelled them, and what the number does not show.",
+          "deeper": "Confidence intervals, online evaluation, and evaluating multi-step agents.",
+          "build": "Label 50 to 100 questions for your RAG project. Publish the scores, the failure groups, and one fix that worked.",
+          "check": [
+            "I can separate a retrieval failure from a generation failure",
+            "I have measured how often my judge agrees with a person"
+          ]
+        },
+        "tools": {
+          "title": "Tool calling",
+          "summary": "The model asks for a function with arguments. Your code decides whether to run it. Most agent work comes down to doing this well.",
+          "learn": [
+            "The loop: request, tool call, result, next step",
+            "Tool names, descriptions, and typed inputs",
+            "Checking arguments and permissions in code",
+            "Errors that help the model recover",
+            "Step limits and stopping conditions",
+            "Asking a person before risky actions"
+          ],
+          "enough": "Build the loop yourself once, without a framework. After that, frameworks are easier to understand and debug.",
+          "deeper": "Parallel tool calls, choosing from many tools, and making actions safe to repeat.",
+          "build": "Write an agent loop in plain Python with three tools. Test ten requests, including two where no tool should be used.",
+          "check": [
+            "I can explain the loop without naming a framework",
+            "A risky tool in my project needs approval"
+          ]
+        },
+        "workflows": {
+          "title": "Workflows, state and multi-agent design",
+          "summary": "Longer tasks need state, checkpoints, and clear steps. Learn the patterns first and the library second.",
+          "learn": [
+            "Prompt chaining, routing, and running steps in parallel",
+            "Orchestrator with workers, and evaluator with optimiser",
+            "State, checkpoints, and resuming after a failure",
+            "Short-term and long-term memory",
+            "Human review in the middle of a run",
+            "When several agents help, and when they add cost and confusion"
+          ],
+          "enough": "Know one framework well, such as LangGraph. You should also be able to say when plain code is enough.",
+          "deeper": "Testing the path an agent took, and handing work between agents.",
+          "build": "Rebuild your agent as a graph with a saved state and one human approval step. Stop it halfway and resume it.",
+          "check": [
+            "I can justify every agent in my design",
+            "My workflow resumes after a crash"
+          ]
+        },
+        "mcp": {
+          "title": "Model Context Protocol",
+          "summary": "MCP is an open standard that lets AI applications connect to tools and data in the same way, so each connection is not custom work.",
+          "learn": [
+            "Hosts, clients, and servers",
+            "Tools, resources, and prompts",
+            "Local and remote servers",
+            "Writing tool descriptions that a model can follow",
+            "Authentication, and trusting only known servers"
+          ],
+          "enough": "Build one server and connect it to one client. Reading the whole specification is not needed for most roles.",
+          "deeper": "Authorisation for remote servers, and the risk of harmful tool descriptions.",
+          "build": "Wrap your notes API as an MCP server with two tools. Connect it to an AI application and fix the descriptions until the right tool is chosen.",
+          "check": [
+            "I can explain when MCP helps and when a direct function is simpler",
+            "I can name two security risks of connecting an unknown server"
+          ]
+        },
+        "voice": {
+          "title": "Voice agents",
+          "summary": "Voice adds strict time limits and messy human speech. Choose this topic if voice roles interest you.",
+          "learn": [
+            "Speech to text, model, and text to speech, all streaming",
+            "Detecting that the caller has finished",
+            "Interruptions, silence, and background noise",
+            "A latency budget for each stage, and p95",
+            "Short spoken answers, and confirming details aloud",
+            "Handing the call to a person"
+          ],
+          "enough": "Build one working call flow and measure it. You do not need to train speech models.",
+          "deeper": "Speech-to-speech models, phone networks, accents, and mixed languages such as Hinglish.",
+          "build": "Build an appointment agent for an imaginary business. Record the latency of each stage over thirty turns.",
+          "check": [
+            "I can say where every part of the delay comes from",
+            "My agent copes when the caller interrupts"
+          ]
+        },
+        "pipelines": {
+          "title": "Queues and long-running jobs",
+          "summary": "Reading a long document can take minutes. A user request should not wait that long, so the work moves to the background.",
+          "learn": [
+            "Queues and workers",
+            "Messages that arrive twice, and safe repeats",
+            "Retries and dead-letter queues",
+            "Storing job state, and showing progress",
+            "Parallel model calls within rate limits",
+            "Object storage, and choosing a database"
+          ],
+          "enough": "Understand one cloud’s queue, storage, and database well. The same ideas carry over to the others.",
+          "deeper": "Event-driven design, ordering, and recovering part of a failed job.",
+          "build": "Move document processing in your RAG project behind a queue. Stop a worker in the middle and show that no work is lost or repeated.",
+          "check": [
+            "Running the same job twice causes no harm",
+            "I know where failed jobs go and who looks at them"
+          ]
+        },
+        "deployment": {
+          "title": "Docker, CI/CD and cloud",
+          "summary": "Work that runs only on your laptop is hard to show and hard to trust. Learn to release it the same way every time.",
+          "learn": [
+            "Writing a small Dockerfile",
+            "Docker Compose for local services",
+            "CI that runs tests and evaluation",
+            "Deploying a container to one cloud",
+            "Secrets, environments, and rolling back",
+            "Health checks and basic scaling"
+          ],
+          "enough": "You should be able to release a change and undo it within minutes. For Kubernetes, know the main terms unless the job asks for more.",
+          "deeper": "Infrastructure as code, Kubernetes, and gradual releases.",
+          "build": "Deploy your project with a pipeline that blocks a release when tests or evaluation scores fail.",
+          "check": [
+            "Someone else can run my project from the README",
+            "I have practised a rollback"
+          ]
+        },
+        "observability": {
+          "title": "Tracing, cost and latency",
+          "summary": "When an answer goes wrong in production, you need to see every step that led to it.",
+          "learn": [
+            "Traces and spans across retrieval, model calls, and tools",
+            "Recording prompt version, model, tokens, and cost",
+            "Average, p50, and p95 latency",
+            "User feedback, and finding failures to review",
+            "Alerts for errors, cost, and quality",
+            "Keeping personal data out of logs"
+          ],
+          "enough": "You are done when you can take one bad answer and find its cause from the trace in five minutes.",
+          "deeper": "Sampling, OpenTelemetry, and turning production failures into test cases.",
+          "build": "Add tracing to your project. Cut either the cost or the p95 latency by a third, and show the evaluation score before and after.",
+          "check": [
+            "I can find the slowest step of any request",
+            "My logs hold no secrets or personal data"
+          ]
+        },
+        "security": {
+          "title": "Security and guardrails",
+          "summary": "A model cannot reliably tell instructions from data. Assume it can be tricked, and limit the damage.",
+          "learn": [
+            "Direct and indirect prompt injection",
+            "Least privilege for tools and data",
+            "Authorisation in code, using the user’s identity",
+            "Treating model output as untrusted input",
+            "Personal data: what to collect, mask, and delete",
+            "Input and output checks, and what they miss",
+            "Human approval for actions that are hard to undo"
+          ],
+          "enough": "You should be able to attack your own project and explain what stopped you. Know the main OWASP risks by idea, not by number.",
+          "deeper": "Red teaming, tenant isolation, and rules for health or financial data.",
+          "build": "Hide an instruction inside a document your agent reads. Record what happens, then add controls until the attack does no harm.",
+          "check": [
+            "The worst action my agent can take is limited",
+            "I have attack examples in my test set"
+          ]
+        },
+        "transformers": {
+          "title": "Inside the Transformer",
+          "summary": "Learn the parts well enough to follow a paper’s main idea and answer follow-up questions about attention.",
+          "learn": [
+            "Query, key, and value, with the shapes",
+            "Scaling, softmax, and the causal mask",
+            "Multi-head attention",
+            "Residual connections, normalisation, and feed-forward layers",
+            "Position information",
+            "The KV cache, and why long output costs time"
+          ],
+          "enough": "Write a small attention function yourself. If your resume says you built a model from scratch, you must be able to rebuild each part.",
+          "deeper": "Rotary positions, grouped-query attention, and mixture of experts.",
+          "build": "Write multi-head causal attention in PyTorch from an empty file, and compare its output with the built-in version.",
+          "check": [
+            "I can write the attention formula and explain each term",
+            "I can explain what the KV cache stores"
+          ]
+        },
+        "fine-tuning": {
+          "title": "Fine-tuning",
+          "summary": "Fine-tuning teaches behaviour, such as a format, a style, or a narrow decision. It is usually a poor way to add facts that change.",
+          "learn": [
+            "When to choose prompting, RAG, or fine-tuning",
+            "Preparing clean training examples",
+            "LoRA and QLoRA as ideas",
+            "Training and validation loss",
+            "Comparing with a strong prompted baseline",
+            "Checking what became worse",
+            "Model and dataset licences"
+          ],
+          "enough": "Complete one honest fine-tune with a baseline and a held-out test. Large-scale training knowledge is only needed for research-heavy roles.",
+          "deeper": "Preference tuning, distillation, and synthetic data.",
+          "build": "Fine-tune a small open model on one narrow classification task. Publish the baseline, the result, and the failures.",
+          "check": [
+            "I can say why fine-tuning was better than a prompt here",
+            "My test examples were never used in training"
+          ]
+        },
+        "serving": {
+          "title": "Serving open models",
+          "summary": "Some clients cannot send data to an outside API. Know what it takes to run a model yourself.",
+          "learn": [
+            "Estimating GPU memory from model size",
+            "Quantisation, and what it can cost in quality",
+            "Batching, throughput, and time to first token",
+            "Serving an open model behind an API",
+            "Comparing hosted and self-hosted cost",
+            "Reading a model licence"
+          ],
+          "enough": "Be able to give a rough estimate and explain the trade-offs. Go further only if the job includes running models.",
+          "deeper": "Speculative decoding, splitting a model across GPUs, and scaling on demand.",
+          "build": "Serve a small open model. Measure time to first token and tokens per second with one user and with ten.",
+          "check": [
+            "I can estimate whether a model fits on a given GPU",
+            "I can explain when self-hosting is worth the cost"
+          ]
+        },
+        "interview-projects": {
+          "title": "Explain and defend your projects",
+          "summary": "Interviewers often start with something on your resume and keep asking why. Prepare two projects well enough to answer five follow-up questions on each.",
+          "sections": [
+            {
+              "title": "Know what each round tests",
+              "text": "Loops differ by company, so ask the recruiter for the format. A common loop has a screening call, a project discussion, a coding round, a system design round, and a behavioural round. Client-facing AI roles often add an open-ended case and a client role-play. The next chapters take these one at a time."
+            },
+            {
+              "title": "Prepare a two-minute version and a ten-minute version",
+              "text": "In two minutes, cover the user, the problem, what you built, one hard decision, and the result. In ten minutes, draw the flow from input to output and explain what happens when each step fails. Practise both aloud and record yourself once."
+            },
+            {
+              "title": "Protect confidential work",
+              "text": "Describe work projects by their type, such as a voice agent or a document review agent. Leave out client names, real documents, internal prompts, screenshots, and numbers you have not been cleared to share. If someone presses, say that the detail is confidential and explain the approach with a made-up example. Good interviewers respect this."
+            }
+          ],
+          "questions": [
+            {
+              "question": "Walk me through your most important project.",
+              "answer": "Start with the user and the problem, not the tools. Give the flow in four or five steps, name the part you owned, then stop at one decision that had a real alternative. Finish with how you tested it and one limit. Aim for two minutes and let them choose where to go deeper."
+            },
+            {
+              "question": "Your resume gives a recall and a precision figure. How did you measure them?",
+              "answer": "Say what counted as a correct item, how many cases were in the test set, who labelled them, and which version of the system was tested. Explain why the test cases represent real use. Mention what the number does not cover. If the set was small, say so before they ask."
+            },
+            {
+              "question": "Why would you favour recall over precision, or the other way round?",
+              "answer": "Compare the cost of each mistake. When a person reviews the output and a missed item is dangerous, such as missing evidence in a medical document, favour recall and accept some extra items to review. When every false alarm triggers an expensive or irreversible action, favour precision. Say who made that choice with you."
+            },
+            {
+              "question": "What part of this project did AI tools write?",
+              "answer": "Answer plainly. Say what you used the tool for, how you reviewed and tested the output, and one thing you changed because it was wrong. Then offer to explain any function. Being unable to explain your own code hurts more than admitting you had help."
+            },
+            {
+              "question": "What broke, and how did you find out?",
+              "answer": "Pick a real failure. Describe the first sign, how you narrowed it down with logs or traces, the cause, the fix, and the test or alert you added so it would be caught next time. If a user found it before you did, say so and explain what changed."
+            },
+            {
+              "question": "What would you do differently if you started again?",
+              "answer": "Choose something specific that you learned from evidence, such as building the evaluation set before tuning prompts. Explain what it would have saved. Avoid answers that hide a strength as a weakness, and avoid blaming the team."
+            }
+          ],
+          "example": {
+            "label": "A two-minute project opening",
+            "text": "I built [system] for [type of user], who had to [slow or risky task]. I owned [part]. The hard part was [constraint], so I chose [approach] over [alternative]. We checked it with [test set and metric]. The main limit today is [limit], and I would fix it by [next step]."
+          },
+          "check": [
+            "Record a two-minute walkthrough of two projects",
+            "Write down how every number on your resume was measured",
+            "Prepare a safe way to describe confidential work"
+          ]
+        },
+        "interview-ai": {
+          "title": "Answer questions on LLMs, RAG and agents",
+          "summary": "This round checks whether you understand the tools you list. Practise one-minute spoken answers that define the idea, explain when it helps, and name a way it fails.",
+          "sections": [
+            {
+              "title": "Learn the core ideas first",
+              "text": "Be able to explain tokens, embeddings, attention, context windows, and temperature without notes. Then cover retrieval: chunking, dense and keyword search, and reranking. Then agents: tool calling, state, stopping conditions, and when a fixed workflow is the better choice."
+            },
+            {
+              "title": "Be ready to talk about evaluation",
+              "text": "Many candidates can build a demo, and fewer can show that it works. Learn to separate retrieval quality from answer quality. Context recall asks whether the needed information was retrieved. Context precision asks how much of what was retrieved is relevant. Faithfulness asks whether the answer is supported by the retrieved text."
+            },
+            {
+              "title": "Treat security as a design question",
+              "text": "Prompt injection cannot be removed by prompting or filtering alone. Explain the layers you would add outside the model: least privilege for tools, authorisation checks in code, and human approval for actions that are high impact or hard to undo."
+            }
+          ],
+          "questions": [
+            {
+              "question": "What is RAG, and when would you not use it?",
+              "answer": "RAG retrieves relevant text at question time and gives it to the model, so answers can use private or recent information and point to a source. Skip it when the content is small enough to fit in the prompt, when the task needs a skill or style rather than facts, or when a normal database query gives an exact answer."
+            },
+            {
+              "question": "Why combine keyword search with vector search?",
+              "answer": "Vector search finds text with similar meaning but can miss exact terms such as codes, names, and abbreviations. BM25 keyword search is strong on exact terms but misses paraphrases. Hybrid search runs both and merges the ranked lists, for example with reciprocal rank fusion, which uses rank positions so the two score scales do not need to match."
+            },
+            {
+              "question": "How do you choose a chunk size?",
+              "answer": "Start from the document structure, such as headings, paragraphs, and tables, instead of a fixed number. Small chunks match precisely but lose context; large chunks keep context but add noise and cost. Try two or three settings on a labelled question set and compare retrieval recall before looking at final answers."
+            },
+            {
+              "question": "The answer is wrong. How do you find out why?",
+              "answer": "Look at the trace and check each stage in order. Was the right document ingested and parsed? Was the right chunk retrieved? Did it survive reranking and fit in the prompt? If the evidence was in the prompt and the answer still ignored it, the problem is generation. Add the case to the test set before fixing it."
+            },
+            {
+              "question": "How do you reduce hallucinations?",
+              "answer": "Ground the answer in retrieved evidence, ask for a citation for each claim, and check in code that each cited passage exists. Allow the system to say it does not know. Measure faithfulness on a fixed test set and send low-evidence cases to a person. You can reduce the rate; do not claim you removed it."
+            },
+            {
+              "question": "When should you use an agent instead of a fixed workflow?",
+              "answer": "Use a fixed workflow when you know the steps. It is cheaper, faster, and easier to test. Use an agent when the next step depends on what the last step found and you cannot list the paths in advance. Many good systems mix both: a fixed flow with one agentic step, a step limit, and a clear way to stop or hand over."
+            },
+            {
+              "question": "What is MCP, and what makes a good tool description?",
+              "answer": "The Model Context Protocol is an open standard for connecting AI applications to tools and data through a common interface. A good tool has one clear job, typed inputs, and a description that says when to use it and when not to. Return short, useful errors so the model can recover. Test tool selection the same way you test answers."
+            },
+            {
+              "question": "How would you use an LLM as a judge, and what can go wrong?",
+              "answer": "Give the judge a narrow question and a clear rubric, and prefer pass or fail over a ten-point score. Judges can favour longer answers, the first option shown, or text in their own style. Label a sample by hand, measure how often the judge agrees with people, and repeat that check when you change the judge model or prompt."
+            },
+            {
+              "question": "Where does the delay come from in a voice agent, and how do you cut it?",
+              "answer": "Add up the stages: detecting that the caller has stopped, speech to text, retrieval or tools, the first tokens from the model, and the first audio back. Stream every stage, keep prompts short, run independent calls in parallel, and use a smaller model for simple turns. Report p95 as well as the average, because callers notice the slow turns. Say exactly where your timer starts and stops."
+            },
+            {
+              "question": "Explain self-attention in simple words.",
+              "answer": "Each token makes a query, a key, and a value. Its query is compared with the keys of other tokens, the scores are scaled by the square root of the key size and passed through softmax, and the result is a weighted sum of the values. In a GPT-style model, a causal mask stops a token from looking at later tokens. Several heads do this in parallel, so each can learn different relationships."
+            }
+          ],
+          "example": {
+            "label": "A one-minute answer shape",
+            "text": "[Idea] is [plain definition]. It helps when [situation]. The trade-off is [cost or risk]. In my project I used it for [use], and I checked it by [test]."
+          },
+          "check": [
+            "Answer all ten questions aloud without notes",
+            "Draw a RAG pipeline and mark where it can fail",
+            "Explain one evaluation metric using your own project"
+          ]
+        },
+        "interview-coding": {
+          "title": "Prepare for the coding round",
+          "summary": "Expect one or two problems in Python. Some companies ask standard data structure questions. Applied AI roles often use practical tasks with messy input, so practise both.",
+          "sections": [
+            {
+              "title": "Cover the common patterns in order",
+              "text": "Move past arrays and hashing into two pointers, sliding window, stacks, binary search, linked lists, trees, and graphs. Do two or three problems on each pattern before adding harder ones. Solve one again a week later without looking. Being able to repeat it matters more than the total count."
+            },
+            {
+              "title": "Practise practical tasks too",
+              "text": "Write small programs that parse broken JSON, call an API with retries, join two files with missing fields, and process a file that does not fit in memory. Write SQL by hand: joins, grouping, and window functions."
+            },
+            {
+              "title": "Use the same routine every time",
+              "text": "Restate the problem and ask about input size and edge cases. Describe a simple solution and its cost. Improve it, then write the code while explaining. Run through one example by hand and test an empty input. If you get stuck, say what you are considering so the interviewer can help."
+            }
+          ],
+          "questions": [
+            {
+              "question": "Given a query vector and a list of document vectors, return the top k by cosine similarity.",
+              "answer": "Cosine similarity is the dot product divided by the product of the two lengths. Normalise the vectors once, compute the dot products, and keep a min-heap of size k. That costs O(n × d + n log k). Handle zero vectors and k larger than n. For very large collections, mention an approximate index and the recall it gives up."
+            },
+            {
+              "question": "A model returns JSON that is sometimes broken. Parse it safely.",
+              "answer": "Remove any code fence, parse, then validate against a schema so that wrong types and missing fields are caught. On failure, retry a limited number of times and include the validation error in the retry. After that, return a clear error instead of guessing. Mention structured output features, and that you would still validate."
+            },
+            {
+              "question": "Write a function that calls an API with retries.",
+              "answer": "Retry only errors that may go away, such as timeouts, 429, and 5xx. Wait longer after each attempt, add random jitter, respect a Retry-After header, and stop after a fixed number of tries or a total time. Do not retry a 400. For calls that change data, use an idempotency key so a retry cannot repeat the action."
+            },
+            {
+              "question": "Find the length of the longest substring without repeating characters.",
+              "answer": "Use a sliding window and a dictionary of each character and its last position. Move the right edge one step at a time. If the character was already seen inside the window, move the left edge just past that position. Update the best length each step. Time is O(n). Test an empty string and a string such as \"abba\"."
+            },
+            {
+              "question": "Find the ten most common error codes in a log file that does not fit in memory.",
+              "answer": "Read the file line by line and count codes in a dictionary; the number of different codes is usually small even when the file is huge. Then take the top ten with a heap. If there are too many distinct keys to hold, split the lines into smaller files by a hash of the key, count each file, and merge the results. Ask how to treat malformed lines."
+            },
+            {
+              "question": "In SQL, return the latest application for each user.",
+              "answer": "Use a window function: number the rows with ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY applied_at DESC) in a subquery, then keep the rows where the number is 1. Ask what to do with ties and add a second sort column if the answer must be stable. An index on user_id and applied_at helps."
+            }
+          ],
+          "example": {
+            "label": "What to say in the first two minutes",
+            "text": "Let me restate it: given [input], return [output]. Can the input be empty or contain duplicates? How large can it get? A simple approach is [approach], which takes [cost]. I think I can improve it using [idea]."
+          },
+          "check": [
+            "Solve two problems from each common pattern",
+            "Finish the six practical exercises with a 40-minute timer",
+            "Do one mock round while speaking aloud"
+          ]
+        },
+        "interview-design": {
+          "title": "Design an AI system in 45 minutes",
+          "summary": "The interviewer wants to see how you handle an unclear request. A simple design with clear trade-offs is better than a long list of tools.",
+          "sections": [
+            {
+              "title": "Follow a fixed order",
+              "text": "Spend about five minutes on users, scale, and what a wrong answer costs. Take ten minutes to draw the main flow. Spend fifteen on the hardest part, which is usually retrieval, state, or latency. Use the rest for evaluation, failures, security, and cost. Say the order aloud at the start."
+            },
+            {
+              "title": "Always cover what happens when it fails",
+              "text": "For each box in the drawing, say what happens if it is slow, down, or wrong. Queues can deliver a message more than once, so make handlers safe to repeat and send messages that keep failing to a dead-letter queue."
+            },
+            {
+              "title": "Estimate before you optimise",
+              "text": "Work out requests per day, tokens per request, and the cost of each. A rough figure shows which part deserves attention. Say which numbers are assumptions."
+            }
+          ],
+          "questions": [
+            {
+              "question": "Design an agent that reads long documents and shows evidence for a human reviewer.",
+              "answer": "Upload to storage, put a job on a queue, and let workers parse, split, and index the pages. For each question on the review form, retrieve passages, extract the answer with a page reference, and check in code that the quote exists. Show the reviewer the answer beside its source and save corrections as new test cases. Discuss scanned pages, duplicate jobs, audit logs, access control, and why recall may matter most."
+            },
+            {
+              "question": "Design a voice agent that answers calls and books appointments.",
+              "answer": "Draw telephony, speech to text, the dialogue manager, tools, and text to speech, with streaming between them. Set a latency budget for each stage. Keep booking logic in code, confirm details aloud before saving, and make the booking call safe to repeat. Cover interruptions, background noise, silence, and handing over to a person. Measure task completion as well as latency."
+            },
+            {
+              "question": "Design document search for a company where people have different access rights.",
+              "answer": "Store access rules with every chunk and filter by the user’s permissions inside the search query, before anything reaches the model. Filtering afterwards risks leaks and can leave too few results. Sync permission changes quickly, include permissions in the cache key, and test with users who should not see a document. Then discuss hybrid search, freshness, and citations."
+            },
+            {
+              "question": "An LLM feature costs too much. How do you bring the cost down?",
+              "answer": "Measure cost per successful task by step before changing anything. Then try the cheap fixes: shorter prompts, fewer retrieved chunks, output limits, and prompt caching for repeated prefixes. Send easy requests to a smaller model and batch work that is not urgent. Run the evaluation set after each change so that you know what quality it cost."
+            },
+            {
+              "question": "How do you release a prompt or model change safely?",
+              "answer": "Version prompts with the code. Run a fixed evaluation set in CI and block the release if key scores drop. Send a small share of traffic to the new version, compare quality, latency, and cost, and keep a quick way back. Pin the model version where you can, because a provider update can change behaviour without a code change."
+            },
+            {
+              "question": "How would you defend an agent that reads untrusted documents?",
+              "answer": "Assume a document can contain instructions aimed at the model. Treat its text as data, give the agent only the tools this task needs, and check authorisation in code using the user’s identity. Ask for human approval before sending, paying, or deleting. Limit where data can be sent, log tool calls, and keep attack examples in the test set. Filters help but are not enough alone."
+            }
+          ],
+          "example": {
+            "label": "An opening for any design question",
+            "text": "Before I draw anything, I want to know who uses this, how many requests we expect, how quickly they need an answer, and what happens if the answer is wrong. I will then cover the main flow, the hardest part, evaluation, and failure handling."
+          },
+          "check": [
+            "Do one timed design each week on paper",
+            "Practise a cost estimate with made-up numbers",
+            "Explain the failure plan for every box you draw"
+          ]
+        },
+        "interview-case": {
+          "title": "Work through a client case",
+          "summary": "Forward deployed and solutions roles often include an open problem and a role-play. They want to see how you find the real need, choose a first step, and speak to people who are not engineers.",
+          "sections": [
+            {
+              "title": "Break the problem down aloud",
+              "text": "Ask who has the problem, what they do today, and how success would be measured. Split the work into parts, choose the smallest part that proves value, and say what you are leaving out. State your assumptions and invite correction."
+            },
+            {
+              "title": "Look at the work before choosing the AI",
+              "text": "Ask to watch someone do the task. Find where time is lost and which mistakes cost the most. Sometimes the right first step is a form, a rule, or a report. Saying so builds trust."
+            },
+            {
+              "title": "Practise plain words",
+              "text": "Replace technical terms with effects. Say that the system shows the source line beside each answer so staff can check it, instead of naming the retrieval method. Practise with a friend outside technology and ask them to repeat your point."
+            }
+          ],
+          "questions": [
+            {
+              "question": "An insurance company says its claims process is slow and asks for AI. Where do you start?",
+              "answer": "Ask to follow a few claims from arrival to decision. Find out how many arrive, where they wait, which information is missing, and who is responsible for the decision. Propose a small first version that gathers evidence for staff and leaves the decision with them. Agree on a baseline, a measure, and how customer data will be handled before building."
+            },
+            {
+              "question": "The client wants full automation in two weeks. What do you say?",
+              "answer": "Find out what is behind the date. Offer something useful by then: one narrow case, with a person approving each result. Explain what evidence would allow more automation, such as an agreed accuracy over an agreed number of cases. Be clear about what will not be ready. Avoid both a flat no and a promise you cannot keep."
+            },
+            {
+              "question": "Your demo fails in front of the client. What do you do?",
+              "answer": "Say what happened in one sentence and move to a saved example or recording so the meeting stays useful. Do not debug in front of them for ten minutes. Promise a time for an explanation and keep it. Afterwards, send the cause, the fix, and what you will check before the next demo."
+            },
+            {
+              "question": "Explain to a non-technical manager why the system is sometimes wrong.",
+              "answer": "Say that it writes the most likely answer from what it was shown, so it can sound sure and still be mistaken. Then explain the protection: it shows its source, it passes unclear cases to staff, and you track the error rate each week. Use one example from their own work. Do not promise that it will never be wrong."
+            },
+            {
+              "question": "Staff are not using the tool you deployed. What next?",
+              "answer": "Sit with a few users and watch before changing anything. The cause may be an extra login, slow answers, one bad early result, or worry about their jobs. Fix the most common blocker, find one respected user to help shape the next version, and track weekly active use as well as accuracy."
+            },
+            {
+              "question": "The client’s IT team refuses to send data to an outside model. What are the options?",
+              "answer": "Ask which rule or risk is behind the refusal. Options include a model hosted inside their cloud account, an open model on their own servers, removing personal details before the call, or limiting the first version to data that is not sensitive. Compare quality, cost, and upkeep for each, and bring their security team in early."
+            }
+          ],
+          "example": {
+            "label": "A first plan for a client",
+            "text": "You told us that [task] takes [time] and that [mistake] is the biggest risk. In the first two weeks we will handle only [small part] for [small group], with a person checking every result. We will compare [measure] before and after, and then decide together whether to expand."
+          },
+          "check": [
+            "Practise one case each week with a timer",
+            "Explain one of your projects to someone outside technology",
+            "Write six questions you would ask in a first client meeting"
+          ]
+        },
+        "interview-behavioural": {
+          "title": "Tell your work stories and discuss the offer",
+          "summary": "Prepare about eight true stories. One good story can answer several questions if you know which part to emphasise.",
+          "sections": [
+            {
+              "title": "Build a story bank",
+              "text": "Write a few lines for each: the situation, your task, what you did, the result, and what you learned. Cover a conflict, a failure, a deadline, unclear requirements, helping someone, disagreeing with a senior, learning quickly, and work you are proud of. Spend most of the time on your actions."
+            },
+            {
+              "title": "Keep stories true and safe",
+              "text": "Use I for your work and we for the team’s. Do not invent a result; describe what changed and what you could not measure. Remove client names and private details before you practise, so that you do not reveal them under pressure."
+            },
+            {
+              "title": "Prepare for the salary question",
+              "text": "Check several sources for the role, city, and experience level, and decide your range and your minimum before the call. You can ask for the budgeted range first. Compare fixed pay, variable pay, equity, notice period, and any bond. Get the offer in writing before you resign."
+            }
+          ],
+          "questions": [
+            {
+              "question": "Tell me about yourself.",
+              "answer": "Take 60 to 90 seconds. Say what you do now, one or two pieces of work that match this role, how you got there, and why this job is the next step. Do not read out your whole resume. End on the link to their work so the next question is easy to ask."
+            },
+            {
+              "question": "Tell me about a time you failed.",
+              "answer": "Choose a real mistake that was yours, with a result that mattered. Explain what you knew at the time, what you missed, how you repaired it, and what you do differently now. Give a later example where the new habit helped. Do not pick something harmless to avoid the question."
+            },
+            {
+              "question": "Tell me about a disagreement with a colleague or a senior.",
+              "answer": "Describe their view fairly first. Explain what evidence you brought, such as a small test, and how the decision was made. If you lost the argument, say how you supported the decision afterwards. The interviewer is checking whether people can work with you."
+            },
+            {
+              "question": "Why are you leaving your job so soon?",
+              "answer": "Answer in two sentences and stay positive about your employer. Say what the new role gives you that you cannot get where you are, such as more ownership of client delivery. If you had a contract that ended, say so plainly. Show one long commitment from your work or studies."
+            },
+            {
+              "question": "This role asks for more years than you have. Why should we consider you?",
+              "answer": "Agree on the number, then move to evidence. Match two of their main responsibilities to work you have done and say what you owned. Name one gap and how you are closing it. Offer to show it through a task or a walkthrough."
+            },
+            {
+              "question": "What questions do you have for us?",
+              "answer": "Ask things that help you decide. How will success be judged after six months? What does the team find hardest right now? How do you evaluate the AI systems you ship? How much time is spent with clients? Leave salary and leave policy for the recruiter unless they raise it."
+            }
+          ],
+          "example": {
+            "label": "A story outline",
+            "text": "In [situation], I was responsible for [task]. The difficulty was [obstacle]. I [action one], then [action two], because [reason]. As a result, [outcome you can support]. Since then, I [what you do differently]."
+          },
+          "check": [
+            "Write eight stories in the practice sheet",
+            "Tell each story aloud in under two minutes",
+            "Decide your salary range and minimum before a recruiter call"
+          ]
+        }
+      }
+    },
+    "hinglish": {
+      "title": "AI engineer",
+      "summary": "Python basics se production mein AI systems chalane tak ka route. Har topic batata hai ki kya samajhna hai, kitna deep jana hai aur aage badhne se pehle kya banana hai.",
+      "stages": {
+        "basics": {
+          "level": "Basic",
+          "title": "Programming aur data basics",
+          "text": "Aage ke har step ki neev. Office mein Python likhte ho to self-test karo aur aage badho."
+        },
+        "llm": {
+          "level": "Basic",
+          "title": "LLM kaise kaam karta hai aur use kaise call karein",
+          "text": "Itni theory ki model ka behaviour samajh aaye, aur itni practice ki code se reliably use kar sako."
+        },
+        "rag": {
+          "level": "Intermediate",
+          "title": "Retrieval aur RAG",
+          "text": "Model ko sahi information do, phir prove karo ki usne use ki."
+        },
+        "agents": {
+          "level": "Intermediate",
+          "title": "Agents, tools aur voice",
+          "text": "Model ko actions choose karne do, lekin control apne paas rakho."
+        },
+        "production": {
+          "level": "Advanced",
+          "title": "Production mein AI chalana",
+          "text": "Kai demos is stage se pehle ruk jaate hain. Yahan system ko safe, fast aur debug karne layak banana seekhte ho."
+        },
+        "depth": {
+          "level": "Advanced",
+          "title": "Models ko aur gehrai se samajhna",
+          "text": "Ship karna aa jaye tab yeh seekho. Interview ke liye ideas chahiye, details tab jab project maange."
+        },
+        "interview": {
+          "level": "Interview",
+          "title": "Interview rounds",
+          "text": "Intermediate stage ke baad practice karo. Interview ki date aa chuki hai to pehle shuru karo."
+        }
+      },
+      "lessons": {
+        "python": {
+          "title": "Real programs ke liye Python",
+          "summary": "AI application ka lagbhag saara code Python mein hota hai. Sirf notebook cells nahi, clean aur tested programs likhna seekho.",
+          "learn": [
+            "Functions, classes, modules aur virtual environments",
+            "Lists, dictionaries, sets aur har operation ki cost",
+            "Type hints, dataclasses aur Pydantic se validation",
+            "Exceptions, logging, files aur JSON",
+            "pytest se testing",
+            "async aur await, aur kab kaam aate hain"
+          ],
+          "enough": "Jab ek baar baith kar tests ke saath chhota command-line tool bana lo, tab ruk jao. Metaclasses ya advanced decorators abhi zaroori nahi.",
+          "deeper": "Generators, context managers, concurrency limits aur slow code ki profiling.",
+          "build": "Ek tool likho jo messy JSON files ka folder padhe, har file validate kare aur errors CSV mein de.",
+          "check": [
+            "Main samjha sakta/sakti hoon ki async kab madad karta hai aur kab nahi",
+            "API call karne wale function ka test likh sakta/sakti hoon"
+          ]
+        },
+        "sql-git": {
+          "title": "SQL, Git aur command line",
+          "summary": "Business data aksar database mein hota hai aur teams Git se code share karti hain. Interviewer maan kar chalta hai ki dono aate hain.",
+          "learn": [
+            "SELECT, WHERE, GROUP BY aur main joins",
+            "ROW_NUMBER jaise window functions",
+            "Indexes, aur simple query plan padhna",
+            "Git branches, pull requests, conflicts aur change undo karna",
+            "Shell basics: paths, pipes, environment variables aur processes"
+          ],
+          "enough": "Bina dekhe grouping wala join likhna aana chahiye. Database server manage karna zaroori nahi.",
+          "deeper": "Transactions, isolation levels aur relational vs document database choose karna.",
+          "build": "Public CSV ko PostgreSQL mein load karo aur SQL se dus sawaalon ke jawab nikalo. Kaam Git repository mein chhote commits ke saath rakho.",
+          "check": [
+            "Window function se har user ki latest row nikal sakta/sakti hoon",
+            "Kaam khoye bina merge conflict resolve kar sakta/sakti hoon"
+          ]
+        },
+        "apis": {
+          "title": "APIs aur backend basics",
+          "summary": "AI feature aam taur par API se users tak pahunchta hai. API banana aur doosri APIs ko safely call karna aana chahiye.",
+          "learn": [
+            "HTTP methods, status codes, headers aur JSON body",
+            "FastAPI se endpoints banana aur input validate karna",
+            "Authentication basics: API keys, tokens aur secrets ko code se bahar rakhna",
+            "Timeouts, backoff ke saath retries aur rate limits",
+            "Data save karna aur Redis se caching"
+          ],
+          "enough": "Teen endpoints wali service banana, test karna aur document karna aana chahiye. Microservice theory baad mein.",
+          "deeper": "Streaming responses, WebSockets, background jobs aur idempotency keys.",
+          "build": "Login, search aur tests wali notes API banao. Ek endpoint add karo jo timeout aur retries ke saath bahar ki API call kare.",
+          "check": [
+            "Samjha sakta/sakti hoon ki kaunse errors retry karna safe hai",
+            "Galat input par meri service clear error deti hai"
+          ]
+        },
+        "ml-basics": {
+          "title": "Machine learning basics",
+          "summary": "Shayad job par scratch se model train na karo, lekin kisi bhi AI system ko judge karne ke liye data, errors aur metrics samajhna zaroori hai.",
+          "learn": [
+            "Training, validation aur test sets, aur unhe alag kyun rakhte hain",
+            "Overfitting aur use pehchanna",
+            "Precision, recall, F1 aur confusion matrix",
+            "Loss aur gradient descent ka idea",
+            "Neural network ki ek layer kya karti hai",
+            "Vectors, dot products aur basic probability"
+          ],
+          "enough": "Ideas samjho aur metrics sahi use karo. Is stage par haath se backpropagation derive karna zaroori nahi.",
+          "deeper": "Class imbalance, calibration, data leakage aur decision threshold choose karna.",
+          "build": "scikit-learn se simple text classifier train karo. Aadhe page mein likho ki kaunse errors aate hain aur kyun.",
+          "check": [
+            "Real case ke liye precision aur recall mein se choose kar sakta/sakti hoon",
+            "Data leakage example se samjha sakta/sakti hoon"
+          ]
+        },
+        "llm-basics": {
+          "title": "Language model text kaise banata hai",
+          "summary": "Model kaise kaam karta hai yeh pata ho to uski galtiyan surprise nahi lagti.",
+          "learn": [
+            "Tokens, aur cost aur limits unse kyun decide hoti hain",
+            "Next-token prediction, ek baar mein ek token",
+            "Context window, aur lambe input ka kya hota hai",
+            "Temperature aur top-p",
+            "Embeddings se meaning represent karna",
+            "Attention, simple words mein",
+            "Pretraining, instruction tuning aur preference tuning",
+            "Hallucinations kyun hoti hain"
+          ],
+          "enough": "Har idea dost ko ek minute mein samjha sako, itna kaafi hai. Matrix maths advanced stage ke liye chhodo.",
+          "deeper": "Reasoning models, mixture of experts aur context length ka detail par asar.",
+          "build": "Ek prompt do temperatures par bees baar bhejo. Answers kitne badalte hain compare karo aur tokens count karo.",
+          "check": [
+            "Samjha sakta/sakti hoon ki model confident hokar bhi galat kyun ho sakta hai",
+            "Tokens se request ki cost estimate kar sakta/sakti hoon"
+          ]
+        },
+        "prompting": {
+          "title": "Prompting aur context",
+          "summary": "Prompting matlab clear specification likhna. Badi skill yeh decide karna hai ki model ko kya dikhana hai aur kya nahi.",
+          "learn": [
+            "Clear instructions, role, constraints aur output format",
+            "Examples, aur kab woh madad karte hain ya bhatkate hain",
+            "Instructions ko user data se alag rakhna",
+            "Task ko chhoti calls mein todna",
+            "Lambi conversations manage karna: trim aur summarise",
+            "Prompts ko version karna aur changes test karna"
+          ],
+          "enough": "Prompt tricks jama karna band karo. Jab prompt ko feeling se nahi, test cases se improve karo, tab yeh topic poora hai.",
+          "deeper": "Prompt caching, lambe tasks ke liye context choose karna aur automatic prompt optimisation.",
+          "build": "Prompt likho jo email se paanch fields nikale. Bees alag emails par test karo aur likho ki har change se kya theek hua ya toota.",
+          "check": [
+            "Kam se kam ek prompt ka test set mere paas hai",
+            "Aisa prompt change dikha sakta/sakti hoon jisse results kharab hue"
+          ]
+        },
+        "llm-apis": {
+          "title": "LLM APIs ko reliably use karna",
+          "summary": "Model call ek slow network call hai jiska answer predictable nahi. Tumhare code ko iske liye tayyar rehna chahiye.",
+          "learn": [
+            "Message roles aur multi-turn conversations",
+            "Structured output, aur apne code mein validation",
+            "Streaming, aur woh fast kyun lagta hai",
+            "Timeouts, retries aur rate limits",
+            "Token counting, cost tracking aur output limits",
+            "Models ko quality, speed aur price par compare karna",
+            "Chhota open model local chalana"
+          ],
+          "enough": "Jab code timeout, refusal aur broken output par crash na ho, tab aage badho.",
+          "deeper": "Batch processing, providers ke beech fallback aur easy requests ko chhote models par bhejna.",
+          "build": "API ke peeche email extractor banao. Output validate karo, har request ki cost log karo aur failure ke liye fallback add karo.",
+          "check": [
+            "Mera code invalid model output handle karta hai",
+            "Apne endpoint ki average cost aur p95 latency pata hai"
+          ]
+        },
+        "embeddings": {
+          "title": "Embeddings aur vector search",
+          "summary": "Embeddings text ko numbers mein badalte hain taaki similar meanings paas rahein. Isse system aisa text bhi dhoond leta hai jisme same words nahi hote.",
+          "learn": [
+            "Embedding model kya karta hai",
+            "Cosine similarity, dot product aur Euclidean distance",
+            "Exact search aur HNSW jaise approximate indexes",
+            "FAISS, aur vector support wale databases",
+            "Metadata se filter karna",
+            "Model badalne par dobara embed kyun karna padta hai"
+          ],
+          "enough": "Haath se chhota search banana aur speed-recall trade-off samjhana aana chahiye. Index algorithm likhna zaroori nahi.",
+          "deeper": "Index tuning, vector compression aur ek se zyada language ke embeddings.",
+          "build": "500 chhote texts embed karo. Pehle NumPy se exact search, phir FAISS banao, aur results aur speed compare karo.",
+          "check": [
+            "Samjha sakta/sakti hoon ki search ne obvious match kyun miss kiya",
+            "Pata hai ki mera embedding model kaunsa similarity metric expect karta hai"
+          ]
+        },
+        "ingestion": {
+          "title": "Document parsing aur chunking",
+          "summary": "Text galat parse hua to aage kuch bhi use theek nahi kar sakta. Yahan sach mein time do.",
+          "learn": [
+            "PDFs, scans, tables aur headings padhna",
+            "OCR, aur kharab output pehchanna",
+            "Fixed length ki jagah structure se split karna",
+            "Overlap, aur parent section saath rakhna",
+            "Har chunk ke saath source, page, date aur access rights store karna",
+            "Documents update aur delete karna"
+          ],
+          "enough": "Jab koi bhi chunk khol kar exact page tak trace kar sako, tab poora hai. Kuch tune karne se pehle pachaas chunks khud padho.",
+          "deeper": "Layout-aware parsing, complex pages ke liye vision models aur har chunk mein context add karna.",
+          "build": "Dus alag PDFs parse karo, jisme ek scan aur ek tables wali ho. Parsing kahan-kahan fail hui, sab likho.",
+          "check": [
+            "Har chunk ke saath source aur page hai",
+            "Maine apne chunks padhe aur sabse kharab cases theek kiye"
+          ]
+        },
+        "hybrid": {
+          "title": "Hybrid search, reranking aur grounded answers",
+          "summary": "Yeh main RAG flow hai: do tareekon se candidates dhoondo, best ko upar lao aur model se unhi par answer dilwao.",
+          "learn": [
+            "Vector search ke saath BM25 keyword search",
+            "Reciprocal rank fusion se ranked lists merge karna",
+            "Cross-encoder se top results rerank karna",
+            "Unclear ya multi-part questions rewrite karna",
+            "Citations, code mein check ki hui",
+            "Yeh bolna ki answer nahi mila"
+          ],
+          "enough": "Flow yaad se draw karna aur har stage kya add karti hai, apne test ke numbers se batana aana chahiye.",
+          "deeper": "Agentic retrieval, graph-based retrieval aur long context vs retrieval.",
+          "build": "Pachaas documents par citations wala question answering banao. Same questions par vector only, hybrid aur hybrid plus reranking compare karo.",
+          "check": [
+            "Dikha sakta/sakti hoon ki har stage ne metric improve kiya",
+            "Evidence na ho to mera system mana karta hai"
+          ]
+        },
+        "evaluation": {
+          "title": "Evaluation",
+          "summary": "Yeh skill demo banane wale ko us insaan se alag karti hai jis par real system ka bharosa ho. Ise jitna lagta hai usse zyada time do.",
+          "learn": [
+            "Real ya realistic questions se test set banana",
+            "Labelling, aur check karna ki do log agree karte hain",
+            "Recall@k, context recall aur context precision",
+            "Faithfulness aur answer correctness",
+            "LLM as a judge, aur judge ko test karna",
+            "Error analysis: failures padhna aur groups banana",
+            "CI mein evaluation chalana"
+          ],
+          "enough": "Yahan gehrai mein jao. Jab har number defend kar sako, tab poora hai: kitne cases, labels kisne diye aur number kya nahi dikhata.",
+          "deeper": "Confidence intervals, online evaluation aur multi-step agents ka evaluation.",
+          "build": "Apne RAG project ke liye 50 se 100 questions label karo. Scores, failure groups aur ek kaam aaya fix publish karo.",
+          "check": [
+            "Retrieval failure aur generation failure alag kar sakta/sakti hoon",
+            "Measure kiya hai ki mera judge insaan se kitna agree karta hai"
+          ]
+        },
+        "tools": {
+          "title": "Tool calling",
+          "summary": "Model arguments ke saath function maangta hai. Chalana hai ya nahi, yeh tumhara code decide karta hai. Agent ka zyada kaam isi ko ache se karna hai.",
+          "learn": [
+            "Loop: request, tool call, result, agla step",
+            "Tool names, descriptions aur typed inputs",
+            "Code mein arguments aur permissions check karna",
+            "Aise errors jo model ko recover karne mein madad karein",
+            "Step limits aur stopping conditions",
+            "Risky actions se pehle insaan se poochhna"
+          ],
+          "enough": "Ek baar bina framework ke loop khud banao. Uske baad frameworks samajhna aur debug karna aasaan ho jata hai.",
+          "deeper": "Parallel tool calls, bahut saare tools mein se choose karna aur actions ko repeat-safe banana.",
+          "build": "Plain Python mein teen tools wala agent loop likho. Dus requests test karo, jinme do mein koi tool use nahi hona chahiye.",
+          "check": [
+            "Framework ka naam liye bina loop samjha sakta/sakti hoon",
+            "Mere project mein risky tool ko approval chahiye"
+          ]
+        },
+        "workflows": {
+          "title": "Workflows, state aur multi-agent design",
+          "summary": "Lambe tasks ko state, checkpoints aur clear steps chahiye. Pehle patterns seekho, phir library.",
+          "learn": [
+            "Prompt chaining, routing aur steps parallel chalana",
+            "Orchestrator ke saath workers, aur evaluator ke saath optimiser",
+            "State, checkpoints aur failure ke baad resume karna",
+            "Short-term aur long-term memory",
+            "Run ke beech mein human review",
+            "Kai agents kab madad karte hain aur kab cost aur confusion badhate hain"
+          ],
+          "enough": "LangGraph jaisa ek framework ache se jaano. Yeh bhi batana aana chahiye ki plain code kab kaafi hai.",
+          "deeper": "Agent ne jo path liya use test karna, aur agents ke beech kaam handover karna.",
+          "build": "Apne agent ko saved state aur ek human approval step wale graph mein dobara banao. Use beech mein roko aur resume karo.",
+          "check": [
+            "Apne design ke har agent ko justify kar sakta/sakti hoon",
+            "Crash ke baad mera workflow resume hota hai"
+          ]
+        },
+        "mcp": {
+          "title": "Model Context Protocol",
+          "summary": "MCP ek open standard hai jisse AI applications same tareeke se tools aur data se connect hote hain, taaki har connection alag se na banana pade.",
+          "learn": [
+            "Hosts, clients aur servers",
+            "Tools, resources aur prompts",
+            "Local aur remote servers",
+            "Aisi tool descriptions likhna jo model follow kar sake",
+            "Authentication, aur sirf known servers par bharosa"
+          ],
+          "enough": "Ek server banao aur ek client se connect karo. Zyada roles ke liye poora specification padhna zaroori nahi.",
+          "deeper": "Remote servers ka authorisation, aur harmful tool descriptions ka risk.",
+          "build": "Apni notes API ko do tools wale MCP server mein wrap karo. AI application se connect karo aur descriptions tab tak theek karo jab tak sahi tool choose na ho.",
+          "check": [
+            "Samjha sakta/sakti hoon ki MCP kab madad karta hai aur kab direct function simple hai",
+            "Unknown server connect karne ke do security risks bata sakta/sakti hoon"
+          ]
+        },
+        "voice": {
+          "title": "Voice agents",
+          "summary": "Voice mein time limits strict hote hain aur insaani bol-chaal messy. Voice roles mein interest ho to yeh topic lo.",
+          "learn": [
+            "Speech to text, model aur text to speech, sab streaming",
+            "Caller ne bolna khatam kiya, yeh detect karna",
+            "Interruptions, silence aur background noise",
+            "Har stage ka latency budget, aur p95",
+            "Chhote bole hue jawab, aur details bol kar confirm karna",
+            "Call insaan ko dena"
+          ],
+          "enough": "Ek working call flow banao aur measure karo. Speech models train karna zaroori nahi.",
+          "deeper": "Speech-to-speech models, phone networks, accents aur Hinglish jaisi mixed languages.",
+          "build": "Imaginary business ke liye appointment agent banao. Tees turns mein har stage ki latency record karo.",
+          "check": [
+            "Bata sakta/sakti hoon ki delay ka har hissa kahan se aata hai",
+            "Caller beech mein bole to mera agent sambhal leta hai"
+          ]
+        },
+        "pipelines": {
+          "title": "Queues aur long-running jobs",
+          "summary": "Lamba document padhne mein minutes lag sakte hain. User request itna wait nahi kar sakti, isliye kaam background mein jata hai.",
+          "learn": [
+            "Queues aur workers",
+            "Do baar aane wale messages, aur safe repeats",
+            "Retries aur dead-letter queues",
+            "Job state store karna aur progress dikhana",
+            "Rate limits ke andar parallel model calls",
+            "Object storage, aur database choose karna"
+          ],
+          "enough": "Ek cloud ki queue, storage aur database ache se samjho. Wahi ideas doosre clouds mein bhi kaam aate hain.",
+          "deeper": "Event-driven design, ordering aur failed job ka ek part recover karna.",
+          "build": "Apne RAG project ki document processing queue ke peeche le jao. Worker beech mein roko aur dikhao ki kaam na khoya na repeat hua.",
+          "check": [
+            "Same job do baar chale to nuksaan nahi hota",
+            "Pata hai failed jobs kahan jaate hain aur kaun dekhta hai"
+          ]
+        },
+        "deployment": {
+          "title": "Docker, CI/CD aur cloud",
+          "summary": "Jo kaam sirf laptop par chalta hai use dikhana aur us par bharosa karna mushkil hai. Har baar same tareeke se release karna seekho.",
+          "learn": [
+            "Chhoti Dockerfile likhna",
+            "Local services ke liye Docker Compose",
+            "Tests aur evaluation chalane wala CI",
+            "Ek cloud par container deploy karna",
+            "Secrets, environments aur rollback",
+            "Health checks aur basic scaling"
+          ],
+          "enough": "Kuch minutes mein change release aur undo karna aana chahiye. Kubernetes ke main terms jaano, job zyada maange tabhi aage jao.",
+          "deeper": "Infrastructure as code, Kubernetes aur gradual releases.",
+          "build": "Project ko aisi pipeline se deploy karo jo tests ya evaluation scores fail hone par release roke.",
+          "check": [
+            "Koi aur README se mera project chala sakta hai",
+            "Maine rollback ki practice ki hai"
+          ]
+        },
+        "observability": {
+          "title": "Tracing, cost aur latency",
+          "summary": "Production mein answer galat ho to us tak le jaane wala har step dikhna chahiye.",
+          "learn": [
+            "Retrieval, model calls aur tools ke traces aur spans",
+            "Prompt version, model, tokens aur cost record karna",
+            "Average, p50 aur p95 latency",
+            "User feedback, aur review ke liye failures dhoondhna",
+            "Errors, cost aur quality ke alerts",
+            "Personal data ko logs se bahar rakhna"
+          ],
+          "enough": "Jab ek kharab answer lekar trace se paanch minute mein cause dhoond lo, tab poora hai.",
+          "deeper": "Sampling, OpenTelemetry aur production failures ko test cases banana.",
+          "build": "Project mein tracing add karo. Cost ya p95 latency ek-tihai kam karo aur pehle aur baad ka evaluation score dikhao.",
+          "check": [
+            "Kisi bhi request ka sabse slow step dhoond sakta/sakti hoon",
+            "Mere logs mein secrets ya personal data nahi hai"
+          ]
+        },
+        "security": {
+          "title": "Security aur guardrails",
+          "summary": "Model reliably nahi bata sakta ki instruction kya hai aur data kya. Maan lo ki use trick kiya ja sakta hai, aur nuksaan limit karo.",
+          "learn": [
+            "Direct aur indirect prompt injection",
+            "Tools aur data ke liye least privilege",
+            "User ki identity se code mein authorisation",
+            "Model output ko untrusted input samajhna",
+            "Personal data: kya lena, mask karna aur delete karna",
+            "Input aur output checks, aur woh kya miss karte hain",
+            "Mushkil se undo hone wale actions ke liye human approval"
+          ],
+          "enough": "Apne project par attack karke samjhana aana chahiye ki kisne roka. OWASP ke main risks ka idea jaano, number yaad karna zaroori nahi.",
+          "deeper": "Red teaming, tenant isolation aur health ya financial data ke rules.",
+          "build": "Jo document agent padhta hai usme instruction chhupao. Kya hota hai record karo, phir controls add karo jab tak attack se nuksaan na ho.",
+          "check": [
+            "Mera agent sabse bura jo kar sakta hai, woh limited hai",
+            "Mere test set mein attack examples hain"
+          ]
+        },
+        "transformers": {
+          "title": "Transformer ke andar",
+          "summary": "Parts itne samjho ki paper ka main idea follow kar sako aur attention ke follow-up sawaalon ke jawab de sako.",
+          "learn": [
+            "Query, key aur value, shapes ke saath",
+            "Scaling, softmax aur causal mask",
+            "Multi-head attention",
+            "Residual connections, normalisation aur feed-forward layers",
+            "Position information",
+            "KV cache, aur lambe output mein time kyun lagta hai"
+          ],
+          "enough": "Chhota attention function khud likho. Resume mein likha hai ki model scratch se banaya, to har part dobara bana paana chahiye.",
+          "deeper": "Rotary positions, grouped-query attention aur mixture of experts.",
+          "build": "Khaali file se PyTorch mein multi-head causal attention likho aur built-in version se output compare karo.",
+          "check": [
+            "Attention formula likh kar har term samjha sakta/sakti hoon",
+            "Samjha sakta/sakti hoon ki KV cache kya store karta hai"
+          ]
+        },
+        "fine-tuning": {
+          "title": "Fine-tuning",
+          "summary": "Fine-tuning behaviour sikhata hai, jaise format, style ya narrow decision. Badalne wale facts add karne ke liye yeh aksar sahi tareeka nahi.",
+          "learn": [
+            "Prompting, RAG ya fine-tuning kab choose karein",
+            "Clean training examples tayyar karna",
+            "LoRA aur QLoRA ka idea",
+            "Training aur validation loss",
+            "Strong prompted baseline se compare karna",
+            "Kya kharab hua, yeh check karna",
+            "Model aur dataset licences"
+          ],
+          "enough": "Baseline aur held-out test ke saath ek honest fine-tune poora karo. Large-scale training sirf research-heavy roles ke liye chahiye.",
+          "deeper": "Preference tuning, distillation aur synthetic data.",
+          "build": "Ek narrow classification task par chhota open model fine-tune karo. Baseline, result aur failures publish karo.",
+          "check": [
+            "Bata sakta/sakti hoon ki yahan fine-tuning prompt se behtar kyun thi",
+            "Mere test examples training mein kabhi use nahi hue"
+          ]
+        },
+        "serving": {
+          "title": "Open models serve karna",
+          "summary": "Kuch clients bahar ki API ko data nahi bhej sakte. Model khud chalane mein kya lagta hai, yeh jaano.",
+          "learn": [
+            "Model size se GPU memory estimate karna",
+            "Quantisation, aur quality par uska asar",
+            "Batching, throughput aur time to first token",
+            "API ke peeche open model serve karna",
+            "Hosted aur self-hosted cost compare karna",
+            "Model licence padhna"
+          ],
+          "enough": "Rough estimate dena aur trade-offs samjhana aana chahiye. Job mein models chalana ho tabhi aage jao.",
+          "deeper": "Speculative decoding, model ko kai GPUs par baantna aur demand par scale karna.",
+          "build": "Chhota open model serve karo. Ek user aur dus users ke saath time to first token aur tokens per second measure karo.",
+          "check": [
+            "Estimate kar sakta/sakti hoon ki model diye gaye GPU par fit hoga ya nahi",
+            "Samjha sakta/sakti hoon ki self-hosting kab worth it hai"
+          ]
+        },
+        "interview-projects": {
+          "title": "Apne projects explain aur defend karo",
+          "summary": "Interviewer aksar resume ki kisi cheez se shuru karta hai aur baar-baar kyun poochhta hai. Do projects itne ache se tayyar karo ki har ek par paanch follow-up sawaalon ka jawab de sako.",
+          "sections": [
+            {
+              "title": "Har round kya test karta hai, yeh samjho",
+              "text": "Har company ka process alag hota hai, isliye recruiter se format poochho. Aam taur par screening call, project discussion, coding round, system design round aur behavioural round hota hai. Client-facing AI roles mein aksar open-ended case aur client role-play bhi hota hai. Agle chapters inhe ek-ek karke cover karte hain."
+            },
+            {
+              "title": "Do minute aur das minute wala version banao",
+              "text": "Do minute mein user, problem, tumne kya banaya, ek mushkil decision aur result batao. Das minute mein input se output tak ka flow draw karo aur batao ki har step fail hone par kya hota hai. Dono ko bol kar practice karo aur ek baar record karo."
+            },
+            {
+              "title": "Confidential kaam ko protect karo",
+              "text": "Office ke projects ko unke type se batao, jaise voice agent ya document review agent. Client ka naam, asli documents, internal prompts, screenshots aur bina permission wale numbers mat batao. Koi zyada poochhe to bolo ki detail confidential hai aur approach ko banaye hue example se samjhao. Ache interviewers iski respect karte hain."
+            }
+          ],
+          "questions": [
+            {
+              "question": "Walk me through your most important project.",
+              "answer": "Tools se nahi, user aur problem se shuru karo. Flow chaar-paanch steps mein batao, apna part batao, phir ek aisa decision samjhao jiska real alternative tha. Testing aur ek limit par khatam karo. Do minute rakho aur interviewer ko choose karne do ki kahan deep jana hai."
+            },
+            {
+              "question": "Your resume gives a recall and a precision figure. How did you measure them?",
+              "answer": "Batao ki correct item kise maana, test set mein kitne cases the, labels kisne diye aur system ka kaunsa version test hua. Samjhao ki test cases real use jaise kyun hain. Yeh bhi batao ki number kya cover nahi karta. Set chhota tha to unke poochhne se pehle bol do."
+            },
+            {
+              "question": "Why would you favour recall over precision, or the other way round?",
+              "answer": "Dono galtiyon ki cost compare karo. Jab insaan output review karta hai aur kuch miss hona dangerous hai, jaise medical document ka evidence, to recall ko favour karo aur kuch extra items accept karo. Jab har false alarm se mehnga ya irreversible action hota hai, to precision ko favour karo. Yeh bhi batao ki decision kiske saath liya."
+            },
+            {
+              "question": "What part of this project did AI tools write?",
+              "answer": "Seedha jawab do. Batao ki tool kis kaam mein use kiya, output kaise review aur test kiya, aur ek cheez jo galat thi isliye tumne badli. Phir koi bhi function samjhane ka offer do. Madad lena maan lene se zyada nuksaan apna hi code na samjha paane se hota hai."
+            },
+            {
+              "question": "What broke, and how did you find out?",
+              "answer": "Ek asli failure choose karo. Pehla sign kya tha, logs ya traces se kaise narrow kiya, cause kya tha, fix kya kiya aur kaunsa test ya alert add kiya, yeh batao. Agar tumse pehle user ne pakda to bol do aur batao ki uske baad kya badla."
+            },
+            {
+              "question": "What would you do differently if you started again?",
+              "answer": "Koi specific cheez choose karo jo tumne evidence se seekhi, jaise prompts tune karne se pehle evaluation set banana. Batao ki isse kya bachta. Strength ko weakness bana kar mat batao aur team ko blame mat karo."
+            }
+          ],
+          "example": {
+            "label": "Do minute wale project ki shuruaat",
+            "text": "Maine [system] banaya [user ke type] ke liye, jinhe [slow ya risky kaam] karna padta tha. Mera part [part] tha. Mushkil cheez [constraint] thi, isliye maine [alternative] ki jagah [approach] choose kiya. Humne ise [test set aur metric] se check kiya. Abhi main limit [limit] hai, aur main ise [next step] se theek karunga/karungi."
+          },
+          "check": [
+            "Do projects ka do-minute walkthrough record karo",
+            "Resume ka har number kaise measure hua, yeh likho",
+            "Confidential kaam ko safely batane ka tareeka tayyar karo"
+          ]
+        },
+        "interview-ai": {
+          "title": "LLM, RAG aur agents ke sawaalon ke jawab do",
+          "summary": "Is round mein check hota hai ki resume par likhe tools tum samajhte ho ya nahi. Ek minute ke bole hue jawab practice karo: idea kya hai, kab kaam aata hai aur kahan fail hota hai.",
+          "sections": [
+            {
+              "title": "Pehle core ideas seekho",
+              "text": "Tokens, embeddings, attention, context window aur temperature bina notes ke samjhana aana chahiye. Phir retrieval cover karo: chunking, dense aur keyword search, aur reranking. Phir agents: tool calling, state, stopping conditions, aur kab fixed workflow behtar hota hai."
+            },
+            {
+              "title": "Evaluation par baat karne ke liye tayyar raho",
+              "text": "Demo kai log bana lete hain, lekin woh kaam karta hai yeh kam log dikha paate hain. Retrieval quality aur answer quality ko alag karna seekho. Context recall poochhta hai ki zaroori information retrieve hui ya nahi. Context precision poochhta hai ki retrieved content mein kitna relevant hai. Faithfulness poochhta hai ki answer retrieved text se supported hai ya nahi."
+            },
+            {
+              "title": "Security ko design ka sawaal samjho",
+              "text": "Prompt injection sirf prompting ya filtering se khatam nahi hota. Model ke bahar ki layers samjhao: tools ko kam se kam permission, code mein authorisation checks, aur high impact ya mushkil se undo hone wale actions ke liye human approval."
+            }
+          ],
+          "questions": [
+            {
+              "question": "What is RAG, and when would you not use it?",
+              "answer": "RAG sawaal ke time relevant text retrieve karke model ko deta hai, taaki answer private ya recent information use kare aur source dikha sake. Ise mat use karo jab content prompt mein hi fit ho jaye, jab task ko facts nahi balki skill ya style chahiye, ya jab normal database query exact answer de de."
+            },
+            {
+              "question": "Why combine keyword search with vector search?",
+              "answer": "Vector search similar meaning wala text dhoondta hai lekin codes, names aur abbreviations jaise exact terms miss kar sakta hai. BM25 keyword search exact terms mein strong hai lekin paraphrase miss karta hai. Hybrid dono chala kar ranked lists merge karta hai, jaise reciprocal rank fusion se. Yeh rank positions use karta hai, isliye dono ke score scales match karna zaroori nahi."
+            },
+            {
+              "question": "How do you choose a chunk size?",
+              "answer": "Fixed number se nahi, document structure se shuru karo, jaise headings, paragraphs aur tables. Chhote chunks precisely match hote hain lekin context khote hain; bade chunks context rakhte hain lekin noise aur cost badhate hain. Labelled question set par do-teen settings try karo aur final answer se pehle retrieval recall compare karo."
+            },
+            {
+              "question": "The answer is wrong. How do you find out why?",
+              "answer": "Trace dekho aur har stage ko order mein check karo. Sahi document ingest aur parse hua? Sahi chunk retrieve hua? Reranking ke baad bacha aur prompt mein fit hua? Evidence prompt mein tha aur phir bhi answer ne ignore kiya to problem generation mein hai. Fix karne se pehle case ko test set mein add karo."
+            },
+            {
+              "question": "How do you reduce hallucinations?",
+              "answer": "Answer ko retrieved evidence par ground karo, har claim ke liye citation maango aur code mein check karo ki cited passage exist karta hai. System ko \"pata nahi\" bolne do. Fixed test set par faithfulness measure karo aur kam evidence wale cases insaan ko bhejo. Rate kam hota hai; yeh claim mat karo ki khatam ho gaya."
+            },
+            {
+              "question": "When should you use an agent instead of a fixed workflow?",
+              "answer": "Steps pata hon to fixed workflow use karo. Woh sasta, fast aur test karne mein easy hai. Agent tab use karo jab agla step pichhle step ke result par depend kare aur saare paths pehle se list na kar sako. Kai ache systems dono mix karte hain: fixed flow, ek agentic step, step limit aur rukne ya handover ka clear tareeka."
+            },
+            {
+              "question": "What is MCP, and what makes a good tool description?",
+              "answer": "Model Context Protocol ek open standard hai jo AI applications ko common interface se tools aur data se connect karta hai. Ache tool ka ek clear kaam, typed inputs aur aisi description hoti hai jo batati hai ki kab use karna hai aur kab nahi. Short, useful errors return karo taaki model recover kar sake. Tool selection ko bhi answers ki tarah test karo."
+            },
+            {
+              "question": "How would you use an LLM as a judge, and what can go wrong?",
+              "answer": "Judge ko narrow sawaal aur clear rubric do, aur ten-point score ki jagah pass ya fail prefer karo. Judge lambe answers, pehle dikhaye option ya apne style ke text ko favour kar sakta hai. Ek sample haath se label karo, dekho judge insaanon se kitna agree karta hai, aur judge model ya prompt badalne par yeh check dobara karo."
+            },
+            {
+              "question": "Where does the delay come from in a voice agent, and how do you cut it?",
+              "answer": "Stages jodo: caller ruk gaya yeh detect karna, speech to text, retrieval ya tools, model ke pehle tokens aur pehla audio. Har stage stream karo, prompts chhote rakho, independent calls parallel chalao aur simple turns ke liye chhota model use karo. Average ke saath p95 bhi batao, kyunki callers slow turns notice karte hain. Exactly batao ki timer kahan shuru aur kahan band hota hai."
+            },
+            {
+              "question": "Explain self-attention in simple words.",
+              "answer": "Har token query, key aur value banata hai. Uski query doosre tokens ki keys se compare hoti hai, scores ko key size ke square root se scale karke softmax lagta hai, aur result values ka weighted sum hota hai. GPT-style model mein causal mask token ko aage ke tokens dekhne se rokta hai. Kai heads yeh parallel mein karte hain, isliye har head alag relationships seekh sakta hai."
+            }
+          ],
+          "example": {
+            "label": "Ek minute ke jawab ka shape",
+            "text": "[Idea] ka matlab hai [simple definition]. Yeh tab kaam aata hai jab [situation]. Trade-off hai [cost ya risk]. Apne project mein maine ise [use] ke liye use kiya aur [test] se check kiya."
+          },
+          "check": [
+            "Dason sawaalon ke jawab bina notes bol kar do",
+            "RAG pipeline draw karo aur failure points mark karo",
+            "Apne project se ek evaluation metric samjhao"
+          ]
+        },
+        "interview-coding": {
+          "title": "Coding round ki taiyari karo",
+          "summary": "Python mein ek ya do problems expect karo. Kuch companies standard data structure questions poochhti hain. Applied AI roles mein aksar messy input wale practical tasks aate hain, isliye dono practice karo.",
+          "sections": [
+            {
+              "title": "Common patterns ko order mein cover karo",
+              "text": "Arrays aur hashing se aage badho: two pointers, sliding window, stacks, binary search, linked lists, trees aur graphs. Mushkil problems se pehle har pattern ki do-teen problems karo. Ek hafte baad ek problem bina dekhe dobara solve karo. Total count se zyada zaroori hai ki dobara kar pao."
+            },
+            {
+              "title": "Practical tasks bhi practice karo",
+              "text": "Chhote programs likho jo broken JSON parse karein, retries ke saath API call karein, missing fields wali do files join karein aur memory mein fit na hone wali file process karein. SQL haath se likho: joins, grouping aur window functions."
+            },
+            {
+              "title": "Har baar same routine use karo",
+              "text": "Problem apne words mein bolo aur input size aur edge cases poochho. Simple solution aur uski cost batao. Phir improve karo aur bolte hue code likho. Ek example haath se chalao aur empty input test karo. Atak jao to bolo ki kya soch rahe ho, taaki interviewer madad kar sake."
+            }
+          ],
+          "questions": [
+            {
+              "question": "Given a query vector and a list of document vectors, return the top k by cosine similarity.",
+              "answer": "Cosine similarity matlab dot product ko dono lengths ke product se divide karna. Vectors ek baar normalise karo, dot products nikalo aur size k ka min-heap rakho. Cost O(n × d + n log k) hai. Zero vectors aur n se bada k handle karo. Bahut bade collection ke liye approximate index aur usse kam hone wale recall ka zikr karo."
+            },
+            {
+              "question": "A model returns JSON that is sometimes broken. Parse it safely.",
+              "answer": "Code fence hatao, parse karo, phir schema se validate karo taaki wrong types aur missing fields pakde jayein. Fail hone par limited baar retry karo aur validation error retry mein bhejo. Uske baad guess karne ki jagah clear error return karo. Structured output features ka zikr karo aur batao ki validation phir bhi karoge."
+            },
+            {
+              "question": "Write a function that calls an API with retries.",
+              "answer": "Sirf un errors ko retry karo jo theek ho sakte hain, jaise timeouts, 429 aur 5xx. Har attempt ke baad zyada wait karo, random jitter add karo, Retry-After header follow karo aur fixed tries ya total time ke baad ruk jao. 400 ko retry mat karo. Data badalne wali calls mein idempotency key use karo taaki retry se action repeat na ho."
+            },
+            {
+              "question": "Find the length of the longest substring without repeating characters.",
+              "answer": "Sliding window aur har character ki last position wali dictionary use karo. Right edge ek-ek step badhao. Character window ke andar pehle aa chuka ho to left edge ko us position ke baad le jao. Har step par best length update karo. Time O(n) hai. Empty string aur \"abba\" jaisi string test karo."
+            },
+            {
+              "question": "Find the ten most common error codes in a log file that does not fit in memory.",
+              "answer": "File line by line padho aur codes dictionary mein count karo; file badi ho tab bhi alag codes usually kam hote hain. Phir heap se top ten nikalo. Distinct keys bahut zyada hon to key ke hash se lines ko chhoti files mein baanto, har file count karo aur results merge karo. Malformed lines ka kya karna hai, yeh poochho."
+            },
+            {
+              "question": "In SQL, return the latest application for each user.",
+              "answer": "Window function use karo: subquery mein ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY applied_at DESC) se rows number karo, phir number 1 wali rows rakho. Ties ka kya karna hai poochho aur stable answer chahiye to second sort column add karo. user_id aur applied_at par index madad karta hai."
+            }
+          ],
+          "example": {
+            "label": "Pehle do minute mein kya bolna hai",
+            "text": "Main problem restate karta/karti hoon: [input] diya hai, [output] return karna hai. Kya input empty ho sakta hai ya duplicates ho sakte hain? Kitna bada ho sakta hai? Simple approach [approach] hai, jiski cost [cost] hai. Mujhe lagta hai [idea] se improve ho sakta hai."
+          },
+          "check": [
+            "Har common pattern ki do problems solve karo",
+            "Chhe practical exercises 40-minute timer ke saath karo",
+            "Bolte hue ek mock round do"
+          ]
+        },
+        "interview-design": {
+          "title": "45 minute mein AI system design karo",
+          "summary": "Interviewer dekhna chahta hai ki tum unclear request ko kaise handle karte ho. Tools ki lambi list se behtar hai clear trade-offs wala simple design.",
+          "sections": [
+            {
+              "title": "Fixed order follow karo",
+              "text": "Paanch minute users, scale aur galat answer ki cost par do. Das minute mein main flow draw karo. Pandrah minute sabse mushkil part par do, jo usually retrieval, state ya latency hota hai. Baaki time evaluation, failures, security aur cost ko do. Shuru mein order bol do."
+            },
+            {
+              "title": "Fail hone par kya hoga, hamesha batao",
+              "text": "Drawing ke har box ke liye batao ki woh slow, down ya wrong ho to kya hoga. Queue ek message ko ek se zyada baar deliver kar sakti hai, isliye handlers ko repeat-safe banao aur baar-baar fail hone wale messages dead-letter queue mein bhejo."
+            },
+            {
+              "title": "Optimise karne se pehle estimate karo",
+              "text": "Din ki requests, har request ke tokens aur unki cost nikalo. Rough figure se pata chalta hai ki kis part par dhyan dena hai. Batao ki kaunse numbers assumptions hain."
+            }
+          ],
+          "questions": [
+            {
+              "question": "Design an agent that reads long documents and shows evidence for a human reviewer.",
+              "answer": "Storage mein upload karo, queue par job daalo aur workers se pages parse, split aur index karwao. Review form ke har sawaal ke liye passages retrieve karo, page reference ke saath answer nikalo aur code mein check karo ki quote exist karta hai. Reviewer ko answer source ke saath dikhao aur corrections ko naye test cases banao. Scanned pages, duplicate jobs, audit logs, access control aur recall kyun important ho sakta hai, yeh discuss karo."
+            },
+            {
+              "question": "Design a voice agent that answers calls and books appointments.",
+              "answer": "Telephony, speech to text, dialogue manager, tools aur text to speech draw karo, beech mein streaming ke saath. Har stage ka latency budget rakho. Booking logic code mein rakho, save karne se pehle details bol kar confirm karo aur booking call ko repeat-safe banao. Interruptions, background noise, silence aur insaan ko handover cover karo. Latency ke saath task completion bhi measure karo."
+            },
+            {
+              "question": "Design document search for a company where people have different access rights.",
+              "answer": "Har chunk ke saath access rules store karo aur search query ke andar hi user ki permissions se filter karo, model tak kuch pahunchne se pehle. Baad mein filter karne se leak ka risk hai aur results kam pad sakte hain. Permission changes jaldi sync karo, cache key mein permissions rakho aur aise users se test karo jinhe document nahi dikhna chahiye. Phir hybrid search, freshness aur citations discuss karo."
+            },
+            {
+              "question": "An LLM feature costs too much. How do you bring the cost down?",
+              "answer": "Kuch badalne se pehle har step ki cost per successful task measure karo. Phir saste fixes try karo: chhote prompts, kam retrieved chunks, output limits aur repeated prefixes ke liye prompt caching. Easy requests chhote model ko bhejo aur jo urgent nahi use batch karo. Har change ke baad evaluation set chalao taaki quality par asar pata chale."
+            },
+            {
+              "question": "How do you release a prompt or model change safely?",
+              "answer": "Prompts ko code ke saath version karo. CI mein fixed evaluation set chalao aur key scores girein to release block karo. Thoda traffic naye version ko bhejo, quality, latency aur cost compare karo, aur wapas jaane ka quick tareeka rakho. Jahan ho sake model version pin karo, kyunki provider ka update bina code change ke behaviour badal sakta hai."
+            },
+            {
+              "question": "How would you defend an agent that reads untrusted documents?",
+              "answer": "Maan kar chalo ki document mein model ke liye instructions ho sakte hain. Uske text ko data samjho, agent ko sirf is task ke tools do aur user ki identity se code mein authorisation check karo. Send, payment ya delete se pehle human approval lo. Data kahan ja sakta hai ise limit karo, tool calls log karo aur attack examples test set mein rakho. Filters madad karte hain lekin akele kaafi nahi."
+            }
+          ],
+          "example": {
+            "label": "Kisi bhi design question ki shuruaat",
+            "text": "Draw karne se pehle main jaanna chahta/chahti hoon ki ise kaun use karega, kitni requests aayengi, answer kitni jaldi chahiye aur answer galat ho to kya hoga. Phir main main flow, sabse mushkil part, evaluation aur failure handling cover karunga/karungi."
+          },
+          "check": [
+            "Har hafte paper par ek timed design karo",
+            "Banaye hue numbers se cost estimate practice karo",
+            "Har box ka failure plan samjhao"
+          ]
+        },
+        "interview-case": {
+          "title": "Client case ko solve karna seekho",
+          "summary": "Forward deployed aur solutions roles mein aksar open problem aur role-play hota hai. Woh dekhte hain ki tum asli zaroorat kaise dhoondte ho, pehla step kaise choose karte ho aur non-engineers se kaise baat karte ho.",
+          "sections": [
+            {
+              "title": "Problem ko bol kar tod do",
+              "text": "Poochho ki problem kise hai, abhi kya karte hain aur success kaise measure hogi. Kaam ko parts mein baanto, sabse chhota part choose karo jo value prove kare, aur batao kya chhod rahe ho. Assumptions bolo aur correction maango."
+            },
+            {
+              "title": "AI choose karne se pehle kaam dekho",
+              "text": "Kisi ko woh task karte hue dekhne ko maango. Dekho time kahan waste hota hai aur kaunsi galti sabse mehngi hai. Kabhi sahi pehla step ek form, rule ya report hota hai. Yeh bolne se trust banta hai."
+            },
+            {
+              "title": "Simple words practice karo",
+              "text": "Technical terms ki jagah unka effect batao. Retrieval method ka naam lene ki jagah bolo ki system har answer ke saath source line dikhata hai taaki staff check kar sake. Technology se bahar ke dost ke saath practice karo aur use tumhari baat repeat karne ko bolo."
+            }
+          ],
+          "questions": [
+            {
+              "question": "An insurance company says its claims process is slow and asks for AI. Where do you start?",
+              "answer": "Kuch claims ko aane se decision tak follow karne ko maango. Pata karo kitne aate hain, kahan rukte hain, kya information missing hoti hai aur decision kiska hai. Chhota pehla version propose karo jo staff ke liye evidence jama kare aur decision unke paas rakhe. Banane se pehle baseline, measure aur customer data handle karne ka tareeka agree karo."
+            },
+            {
+              "question": "The client wants full automation in two weeks. What do you say?",
+              "answer": "Date ke peeche ki wajah pata karo. Tab tak kuch useful offer karo: ek narrow case, jisme insaan har result approve kare. Batao ki kis evidence ke baad zyada automation ho sakta hai, jaise agreed cases par agreed accuracy. Kya ready nahi hoga, saaf bolo. Na seedha mana karo, na aisa promise jo nibha na sako."
+            },
+            {
+              "question": "Your demo fails in front of the client. What do you do?",
+              "answer": "Ek sentence mein batao kya hua aur saved example ya recording par chale jao taaki meeting useful rahe. Unke saamne das minute debug mat karo. Explanation ka time do aur nibhao. Baad mein cause, fix aur agle demo se pehle kya check karoge, yeh bhejo."
+            },
+            {
+              "question": "Explain to a non-technical manager why the system is sometimes wrong.",
+              "answer": "Bolo ki system jo dikhaya gaya usse sabse likely answer likhta hai, isliye confident lag kar bhi galat ho sakta hai. Phir protection samjhao: yeh source dikhata hai, unclear cases staff ko deta hai aur tum har hafte error rate track karte ho. Unke kaam ka ek example do. Yeh promise mat karo ki kabhi galat nahi hoga."
+            },
+            {
+              "question": "Staff are not using the tool you deployed. What next?",
+              "answer": "Kuch badalne se pehle kuch users ke saath baitho aur dekho. Wajah extra login, slow answers, shuru ka ek kharab result ya job ki chinta ho sakti hai. Sabse common blocker fix karo, ek respected user ko next version mein shamil karo, aur accuracy ke saath weekly active use bhi track karo."
+            },
+            {
+              "question": "The client’s IT team refuses to send data to an outside model. What are the options?",
+              "answer": "Poochho ki mana karne ke peeche kaunsa rule ya risk hai. Options hain: unke cloud account ke andar hosted model, unke servers par open model, call se pehle personal details hatana, ya pehla version non-sensitive data tak rakhna. Har option ki quality, cost aur maintenance compare karo aur unki security team ko jaldi shamil karo."
+            }
+          ],
+          "example": {
+            "label": "Client ke liye pehla plan",
+            "text": "Aapne bataya ki [task] mein [time] lagta hai aur [galti] sabse bada risk hai. Pehle do hafte hum sirf [chhota part] [chhote group] ke liye karenge, aur har result ek insaan check karega. Hum [measure] ko pehle aur baad mein compare karenge, phir saath mein decide karenge ki badhana hai ya nahi."
+          },
+          "check": [
+            "Har hafte timer ke saath ek case practice karo",
+            "Apna ek project technology se bahar ke insaan ko samjhao",
+            "Pehli client meeting ke chhe sawaal likho"
+          ]
+        },
+        "interview-behavioural": {
+          "title": "Apni work stories batao aur offer discuss karo",
+          "summary": "Lagbhag aath sachchi stories tayyar karo. Ek achi story kai sawaalon ka jawab de sakti hai, agar pata ho ki kis part par zor dena hai.",
+          "sections": [
+            {
+              "title": "Story bank banao",
+              "text": "Har story ke liye kuch lines likho: situation, tumhara task, tumne kya kiya, result aur kya seekha. Conflict, failure, deadline, unclear requirements, kisi ki madad, senior se disagreement, jaldi seekhna aur jis kaam par proud ho, yeh cover karo. Sabse zyada time apne actions ko do."
+            },
+            {
+              "title": "Stories sachchi aur safe rakho",
+              "text": "Apne kaam ke liye \"main\" aur team ke liye \"hum\" bolo. Result invent mat karo; batao kya badla aur kya measure nahi kar paye. Practice se pehle client ke naam aur private details hatao, taaki pressure mein galti se na nikal jayein."
+            },
+            {
+              "title": "Salary wale sawaal ki taiyari karo",
+              "text": "Role, city aur experience level ke liye kai sources dekho, aur call se pehle apni range aur minimum decide karo. Pehle budgeted range poochh sakte ho. Fixed pay, variable pay, equity, notice period aur bond compare karo. Resign karne se pehle offer likhit mein lo."
+            }
+          ],
+          "questions": [
+            {
+              "question": "Tell me about yourself.",
+              "answer": "60 se 90 second lo. Abhi kya karte ho, is role se match karte ek-do kaam, yahan tak kaise pahunche aur yeh job agla step kyun hai, yeh batao. Poora resume mat padho. Unke kaam se connection par khatam karo taaki agla sawaal aasaan ho."
+            },
+            {
+              "question": "Tell me about a time you failed.",
+              "answer": "Asli galti choose karo jo tumhari thi aur jiska asar hua. Batao tab kya pata tha, kya miss hua, kaise theek kiya aur ab kya alag karte ho. Baad ka example do jahan nayi habit kaam aayi. Sawaal se bachne ke liye koi harmless cheez mat chuno."
+            },
+            {
+              "question": "Tell me about a disagreement with a colleague or a senior.",
+              "answer": "Pehle unka view fairly batao. Batao tum kya evidence laye, jaise ek chhota test, aur decision kaise hua. Tumhari baat nahi maani gayi to batao ki baad mein decision ko kaise support kiya. Interviewer dekh raha hai ki log tumhare saath kaam kar sakte hain ya nahi."
+            },
+            {
+              "question": "Why are you leaving your job so soon?",
+              "answer": "Do sentences mein jawab do aur employer ke baare mein positive raho. Batao ki naya role kya deta hai jo abhi nahi mil sakta, jaise client delivery ki zyada ownership. Contract khatam hua tha to seedha bol do. Work ya studies se ek lambi commitment dikhao."
+            },
+            {
+              "question": "This role asks for more years than you have. Why should we consider you?",
+              "answer": "Number maan lo, phir evidence par aao. Unki do main responsibilities ko apne kiye hue kaam se match karo aur batao kya own kiya. Ek gap batao aur use kaise bhar rahe ho. Task ya walkthrough se dikhane ka offer do."
+            },
+            {
+              "question": "What questions do you have for us?",
+              "answer": "Aise sawaal poochho jo decide karne mein madad karein. Chhe mahine baad success kaise judge hogi? Team ko abhi sabse mushkil kya lagta hai? Jo AI systems ship karte ho unhe evaluate kaise karte ho? Clients ke saath kitna time jaata hai? Salary aur leave policy recruiter ke liye rakho, jab tak woh khud na poochhein."
+            }
+          ],
+          "example": {
+            "label": "Story ka outline",
+            "text": "[Situation] mein meri zimmedari [task] thi. Mushkil [obstacle] thi. Maine pehle [action one] kiya, phir [action two], kyunki [reason]. Result yeh hua ki [outcome jo support kar sako]. Tab se main [kya alag karte ho]."
+          },
+          "check": [
+            "Practice sheet mein aath stories likho",
+            "Har story do minute ke andar bol kar sunao",
+            "Recruiter call se pehle salary range aur minimum decide karo"
+          ]
+        }
+      }
+    }
+  }
+}

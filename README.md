@@ -1,21 +1,23 @@
 # Fieldwork
 
-A job preparation guide you can work through, not just read. It has eleven short chapters on resumes, projects, applications and recruiters, in **English and Hinglish**, with a study plan and an application tracker beside them. It is free, needs no account, and keeps your notes in your own browser.
+Career routes that take you from the basics to interviews, and a job guide for the applications themselves. Everything is in **English and Hinglish**, with a study plan and an application tracker. It is free, needs no account, and keeps your notes in your own browser.
 
 **[Open Fieldwork](https://mohsinakh.github.io/fieldwork-learning-platform/)** · [Download the guide as a PDF](resources/files/job-ready-playbook.pdf)
 
-![The Fieldwork overview page](docs/overview.png)
+![The Fieldwork home page](docs/overview.png)
 
 ## What is inside
 
-- **The guide.** Eleven chapters with checklists that remember what you have done. You can search the text and switch language at any time.
+- **The AI engineer route.** [22 topics](https://mohsinakh.github.io/fieldwork-learning-platform/#route/ai-engineer) from Python basics to running AI in production. Each one says what to understand, how many hours to plan, how deep to go and what to build.
+- **Interview rounds.** Six lessons with 40 practice questions on projects, AI concepts, coding, system design, client cases and behavioural rounds. Suggested answers stay hidden until you open them.
+- **The job guide.** Eleven chapters with checklists that remember what you have done. You can search the text and switch language at any time.
 - **A chapter for freshers.** [Start here](https://mohsinakh.github.io/fieldwork-learning-platform/#booklet/fresher-actions) if you have no experience yet. It has introductions you can copy and a checklist for applying from your phone.
-- **Templates.** A resume checklist, a project case study, messages to recruiters and a phone application kit, each in the chapter where you need it.
+- **Templates.** An interview practice sheet, a resume checklist, a project case study, messages to recruiters and a phone application kit, each in the chapter where you need it.
 - **A study plan.** Daily tasks, your own tasks and a 25-minute focus timer.
 - **An application tracker.** Roles, notes and follow-up dates, with export to CSV.
 - **Dark and light themes.**
 
-![A chapter of the guide](docs/reader.png)
+![The AI engineer route](docs/reader.png)
 
 ## Your data
 
@@ -44,15 +46,21 @@ Plain HTML, CSS and JavaScript, with no framework, build step or backend. GitHub
 
 | Path | What it holds |
 |---|---|
-| `app.js` | Pages, tracker, timer and saved data |
+| `app.js` | Pages, job guide, tracker, timer and saved data |
+| `routes.js` | Career route pages, built from the files in `resources/routes/` |
 | `localization.js` | Interface text in both languages |
 | `styles.css` | Both themes. The design is described in [DESIGN.md](DESIGN.md) |
-| `resources/booklet.json` | The original guide, also used for the PDF |
+| `resources/routes/` | One file for each career route, and `index.json`, which lists them |
+| `resources/booklet.json` | The original job guide, also used for the PDF |
 | `resources/languages.json` | The English and Hinglish text shown in the reader |
 | `resources/manifest.json` | Which files belong to which chapters |
 | `scripts/` | Preview server, checks and PDF generator |
 
-## Change the guide
+## Add a career route
+
+A new route, such as cloud engineer or Java developer, is one new file and one line in `resources/routes/index.json`. The steps are in [resources/README.md](resources/README.md).
+
+## Change the job guide
 
 1. Edit `resources/booklet.json`, and make the same change in `resources/languages.json`.
 2. Keep chapter IDs and the order of checklist items, because readers' saved progress depends on them.
