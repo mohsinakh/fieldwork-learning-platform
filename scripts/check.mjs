@@ -2,6 +2,7 @@ import { readFile, access } from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import diagrams from '../diagrams.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const book = JSON.parse(await readFile(resolve(root, 'resources/booklet.json')));
@@ -48,7 +49,14 @@ await access(resolve(root, 'resources/files/job-ready-playbook.pdf'));
 const routeIds = JSON.parse(await readFile(resolve(root, 'resources/routes/index.json')));
 assert.ok(routeIds.length && new Set(routeIds).size === routeIds.length, 'Route list must have unique ids');
 const routes = [];
-let lessonCount = 0;
+let lessonCount = 0, diagramCount = 0;
+// A diagram needs a clean layout, a caption in both languages, and one written step for each number on its arrows.
+function checkDiagram(spec, figures, at) {
+  assert.deepEqual(diagrams.layoutDiagram(spec).problems, [], `Diagram problems in ${at}`);
+  const steps = [...new Set(spec.edges.map(edge => edge[2]).filter(Boolean))].sort((a, b) => a - b);
+  for (const figure of figures) assert.ok(figure?.caption && steps.every((step, i) => step === i + 1) && (figure.steps || []).length === steps.length && (figure.steps || []).every(Boolean), `Diagram caption or steps incomplete in ${at}`);
+  diagramCount++;
+}
 for (const id of routeIds) {
   assert.match(id, /^[a-z0-9-]+$/, `Route id ${id} must be lowercase words joined by hyphens`);
   const route = JSON.parse(await readFile(resolve(root, `resources/routes/${id}.json`)));
@@ -59,7 +67,20 @@ for (const id of routeIds) {
   const order = route.lessons.map(lesson => stages.indexOf(lesson.stage));
   assert.ok(order.every((stage, i) => stage >= 0 && stage >= (order[i - 1] ?? 0)), `${id}: lessons must follow the stage order`);
   for (const stage of stages) assert.ok(order.includes(stages.indexOf(stage)), `${id}: stage ${stage} has no lessons`);
+  if (route.map) checkDiagram(route.map, [route.text.en.map, route.text.hinglish.map], `${id} map`);
+  for (const link of route.links || []) assert.ok(link.title && link.url.startsWith('https://'), `Bad link in ${id}`);
   for (const lesson of route.lessons) {
+    const both = ['en', 'hinglish'].map(language => route.text[language].lessons[lesson.id]);
+    if (lesson.overview) checkDiagram(lesson.overview, both.map(own => own.overview), at(lesson));
+    if (lesson.help) assert.ok(both.every(own => own.help?.title && own.help.text && own.help.button), `Help text incomplete in ${at(lesson)}`);
+    if (lesson.diagrams) { assert.equal(lesson.diagrams.length, both[0].learn.length, `Diagram list does not match learn in ${at(lesson)}`); lesson.diagrams.forEach((spec, i) => { if (spec) checkDiagram(spec, both.map(own => own.explain[i].figure), `${at(lesson)} idea ${i + 1}`); }); }
+    if (lesson.type === 'topic') both[0].explain?.forEach((idea, i) => {
+      const other = both[1].explain[i], where = `${at(lesson)} idea ${i + 1}`;
+      assert.equal(Boolean(idea.figure), Boolean(lesson.diagrams?.[i]), `Diagram and figure text must come together in ${where}`);
+      assert.deepEqual(Object.keys(idea.facts || {}), Object.keys(other.facts || {}), `Facts differ between languages in ${where}`);
+      assert.ok([...Object.values(idea.facts || {}), ...Object.values(other.facts || {})].every(Boolean) && Boolean(idea.example) === Boolean(other.example), `Facts or example incomplete in ${where}`);
+      assert.deepEqual((idea.table ? [idea.table.head, ...idea.table.rows] : []).map(row => row.length), (other.table ? [other.table.head, ...other.table.rows] : []).map(row => row.length), `Tables differ between languages in ${where}`);
+    });
     assert.ok(['topic', 'interview'].includes(lesson.type), `Unknown lesson type in ${at(lesson)}`);
     if (lesson.type === 'topic') assert.ok(lesson.hours > 0 && ['deep', 'working', 'optional'].includes(lesson.depth), `Hours or depth missing in ${at(lesson)}`);
     else assert.ok(lesson.minutes > 0, `Minutes missing in ${at(lesson)}`);
@@ -90,7 +111,14 @@ for (const id of routeIds) {
   }
   lessonCount += lessons.length; routes.push(route);
 }
-const publicContent = JSON.stringify({book,resources,languages,routes}).replaceAll('\\n', ' ').replaceAll('https://github.com/mohsinakh/sketchspace', '') + await readFile(resolve(root,'index.html'),'utf8');
+// Links between routes and lessons must open a page that exists.
+for (const route of routes) for (const lesson of route.lessons) {
+  for (const link of [lesson.help, ...(lesson.related || [])].filter(Boolean)) { const target = routes.find(entry => entry.id === link.route); assert.ok(target && (!link.lesson || target.lessons.some(entry => entry.id === link.lesson)), `${route.id}/${lesson.id} links to a missing page`); }
+  for (const [id, i] of lesson.patterns || []) assert.ok(route.text.en.lessons[id]?.explain?.[i]?.facts?.remember, `${route.id}/${lesson.id} names a missing pattern`);
+}
+// Study links on GitHub that are meant to be public. Any other profile or repository link fails the check.
+const studyLinks = ['https://github.com/mohsinakh/sketchspace', 'https://github.com/karanpratapsingh/system-design', 'https://gist.github.com/jboner/2841832'];
+const publicContent = studyLinks.reduce((text, link) => text.replaceAll(link, ''), JSON.stringify({book,resources,languages,routes}).replaceAll('\\n', ' ')) + await readFile(resolve(root,'index.html'),'utf8');
 assert.ok(!/linkedin\.com\/in\/|github\.com\/|mailto:|[\w.+-]+@[\w.-]+\.[a-z]{2,}/i.test(publicContent), 'Personal profile or email found in public content');
 await access(resolve(root, 'assets/favicon.svg'));
-console.log(`Checked ${routeIds.length} career ${routeIds.length === 1 ? 'route' : 'routes'} with ${lessonCount} topics, ${book.chapters.length} chapters, ${book.sources.length} source references, ${resources.length} resource files, both reading languages, and public content privacy.`);
+console.log(`Checked ${routeIds.length} career ${routeIds.length === 1 ? 'route' : 'routes'} with ${lessonCount} topics and ${diagramCount} diagrams, ${book.chapters.length} chapters, ${book.sources.length} source references, ${resources.length} resource files, both reading languages, and public content privacy.`);

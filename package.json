@@ -5,7 +5,7 @@
   "description": "A frontend-only learning workspace and job preparation playbook.",
   "scripts": {
     "start": "node scripts/serve.mjs",
-    "check": "node --check app.js && node --check routes.js && node --check localization.js && node scripts/check.mjs",
+    "check": "node --check app.js && node --check diagrams.js && node --check routes.js && node --check localization.js && node scripts/check.mjs",
     "booklet": "python3 scripts/build_booklet.py"
   }
 }

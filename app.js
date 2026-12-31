@@ -63,7 +63,7 @@ try {
   }
 } catch { /* The platform also works for the current session without browser storage. */ }
 let book, originalBook, languages = {}, resources = [], toastTimeout;
-let selectedDate = todayKey();
+let selectedDate = todayKey(), firstRender = true;
 let timer = { end: Number.isFinite(state.focusTimer?.end) ? state.focusTimer.end : null, remaining: Number.isFinite(state.focusTimer?.remaining) ? Math.max(0, Math.min(1500, state.focusTimer.remaining)) : 1500, interval: null };
 
 function todayKey() {
@@ -165,6 +165,7 @@ function render(focus = false) {
   $('#main').innerHTML = ({ overview, booklet: reader, routes: routesPage, planner, applications })[current]();
   localizeUI(document.body);
   if (focus) { $('#main').focus({ preventScroll: true }); window.scrollTo({ top: 0, behavior: 'instant' }); }
+  if (focus || firstRender) { showLinkedIdea(); firstRender = false; }
 }
 function showChapter(index) {
   if (!Number.isInteger(index) || index < 0 || index >= book.chapters.length) return;

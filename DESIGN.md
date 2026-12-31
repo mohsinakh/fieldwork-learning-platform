@@ -31,6 +31,22 @@ Colours are variables at the top of `styles.css`.
 
 Type is Atkinson Hyperlegible Next, which was designed to keep similar letters easy to tell apart. The font file and its licence are in `assets/fonts/`. The PDF keeps its own Helvetica layout.
 
+## Diagrams
+
+`diagrams.js` draws every diagram as SVG in the page, so it follows the theme and stays sharp. A diagram is at most 352 px wide, so it is fully readable on a phone without zooming. The text inside it is 14 px, because larger labels do not fit three boxes across a phone.
+
+- Shape and colour both show what a box is, so nobody has to rely on colour. People are pills, services are boxes, stored data is a cylinder, caches have a double border, queues are lying cylinders, AI models have cut corners, and other companies or failed parts have a dashed border.
+- Numbers on the arrows match the sentences under the diagram. A reader can follow the sentences alone, which also helps screen reader users.
+- Dashed arrows are for work that happens later or only sometimes.
+
+| Role | Dark | Light |
+| --- | --- | --- |
+| Cache | `#f0bd66` | `#8a5200` |
+| Queue | `#d9a8ea` | `#7b2f97` |
+| AI model | `#6fd0dc` | `#00687a` |
+
+Services use the link colour, and stored data uses the colour for finished work.
+
 ## Storage
 
 User state uses browser `localStorage`. Career routes keep their progress under their own ID, separate from the job guide. The site reads its content from static JSON files and makes no requests to an application backend.
