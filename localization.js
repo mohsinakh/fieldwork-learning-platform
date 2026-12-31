@@ -5,7 +5,7 @@
 const interfaceHinglish = {
   "Skip to content": "Seedhe content par jao",
   "Words to know first": "Pehle yeh words jaan lo",
-  "Tap any word with dots under it to see its meaning.": "Jis word ke neeche dots hain us par tap karo, matlab dikh jayega.",
+  "Tap any word with dots under it to read more about it here.": "Jis word ke neeche dots hain us par tap karo, uske baare mein yahin padh loge.",
   "Look up a word": "Kisi word ka matlab dekho",
   "All words, A to Z": "Saare words, A se Z",
   "Every technical word on this route in plain language. Open a word to read more about it.": "Is route ka har technical word simple bhasha mein. Zyada padhne ke liye word kholo.",
