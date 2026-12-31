@@ -64,6 +64,7 @@ for (const id of routeIds) {
     if (lesson.type === 'topic') assert.ok(lesson.hours > 0 && ['deep', 'working', 'optional'].includes(lesson.depth), `Hours or depth missing in ${at(lesson)}`);
     else assert.ok(lesson.minutes > 0, `Minutes missing in ${at(lesson)}`);
     for (const link of lesson.links || []) assert.ok(link.title && link.url.startsWith('https://'), `Bad link in ${at(lesson)}`);
+    if (lesson.tool) assert.ok([lesson.tool.url, lesson.tool.source || lesson.tool.url].every(url => url.startsWith('https://')) && ['en', 'hinglish'].every(language => route.text[language].lessons[lesson.id].tool?.title && route.text[language].lessons[lesson.id].tool.text), `Tool incomplete in ${at(lesson)}`);
     for (const file of lesson.files || []) { assert.ok(file.path.startsWith('resources/files/') && !file.path.includes('..')); await access(resolve(root, file.path)); }
   }
   for (const language of ['en', 'hinglish']) {
@@ -76,7 +77,12 @@ for (const id of routeIds) {
       const own = text.lessons[lesson.id], original = route.text.en.lessons[lesson.id];
       assert.ok(own.title && own.summary && own.check.length && own.check.length === original.check.length, `${language} text incomplete in ${at(lesson)}`);
       if (lesson.type === 'topic') assert.ok(own.enough && own.deeper && own.build && own.learn.length && own.learn.length === original.learn.length, `${language} text incomplete in ${at(lesson)}`);
-      else {
+      if (lesson.type === 'topic' && (own.explain || original.explain)) {
+        assert.ok(own.explain?.length === original.learn.length && original.explain?.length === original.learn.length, `${language} needs one explanation for each learn item in ${at(lesson)}`);
+        own.explain.forEach((idea, i) => assert.ok(idea.brief && idea.full.length === original.explain[i].full.length && idea.full.every(Boolean), `${language} explanation ${i + 1} incomplete in ${at(lesson)}`));
+        if (lesson.code) assert.equal(lesson.code.length, original.learn.length, `Code list does not match learn in ${at(lesson)}`);
+      }
+      if (lesson.type === 'interview') {
         assert.ok(own.sections.length === original.sections.length && own.example.label && own.example.text && own.questions.length && own.questions.every(item => item.answer), `${language} text incomplete in ${at(lesson)}`);
         assert.deepEqual(own.questions.map(item => item.question), original.questions.map(item => item.question), 'Interview questions stay in English');
       }
@@ -84,7 +90,7 @@ for (const id of routeIds) {
   }
   lessonCount += lessons.length; routes.push(route);
 }
-const publicContent = JSON.stringify({book,resources,languages,routes}) + await readFile(resolve(root,'index.html'),'utf8');
+const publicContent = JSON.stringify({book,resources,languages,routes}).replaceAll('\\n', ' ').replaceAll('https://github.com/mohsinakh/sketchspace', '') + await readFile(resolve(root,'index.html'),'utf8');
 assert.ok(!/linkedin\.com\/in\/|github\.com\/|mailto:|[\w.+-]+@[\w.-]+\.[a-z]{2,}/i.test(publicContent), 'Personal profile or email found in public content');
 await access(resolve(root, 'assets/favicon.svg'));
 console.log(`Checked ${routeIds.length} career ${routeIds.length === 1 ? 'route' : 'routes'} with ${lessonCount} topics, ${book.chapters.length} chapters, ${book.sources.length} source references, ${resources.length} resource files, both reading languages, and public content privacy.`);

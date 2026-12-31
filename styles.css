@@ -141,6 +141,14 @@ main { min-width: 0; padding: 28px 16px 120px; }
 .template { white-space: pre-wrap; overflow-wrap: anywhere; }
 .check-list { margin-top: 12px; }
 .check-list label { display: flex; gap: 14px; padding: 10px 0; }
+.lesson section > [data-toggle-ideas] { margin-top: 4px; padding-inline: 0; }
+.idea-list { margin-top: 0; }
+.idea-list > li { padding: 20px 0 8px; border-bottom: 1px solid var(--line); }
+.idea-title { display: flex; gap: 14px; font-weight: 600; line-height: 1.45; }
+.idea-brief { margin-top: 8px; }
+.idea-more summary { padding: 12px 0; color: var(--accent); font-weight: 600; }
+.idea-more p { padding-bottom: 14px; }
+.idea-more pre { margin-bottom: 16px; padding: 16px; overflow-x: auto; border-radius: 12px; background: var(--tint); font-size: .9375rem; line-height: 1.6; }
 .question { border-bottom: 1px solid var(--line); }
 .question summary { padding: 16px 0; font-weight: 600; line-height: 1.45; }
 .question summary:hover { color: var(--accent); }
