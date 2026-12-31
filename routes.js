@@ -95,6 +95,7 @@ function lessonPage(item, lesson) {
   const guide = value => `<p data-guide-content>${esc(value)}</p>`;
   const body = lesson.type === 'interview' ? `
       ${text.sections.map(section => `<section data-guide-content><h2>${esc(section.title)}</h2><p>${esc(section.text)}</p></section>`).join('')}
+      ${lesson.tool ? `<aside class="callout tool"><h2 data-guide-content>${esc(text.tool.title)}</h2><p data-guide-content>${esc(text.tool.text)}</p><div class="button-row"><a class="btn" href="${esc(safeURL(lesson.tool.url))}" target="_blank" rel="noopener noreferrer">Open the drawing board</a>${lesson.tool.source ? `<a class="btn quiet" href="${esc(safeURL(lesson.tool.source))}" target="_blank" rel="noopener noreferrer">See the code</a>` : ''}</div></aside>` : ''}
       ${block('Practice questions', `<p class="hint">Answer aloud first, then open the suggested approach.</p>${questionList(text.questions)}`)}
       <aside class="callout" data-guide-content><h2>${esc(text.example.label)}</h2><p>${esc(text.example.text)}</p></aside>
       ${block('Before you move on', checkList(item, lesson, text.check, 'c'))}` : `

@@ -29,6 +29,8 @@ Keep solving three or four coding problems a week throughout.
 
 ## System design template
 
+Draw it in [Sketchspace](https://mohsinakh.github.io/sketchspace/), a free drawing board in your browser.
+
 1. Users, scale, response time, and the cost of a wrong answer
 2. Main flow from input to output
 3. The hardest part and two options for it

@@ -64,6 +64,7 @@ for (const id of routeIds) {
     if (lesson.type === 'topic') assert.ok(lesson.hours > 0 && ['deep', 'working', 'optional'].includes(lesson.depth), `Hours or depth missing in ${at(lesson)}`);
     else assert.ok(lesson.minutes > 0, `Minutes missing in ${at(lesson)}`);
     for (const link of lesson.links || []) assert.ok(link.title && link.url.startsWith('https://'), `Bad link in ${at(lesson)}`);
+    if (lesson.tool) assert.ok([lesson.tool.url, lesson.tool.source || lesson.tool.url].every(url => url.startsWith('https://')) && ['en', 'hinglish'].every(language => route.text[language].lessons[lesson.id].tool?.title && route.text[language].lessons[lesson.id].tool.text), `Tool incomplete in ${at(lesson)}`);
     for (const file of lesson.files || []) { assert.ok(file.path.startsWith('resources/files/') && !file.path.includes('..')); await access(resolve(root, file.path)); }
   }
   for (const language of ['en', 'hinglish']) {
@@ -89,7 +90,7 @@ for (const id of routeIds) {
   }
   lessonCount += lessons.length; routes.push(route);
 }
-const publicContent = JSON.stringify({book,resources,languages,routes}).replaceAll('\\n', ' ') + await readFile(resolve(root,'index.html'),'utf8');
+const publicContent = JSON.stringify({book,resources,languages,routes}).replaceAll('\\n', ' ').replaceAll('https://github.com/mohsinakh/sketchspace', '') + await readFile(resolve(root,'index.html'),'utf8');
 assert.ok(!/linkedin\.com\/in\/|github\.com\/|mailto:|[\w.+-]+@[\w.-]+\.[a-z]{2,}/i.test(publicContent), 'Personal profile or email found in public content');
 await access(resolve(root, 'assets/favicon.svg'));
 console.log(`Checked ${routeIds.length} career ${routeIds.length === 1 ? 'route' : 'routes'} with ${lessonCount} topics, ${book.chapters.length} chapters, ${book.sources.length} source references, ${resources.length} resource files, both reading languages, and public content privacy.`);

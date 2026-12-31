@@ -563,7 +563,11 @@
           "title": "Interview practice sheet",
           "path": "resources/files/interview-practice-sheet.md"
         }
-      ]
+      ],
+      "tool": {
+        "url": "https://mohsinakh.github.io/sketchspace/",
+        "source": "https://github.com/mohsinakh/sketchspace"
+      }
     },
     {
       "id": "interview-case",
@@ -2413,7 +2417,11 @@
             "Do one timed design each week on paper",
             "Practise a cost estimate with made-up numbers",
             "Explain the failure plan for every box you draw"
-          ]
+          ],
+          "tool": {
+            "title": "Draw your answers in Sketchspace",
+            "text": "Sketchspace is a drawing board in your browser. Pick a question below, set a 45 minute timer, and draw the boxes and arrows while you explain them aloud. Your drawings are saved only on your device."
+          }
         },
         "interview-case": {
           "title": "Work through a client case",
@@ -4338,7 +4346,11 @@
             "Har hafte paper par ek timed design karo",
             "Banaye hue numbers se cost estimate practice karo",
             "Har box ka failure plan samjhao"
-          ]
+          ],
+          "tool": {
+            "title": "Apne answers Sketchspace mein draw karo",
+            "text": "Sketchspace browser mein chalne wala drawing board hai. Neeche se ek question chuno, 45 minute ka timer lagao, aur bolte hue boxes aur arrows draw karo. Drawings sirf tumhare device par save hoti hain."
+          }
         },
         "interview-case": {
           "title": "Client case ko solve karna seekho",

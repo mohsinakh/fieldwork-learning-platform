@@ -148,6 +148,8 @@ const interfaceHinglish = {
   "All topics": "Saare topics",
   "What to understand": "Kya samajhna hai",
   "Read the short version, then open the full explanation. Tick each one when you can explain it without notes.": "Pehle short version padho, phir full explanation kholo. Jab bina notes samjha sako tab tick karo.",
+  "Open the drawing board": "Drawing board kholo",
+  "See the code": "Code dekho",
   "Full explanation": "Poora explanation",
   "Open all explanations": "Saare explanations kholo",
   "Close all explanations": "Saare explanations band karo",
