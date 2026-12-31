@@ -59,14 +59,14 @@ A diagram is rows of one to three boxes, and arrows between them:
 
 ## Explain technical words
 
-A route can hold a list of `words`. Every other text on the route then shows these words with dots under them, and a tap opens the meaning. The route page gets a "Look up a word" button that opens the full list, and the search finds the words too.
+A route can hold a list of `words`. Every other text on the route then shows these words with dots under them, and a tap opens a card with the meaning, the diagram and the full explanation, so the reader stays on the page. The route page gets a "Look up a word" button that opens the full list, and the search finds the words too.
 
 ```json
 { "id": "cache", "name": "Cache", "match": ["Caches?", "caching"], "not": ["login"], "lesson": "parts", "idea": 2 }
 ```
 
 - The meaning is in `text.en.words.cache` and `text.hinglish.words.cache`. Write one or two short sentences, and do not use another unexplained word in them.
-- `lesson` and `idea` say where the word is taught. "Read the full explanation" opens that idea. Counting starts at 0.
+- `lesson` and `idea` say where the word is taught. The card shows the diagram and the full explanation of that idea, and the full list links to it. Counting starts at 0.
 - `match` lists the spellings to look for, as regular expressions. A spelling in capital letters, such as `REST`, matches only in capitals. Leave `match` out for a word that is only in the list.
 - `not` lists lessons where the same spelling means something else.
 - A lesson can have its own `words`, a short list of word IDs, nine at most. They appear as "Words to know first" at the top of the lesson.

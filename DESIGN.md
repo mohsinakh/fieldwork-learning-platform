@@ -49,9 +49,9 @@ Services use the link colour, and stored data uses the colour for finished work.
 
 ## Technical words
 
-A word that has a meaning in the route's list is a button inside the text. It keeps the size and weight of the sentence and has a dotted line under it, so a page stays calm to read and links, which have a solid line, look different. Each idea marks a word only once. The meaning opens in the same dialog as everything else, and closing it returns to the word.
+A word that has a meaning in the route's list is a button inside the text. It keeps the size and weight of the sentence and has a dotted line under it, so a page stays calm to read and links, which have a solid line, look different. Each idea marks a word only once. A tap opens a card over the page, in the same dialog as everything else, with the meaning, the diagram and the full explanation. The reader never leaves the lesson, and closing the card returns to the word. Only the full list of words links to other lessons.
 
-"Words to know first" at the top of a lesson uses a plain list with the word on the left and the meaning on the right. On a phone the meaning goes below the word.
+"Words to know first" at the top of a lesson uses a list with the word on the left and the meaning on the right. On a phone the meaning goes below the word.
 
 ## Storage
 

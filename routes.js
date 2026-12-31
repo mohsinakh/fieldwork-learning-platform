@@ -89,6 +89,7 @@ function wordFinder(item) {
   entries.sort((a, b) => b.spelling.length - a.spelling.length);
   return item.finder = { entries, all: new RegExp(`(^|[^\\w-])(${entries.map(entry => entry.spelling).join('|')})(?![\\w-])`, 'gi') };
 }
+const wordButton = (item, word, label) => `<button type="button" class="word" data-word="${word.id}" data-route="${item.id}">${esc(label)}</button>`;
 // Escapes the text and turns each word into a button, once for each `seen` set.
 function withWords(item, lesson, text, seen, index) {
   const finder = wordFinder(item);
@@ -98,26 +99,31 @@ function withWords(item, lesson, text, seen, index) {
     const start = found.index + found[1].length, word = finder.entries.find(entry => entry.exact.test(found[2]))?.word;
     if (!word || word.not?.includes(lesson.id) || seen.has(word.id) || (word.lesson === lesson.id && word.idea === index)) continue;
     seen.add(word.id);
-    html += `${esc(text.slice(from, start))}<button type="button" class="word" data-word="${word.id}" data-route="${item.id}">${esc(found[2])}</button>`;
+    html += esc(text.slice(from, start)) + wordButton(item, word, found[2]);
     from = start + found[2].length;
   }
   return html + esc(text.slice(from));
 }
 const findWord = (item, id) => item.words.find(word => word.id === id);
 const wordURL = (item, word) => ideaURL(item, word.lesson, word.idea);
-function wordList(item, words) {
-  return `<dl class="word-list">${words.map(word => `<div data-find="${esc(`${word.name} ${(word.match || []).join(' ')}`.toLowerCase())}"><dt data-guide-content><a href="${wordURL(item, word)}">${esc(word.name)}</a></dt><dd data-guide-content>${esc(routeText(item).words[word.id])}</dd></div>`).join('')}</dl>`;
+// A word in the full list links to its lesson. Inside a lesson it opens a card, so the reader stays on the page.
+const wordLink = (item, word) => `<a href="${wordURL(item, word)}">${esc(word.name)}</a>`;
+function wordList(item, words, nameHTML) {
+  return `<dl class="word-list">${words.map(word => `<div data-find="${esc(`${word.name} ${(word.match || []).join(' ')}`.toLowerCase())}"><dt data-guide-content>${nameHTML(item, word, word.name)}</dt><dd data-guide-content>${esc(routeText(item).words[word.id])}</dd></div>`).join('')}</dl>`;
 }
 function wordsPage(item) {
   const words = [...item.words].sort((a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }));
   return `<article class="lesson"><a class="back-link" href="#route/${item.id}">${icon('back')}<span>All topics</span></a>
     <header><h1>All words, A to Z</h1><p class="lead">Every technical word on this route in plain language. Open a word to read more about it.</p></header>
     <label class="form-field word-filter">Find a word<input class="input" id="word-filter" type="search" autocomplete="off"></label>
-    ${wordList(item, words)}<p class="hint" id="word-none" hidden>No word matches. Try fewer letters.</p></article>`;
+    ${wordList(item, words, wordLink)}<p class="hint" id="word-none" hidden>No word matches. Try fewer letters.</p></article>`;
 }
 function showWord(item, id) {
-  const word = findWord(item, id);
-  openModal(`<span data-guide-content>${esc(word.name)}</span>`, `<p class="word-meaning" data-guide-content>${esc(routeText(item).words[id])}</p><div class="button-row"><a class="btn" href="${wordURL(item, word)}" data-close-first>Read the full explanation</a><button class="btn secondary" data-action="close-modal">Close</button></div>`);
+  const word = findWord(item, id), lesson = item.lessons.find(entry => entry.id === word.lesson), text = lessonText(item, lesson), idea = text.explain?.[word.idea];
+  openModal(`<span data-guide-content>${esc(word.name)}</span>`, `<p class="word-meaning" data-guide-content>${esc(routeText(item).words[id])}</p>
+    ${idea?.figure ? figureHTML(lesson.diagrams[word.idea], idea.figure) : ''}
+    ${idea ? `<details class="idea-more"><summary>Full explanation</summary><div data-guide-content><p><strong>${esc(text.learn[word.idea])}</strong></p>${[idea.brief, ...idea.full].map(part => `<p>${esc(part)}</p>`).join('')}</div>${idea.example ? exampleHTML(esc(idea.example)) : ''}</details>` : ''}
+    <div class="button-row"><button class="btn" data-action="close-modal">Close</button></div>`);
 }
 const linkList = links => `<ul class="link-list">${links.map(link => `<li><a href="${esc(safeURL(link.url))}" target="_blank" rel="noopener noreferrer"><span data-guide-content>${esc(link.title)}</span>${icon('up')}</a></li>`).join('')}</ul>`;
 function figureHTML(spec, figure) {
@@ -139,6 +145,7 @@ function checkList(item, lesson, entries, prefix) {
   const checks = routeState(item.id).checks;
   return `<ul class="check-list">${entries.map((entry, i) => { const key = `${lesson.id}:${prefix}${i}`; return `<li><label><input type="checkbox" data-route-check="${key}" data-route="${item.id}" ${checks.includes(key) ? 'checked' : ''}><span data-guide-content>${esc(entry)}</span></label></li>`; }).join('')}</ul>`;
 }
+const exampleHTML = html => `<div class="idea-example"><strong>Example</strong><p data-guide-content>${html}</p></div>`;
 function explainList(item, lesson, text) {
   const checks = routeState(item.id).checks, basics = new Set();
   return `<ul class="idea-list">${text.learn.map((entry, i) => {
@@ -148,7 +155,7 @@ function explainList(item, lesson, text) {
     const html = `<li id="idea-${i + 1}"><label class="idea-title"><input type="checkbox" data-route-check="${key}" data-route="${item.id}" ${checks.includes(key) ? 'checked' : ''}><span data-guide-content>${esc(entry)}</span></label>
       <p class="idea-brief" data-guide-content>${mark(idea.brief)}</p>
       ${idea.facts ? factList(idea.facts, mark) : ''}${idea.figure ? figureHTML(lesson.diagrams[i], idea.figure) : ''}${idea.table ? tableHTML(idea.table) : ''}
-      <details class="idea-more"><summary><span>Full explanation</span><span class="sr-only" data-guide-content>: ${esc(entry)}</span></summary><div data-guide-content>${idea.full.map(part => `<p>${mark(part)}</p>`).join('')}</div>${idea.example ? `<div class="idea-example"><strong>Example</strong><p data-guide-content>${mark(idea.example)}</p></div>` : ''}${code ? `<pre tabindex="0" data-guide-content><code>${esc(code)}</code></pre>` : ''}</details></li>`;
+      <details class="idea-more"><summary><span>Full explanation</span><span class="sr-only" data-guide-content>: ${esc(entry)}</span></summary><div data-guide-content>${idea.full.map(part => `<p>${mark(part)}</p>`).join('')}</div>${idea.example ? exampleHTML(mark(idea.example)) : ''}${code ? `<pre tabindex="0" data-guide-content><code>${esc(code)}</code></pre>` : ''}</details></li>`;
     for (const id of seen) if (findWord(item, id).lesson === item.lessons[0].id) basics.add(id);
     return html;
   }).join('')}</ul>`;
@@ -177,7 +184,7 @@ function lessonPage(item, lesson) {
       ${block('Study deeper later', guide(text.deeper))}`;
   return `<article class="lesson"><a class="back-link" href="#route/${item.id}">${icon('back')}<span>All topics</span></a>
     <header><p class="lesson-meta"><span data-guide-content>${esc(stage.level)}</span><span>${lessonLength(lesson)}</span><span>${index + 1} of ${item.lessons.length}</span></p><h1 data-guide-content>${esc(text.title)}</h1><p class="lead" data-guide-content>${esc(text.summary)}</p></header>
-    ${lesson.words ? `<section class="words-first"><h2>Words to know first</h2>${wordList(item, lesson.words.map(id => findWord(item, id)))}<p class="hint">Tap any word with dots under it to see its meaning.</p></section>` : ''}
+    ${lesson.words ? `<section class="words-first"><h2>Words to know first</h2>${wordList(item, lesson.words.map(id => findWord(item, id)), wordButton)}<p class="hint">Tap any word with dots under it to read more about it here.</p></section>` : ''}
     ${lesson.overview ? `<section><h2>The whole picture</h2>${figureHTML(lesson.overview, text.overview)}</section>` : ''}
     ${body}
     ${lesson.related ? `<section><h2>Related topics</h2><ul class="link-list">${lesson.related.map(linkedPage).filter(Boolean).map(page => `<li><a href="${page.href}"><span data-guide-content><strong>${esc(page.title)}</strong><small>${esc(page.place)}</small></span>${icon('next')}</a></li>`).join('')}</ul></section>` : ''}
@@ -208,7 +215,6 @@ function searchRoutes(needle) {
 function handleRouteClick(el) {
   const { route: id, finishLesson, reopenLesson, randomQuestion, randomPattern, word } = el.dataset;
   if (word) { showWord(careerRoutes.find(entry => entry.id === id), word); return true; }
-  if (el.hasAttribute('data-close-first')) { $('#modal').close(); if (el.hash === location.hash) showLinkedIdea(); return false; }
   if (el.hasAttribute('data-toggle-ideas')) {
     const open = el.getAttribute('aria-expanded') !== 'true';
     document.querySelectorAll('.idea-more').forEach(idea => { idea.open = open; });
