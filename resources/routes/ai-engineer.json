@@ -567,7 +567,28 @@
       "tool": {
         "url": "https://mohsinakh.github.io/sketchspace/",
         "source": "https://github.com/mohsinakh/sketchspace"
-      }
+      },
+      "help": {
+        "route": "system-design"
+      },
+      "related": [
+        {
+          "route": "system-design",
+          "lesson": "ai-basics"
+        },
+        {
+          "route": "system-design",
+          "lesson": "ai-patterns"
+        },
+        {
+          "route": "system-design",
+          "lesson": "ai-rag"
+        },
+        {
+          "route": "system-design",
+          "lesson": "ai-agent"
+        }
+      ]
     },
     {
       "id": "interview-case",
@@ -2421,6 +2442,11 @@
           "tool": {
             "title": "Draw your answers in Sketchspace",
             "text": "Sketchspace is a drawing board in your browser. Pick a question below, set a 45 minute timer, and draw the boxes and arrows while you explain them aloud. Your drawings are saved only on your device."
+          },
+          "help": {
+            "title": "New to system design?",
+            "text": "Study it step by step first. The system design route starts from zero, explains every component and its trade-offs, and has a full module on designing AI systems. Come back here to practise.",
+            "button": "Open the system design route"
           }
         },
         "interview-case": {
@@ -4350,6 +4376,11 @@
           "tool": {
             "title": "Apne answers Sketchspace mein draw karo",
             "text": "Sketchspace browser mein chalne wala drawing board hai. Neeche se ek question chuno, 45 minute ka timer lagao, aur bolte hue boxes aur arrows draw karo. Drawings sirf tumhare device par save hoti hain."
+          },
+          "help": {
+            "title": "System design mein naye ho?",
+            "text": "Pehle ise step by step padho. System design route zero se shuru hota hai, har component aur uske trade-offs samjhata hai, aur usme AI systems design karne ka poora module hai. Phir practice ke liye yahan wapas aao.",
+            "button": "System design route kholo"
           }
         },
         "interview-case": {

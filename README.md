@@ -9,7 +9,8 @@ Career routes that take you from the basics to interviews, and a job guide for t
 ## What is inside
 
 - **The AI engineer route.** [22 topics](https://mohsinakh.github.io/fieldwork-learning-platform/#route/ai-engineer) from Python basics to running AI in production. Each one explains every idea twice, a short version and a full explanation you can open, and says how many hours to plan, how deep to go and what to build.
-- **Interview rounds.** Six lessons with 40 practice questions on projects, AI concepts, coding, system design, client cases and behavioural rounds. Suggested answers stay hidden until you open them.
+- **The system design route.** [35 lessons](https://mohsinakh.github.io/fieldwork-learning-platform/#route/system-design) that start with how to think about a design, then cover each building block with why to add it, what you gain and what it costs. After that come 29 patterns to remember, designs for normal apps and AI systems, and case studies of a social feed, Netflix, Amazon and Uber. Every topic has diagrams.
+- **Interview rounds.** The AI engineer route ends with six lessons and 40 practice questions on projects, AI concepts, coding, system design, client cases and behavioural rounds. Suggested answers stay hidden until you open them.
 - **The job guide.** Eleven chapters with checklists that remember what you have done. You can search the text and switch language at any time.
 - **A chapter for freshers.** [Start here](https://mohsinakh.github.io/fieldwork-learning-platform/#booklet/fresher-actions) if you have no experience yet. It has introductions you can copy and a checklist for applying from your phone.
 - **Templates.** An interview practice sheet, a resume checklist, a project case study, messages to recruiters and a phone application kit, each in the chapter where you need it.
@@ -18,6 +19,12 @@ Career routes that take you from the basics to interviews, and a job guide for t
 - **Dark and light themes.**
 
 ![The AI engineer route](docs/reader.png)
+
+![A lesson in the system design route](docs/system-design.png)
+
+## Credits
+
+The system design route used [System Design by Karan Pratap Singh](https://github.com/karanpratapsingh/system-design) to plan which basic topics to cover, and links to its chapters for further reading. The lessons and diagrams here are original. That course has its own licence, CC BY-NC-ND 4.0.
 
 ## Your data
 
@@ -48,6 +55,7 @@ Plain HTML, CSS and JavaScript, with no framework, build step or backend. GitHub
 |---|---|
 | `app.js` | Pages, job guide, tracker, timer and saved data |
 | `routes.js` | Career route pages, built from the files in `resources/routes/` |
+| `diagrams.js` | Draws the diagrams in lessons from a short description |
 | `localization.js` | Interface text in both languages |
 | `styles.css` | Both themes. The design is described in [DESIGN.md](DESIGN.md) |
 | `resources/routes/` | One file for each career route, and `index.json`, which lists them |

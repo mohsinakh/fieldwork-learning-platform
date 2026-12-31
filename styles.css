@@ -2,12 +2,14 @@
 :root {
   --bg: #14161c; --surface: #1d2029; --ink: #f2f3f7; --muted: #b0b6c5; --line: #363b49;
   --accent: #a3bbff; --button: #3d63d2; --button-hover: #4f74e0; --tint: #232a40; --done: #7bd3a4; --on-done: #10291c; --danger: #ff9d94;
+  --d-cache: #f0bd66; --d-queue: #d9a8ea; --d-ai: #6fd0dc;
   --font: 'Atkinson Hyperlegible Next', Verdana, sans-serif;
   color-scheme: dark;
 }
 html[data-theme="light"] {
   --bg: #ffffff; --surface: #f4f6fb; --ink: #191b22; --muted: #565d6e; --line: #d5d9e4;
   --accent: #002fa7; --button: #002fa7; --button-hover: #0a41cc; --tint: #e8eeff; --done: #17754a; --on-done: #ffffff; --danger: #b3261e;
+  --d-cache: #8a5200; --d-queue: #7b2f97; --d-ai: #00687a;
   color-scheme: light;
 }
 
@@ -104,6 +106,8 @@ main { min-width: 0; padding: 28px 16px 120px; }
 .pace label { display: block; margin-bottom: 8px; }
 .pace p { margin-top: 12px; }
 .pace strong, .pace small { display: block; }
+.route-map, .route-links { max-width: 44rem; margin-top: 36px; }
+.route-links p { margin-top: 8px; color: var(--muted); }
 .stages { margin-top: 28px; }
 .stage { border-bottom: 1px solid var(--line); }
 .stage summary { display: flex; align-items: center; gap: 12px; padding: 20px 0; list-style: none; }
@@ -118,6 +122,10 @@ main { min-width: 0; padding: 28px 16px 120px; }
 .topic-list { margin: 14px 0 26px; }
 .topic-list a { display: flex; align-items: center; gap: 14px; padding: 14px 10px; border-radius: 8px; color: var(--ink); text-decoration: none; }
 .topic-list a:hover { background: var(--tint); }
+.topic-list li { position: relative; }
+.topic-list li:not(:first-child)::before, .topic-list li:not(:last-child)::after { content: ''; position: absolute; left: 23px; width: 2px; height: calc(50% - 18px); background: var(--line); }
+.topic-list li::before { top: 0; }
+.topic-list li::after { bottom: 0; }
 .topic-list a > .icon { width: 20px; color: var(--muted); }
 .topic-state { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; flex-shrink: 0; border: 2px solid var(--muted); border-radius: 50%; }
 .topic-state.done { border-color: var(--done); background: var(--done); color: var(--on-done); }
@@ -149,6 +157,43 @@ main { min-width: 0; padding: 28px 16px 120px; }
 .idea-more summary { padding: 12px 0; color: var(--accent); font-weight: 600; }
 .idea-more p { padding-bottom: 14px; }
 .idea-more pre { margin-bottom: 16px; padding: 16px; overflow-x: auto; border-radius: 12px; background: var(--tint); font-size: .9375rem; line-height: 1.6; }
+.idea-example { margin-bottom: 14px; padding: 14px 16px 0; border-radius: 12px; background: var(--surface); }
+.facts { display: grid; gap: 12px; margin-top: 16px; padding: 16px; border-radius: 12px; background: var(--surface); }
+.facts dt { color: var(--accent); font-size: 1rem; font-weight: 600; }
+.table-wrap { margin-top: 16px; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 1rem; line-height: 1.45; }
+th, td { padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+thead th { color: var(--muted); font-weight: 600; }
+tbody th { font-weight: 600; }
+.pattern-list { display: grid; gap: 16px; margin-top: 12px; }
+.pattern-list a { font-weight: 600; }
+
+/* Diagrams: colour and shape both say what a box is */
+.diagram { display: grid; gap: 16px; margin: 18px 0 14px; padding: 16px 12px; border: 1px solid var(--line); border-radius: 12px; }
+.diagram-art { display: block; width: 100%; max-width: 400px; height: auto; margin: 0 auto; }
+.diagram-art text { fill: var(--ink); font: 600 14px var(--font); }
+.diagram figcaption { padding: 0 4px; font-size: 1rem; line-height: 1.5; }
+.diagram figcaption p { color: var(--muted); }
+.diagram ol { display: grid; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; counter-reset: step; }
+.diagram ol li { display: flex; gap: 10px; counter-increment: step; }
+.diagram ol li::before { content: counter(step); display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; margin-top: 1px; flex-shrink: 0; border-radius: 50%; background: var(--ink); color: var(--bg); font-size: .8125rem; font-weight: 700; }
+.d-node { fill: var(--bg); stroke: var(--ink); stroke-width: 1.8; }
+.d-node text { stroke: none; }
+.d-service { --d: var(--accent); }
+.d-data { --d: var(--done); }
+.d-cache { --d: var(--d-cache); }
+.d-queue { --d: var(--d-queue); }
+.d-ai { --d: var(--d-ai); }
+.d-service, .d-data, .d-cache, .d-queue, .d-ai { fill: color-mix(in srgb, var(--d) 13%, var(--bg)); stroke: var(--d); }
+.d-cache rect + rect { fill: none; stroke-width: 1; }
+.d-outside { stroke: var(--muted); stroke-dasharray: 5 4; }
+.d-line { fill: none; stroke: var(--muted); stroke-width: 1.8; }
+.d-later { stroke-dasharray: 5 5; }
+.d-head { fill: var(--muted); }
+.d-band { fill: var(--surface); }
+.diagram-art .d-band-label { fill: var(--muted); font-size: 13px; }
+.d-step circle { fill: var(--ink); stroke: var(--bg); stroke-width: 2; }
+.diagram-art .d-step text { fill: var(--bg); font-size: 12.5px; font-weight: 700; }
 .question { border-bottom: 1px solid var(--line); }
 .question summary { padding: 16px 0; font-weight: 600; line-height: 1.45; }
 .question summary:hover { color: var(--accent); }
@@ -203,6 +248,7 @@ dialog::backdrop { background: rgb(8 10 16 / .65); }
   .brand { font-size: 1.25rem; }
   .lesson-actions .btn, .start-card .btn, .route-summary .btn { width: 100%; }
 }
+@media (max-width: 374px) { .topbar { gap: 2px; padding-inline: 14px 6px; } }
 @media (max-width: 359px) { .topbar { gap: 0; padding-inline: 10px 2px; } .brand { font-size: 1.125rem; } .language-toggle { font-size: .875rem; } .language-toggle span { padding: 0 5px; } .search-trigger, #theme-toggle { width: 44px; } }
 @media (min-width: 700px) {
   main { padding: 40px 32px 130px; }
@@ -216,6 +262,8 @@ dialog::backdrop { background: rgb(8 10 16 / .65); }
   .job-actions select { width: auto; }
   .home-lower, .planner-grid { grid-template-columns: 1.5fr 1fr; gap: 56px; }
   dialog { padding: 28px; }
+  .facts > div { display: grid; grid-template-columns: 8.5rem 1fr; gap: 16px; }
+  .diagram { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 24px; align-items: center; padding: 20px; }
 }
 @media (min-width: 1000px) {
   .topbar { height: 72px; padding: 0 28px; gap: 14px; }
