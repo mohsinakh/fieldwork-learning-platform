@@ -15,9 +15,9 @@ Each route is one JSON file. The site builds its navigation link, home card, top
 | `lessons` | Each lesson's `id`, `stage`, `type`, and study `links` or `files`. Lessons must follow the stage order |
 | `text.en`, `text.hinglish` | Titles and all reading text, keyed by stage and lesson ID |
 
-A `topic` lesson needs `hours` and a `depth` of `deep`, `working` or `optional`. Its text has `title`, `summary`, `learn`, `enough`, `deeper`, `build` and `check`. An `interview` lesson needs `minutes`. Its text has `title`, `summary`, `sections`, `questions`, `example` and `check`. Keep interview questions in English in both languages, and translate the answers.
+A `topic` lesson needs `hours` and a `depth` of `deep`, `working` or `optional`. Its text has `title`, `summary`, `learn`, `enough`, `deeper`, `build` and `check`. To teach each point instead of only listing it, add `explain`: one entry for each `learn` item, in the same order, with a one or two sentence `brief` and a `full` list of paragraphs. Code examples are the same in both languages, so they go in the lesson's own `code` list, with an empty string where a point has none. An `interview` lesson needs `minutes`. Its text has `title`, `summary`, `sections`, `questions`, `example` and `check`. Keep interview questions in English in both languages, and translate the answers.
 
-Do not rename a published lesson ID or reorder its `learn` and `check` items. Readers' saved progress depends on them.
+Do not rename a published lesson ID or reorder its `learn` and `check` items. If you add a point, put it at the end, with its `explain` entry. Readers' saved progress depends on them.
 
 This site is public. Leave client names, employer details and private results out of every route.
 

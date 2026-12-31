@@ -8,7 +8,7 @@ Career routes that take you from the basics to interviews, and a job guide for t
 
 ## What is inside
 
-- **The AI engineer route.** [22 topics](https://mohsinakh.github.io/fieldwork-learning-platform/#route/ai-engineer) from Python basics to running AI in production. Each one says what to understand, how many hours to plan, how deep to go and what to build.
+- **The AI engineer route.** [22 topics](https://mohsinakh.github.io/fieldwork-learning-platform/#route/ai-engineer) from Python basics to running AI in production. Each one explains every idea twice, a short version and a full explanation you can open, and says how many hours to plan, how deep to go and what to build.
 - **Interview rounds.** Six lessons with 40 practice questions on projects, AI concepts, coding, system design, client cases and behavioural rounds. Suggested answers stay hidden until you open them.
 - **The job guide.** Eleven chapters with checklists that remember what you have done. You can search the text and switch language at any time.
 - **A chapter for freshers.** [Start here](https://mohsinakh.github.io/fieldwork-learning-platform/#booklet/fresher-actions) if you have no experience yet. It has introductions you can copy and a checklist for applying from your phone.

@@ -75,6 +75,15 @@ function checkList(item, lesson, entries, prefix) {
   const checks = routeState(item.id).checks;
   return `<ul class="check-list">${entries.map((entry, i) => { const key = `${lesson.id}:${prefix}${i}`; return `<li><label><input type="checkbox" data-route-check="${key}" data-route="${item.id}" ${checks.includes(key) ? 'checked' : ''}><span data-guide-content>${esc(entry)}</span></label></li>`; }).join('')}</ul>`;
 }
+function explainList(item, lesson, text) {
+  const checks = routeState(item.id).checks;
+  return `<ul class="idea-list">${text.learn.map((entry, i) => {
+    const key = `${lesson.id}:l${i}`, idea = text.explain[i], code = lesson.code?.[i];
+    return `<li><label class="idea-title"><input type="checkbox" data-route-check="${key}" data-route="${item.id}" ${checks.includes(key) ? 'checked' : ''}><span data-guide-content>${esc(entry)}</span></label>
+      <p class="idea-brief" data-guide-content>${esc(idea.brief)}</p>
+      <details class="idea-more"><summary><span>Full explanation</span><span class="sr-only" data-guide-content>: ${esc(entry)}</span></summary><div data-guide-content>${idea.full.map(part => `<p>${esc(part)}</p>`).join('')}</div>${code ? `<pre tabindex="0" data-guide-content><code>${esc(code)}</code></pre>` : ''}</details></li>`;
+  }).join('')}</ul>`;
+}
 function questionList(questions) {
   return questions.map(entry => `<details class="question" data-guide-content><summary>${esc(entry.question)}</summary><p>${esc(entry.answer)}</p></details>`).join('');
 }
@@ -89,7 +98,7 @@ function lessonPage(item, lesson) {
       ${block('Practice questions', `<p class="hint">Answer aloud first, then open the suggested approach.</p>${questionList(text.questions)}`)}
       <aside class="callout" data-guide-content><h2>${esc(text.example.label)}</h2><p>${esc(text.example.text)}</p></aside>
       ${block('Before you move on', checkList(item, lesson, text.check, 'c'))}` : `
-      ${block('What to understand', `<p class="hint">Tick each one when you can explain it without notes.</p>${checkList(item, lesson, text.learn, 'l')}`)}
+      ${block('What to understand', text.explain ? `<p class="hint">Read the short version, then open the full explanation. Tick each one when you can explain it without notes.</p><button class="btn quiet" data-toggle-ideas aria-expanded="false">Open all explanations</button>${explainList(item, lesson, text)}` : `<p class="hint">Tick each one when you can explain it without notes.</p>${checkList(item, lesson, text.learn, 'l')}`)}
       <aside class="callout"><h2>How deep to go</h2><p><strong>${depthLabels[lesson.depth]}.</strong> <span>${depthNotes[lesson.depth]}</span></p>${guide(text.enough)}</aside>
       ${block('Build this', guide(text.build))}
       ${block('Test yourself', checkList(item, lesson, text.check, 'c'))}
@@ -112,6 +121,12 @@ function searchRoutes(needle) {
 }
 function handleRouteClick(el) {
   const { route: id, finishLesson, reopenLesson, randomQuestion } = el.dataset;
+  if (el.hasAttribute('data-toggle-ideas')) {
+    const open = el.getAttribute('aria-expanded') !== 'true';
+    document.querySelectorAll('.idea-more').forEach(idea => { idea.open = open; });
+    el.setAttribute('aria-expanded', open); el.textContent = ui(open ? 'Close all explanations' : 'Open all explanations');
+    return true;
+  }
   if (randomQuestion) { askQuestion(randomQuestion); return true; }
   if (reopenLesson) { const saved = routeState(id); saved.done = saved.done.filter(entry => entry !== reopenLesson); persist(); render(); return true; }
   if (finishLesson) {
