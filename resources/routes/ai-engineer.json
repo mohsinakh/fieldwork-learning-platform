@@ -43,6 +43,16 @@
         "import json, logging\nlog = logging.getLogger(__name__)\n\ntry:\n    with open(\"config.json\", encoding=\"utf-8\") as f:\n        config = json.load(f)\nexcept FileNotFoundError:\n    log.warning(\"No config file, using defaults\")\n    config = {}",
         "import pytest\n\n@pytest.mark.parametrize(\"text, expected\", [(\"\", 0), (\"two words\", 2)])\ndef test_count_words(text, expected):\n    assert count_words(text) == expected",
         "import asyncio\n\nlimit = asyncio.Semaphore(5)          # at most 5 calls at once\n\nasync def ask(question):\n    async with limit:\n        return await call_model(question)\n\nasync def main(questions):\n    return await asyncio.gather(*(ask(q) for q in questions))"
+      ],
+      "words": [
+        "function",
+        "class",
+        "module",
+        "package",
+        "venv",
+        "collections",
+        "json",
+        "api"
       ]
     },
     {
@@ -63,6 +73,16 @@
         "CREATE INDEX idx_orders_customer ON orders (customer_id);\nEXPLAIN SELECT * FROM orders WHERE customer_id = 42;",
         "git switch -c fix-login        # new branch\ngit revert <commit>           # safe undo for shared work\ngit restore notes.py          # discard unsaved edits in one file",
         "grep \"ERROR\" app.log | sort | uniq -c     # count each error\nexport MODEL_NAME=small-model             # set a variable\nlsof -i :8000                             # who is using port 8000?\nkill 1234                                 # ask process 1234 to stop"
+      ],
+      "words": [
+        "sql",
+        "database",
+        "query",
+        "index",
+        "git",
+        "commit",
+        "pull-request",
+        "shell"
       ]
     },
     {
@@ -83,6 +103,16 @@
         "import os\napi_key = os.environ[\"MODEL_API_KEY\"]     # fails early if it is missing",
         "for attempt in range(4):\n    try:\n        return call(timeout=20)\n    except TemporaryError:\n        if attempt == 3:\n            raise\n        time.sleep(2 ** attempt + random.random())",
         "key = f\"answer:{user_id}:{prompt_version}:{question_hash}\"\ncached = redis.get(key)\nif cached is None:\n    cached = slow_answer(question)\n    redis.set(key, cached, ex=600)      # keep for 10 minutes"
+      ],
+      "words": [
+        "api",
+        "http",
+        "endpoint",
+        "status-code",
+        "json",
+        "authn",
+        "rate-limit",
+        "cache"
       ]
     },
     {
@@ -104,6 +134,15 @@
         "weight = weight - learning_rate * gradient",
         "y = relu(W @ x + b)     # W and b are learned",
         "a = [1, 2, 0]\nb = [3, 1, 4]\ndot = 1*3 + 2*1 + 0*4      # 5"
+      ],
+      "words": [
+        "model",
+        "data-split",
+        "test-set",
+        "loss",
+        "neural-network",
+        "weight",
+        "vector"
       ]
     },
     {
@@ -127,6 +166,15 @@
         "",
         "",
         ""
+      ],
+      "words": [
+        "model",
+        "llm",
+        "token",
+        "context-window",
+        "embedding",
+        "attention",
+        "hallucination"
       ]
     },
     {
@@ -148,6 +196,14 @@
         "0.9 * 0.9 * 0.9 = 0.729",
         "",
         ""
+      ],
+      "words": [
+        "llm",
+        "prompt",
+        "token",
+        "context-window",
+        "system-message",
+        "few-shot"
       ]
     },
     {
@@ -170,6 +226,16 @@
         "cost = (3000 * 2 + 500 * 10) / 1_000_000     # 0.011 dollars",
         "",
         "ollama run <a-small-model>"
+      ],
+      "words": [
+        "api",
+        "json",
+        "schema",
+        "token",
+        "system-message",
+        "streaming",
+        "timeout",
+        "rate-limit"
       ]
     },
     {
@@ -191,6 +257,16 @@
         "SELECT id, text\nFROM chunks\nWHERE team_id = 7\nORDER BY embedding <=> $1     -- cosine distance in pgvector\nLIMIT 10;",
         "",
         ""
+      ],
+      "words": [
+        "embedding",
+        "vector",
+        "vector-search",
+        "dot-product",
+        "recall",
+        "index",
+        "database",
+        "metadata"
       ]
     },
     {
@@ -212,6 +288,16 @@
         "",
         "{\n  \"text\": \"Hotel limit is 5,000 per night.\",\n  \"document_id\": \"travel-policy\",\n  \"version\": 3, \"page\": 4, \"date\": \"2026-04-01\",\n  \"allowed_teams\": [\"sales\", \"hr\"]\n}",
         "new_hash = sha256(content).hexdigest()\nif new_hash == saved_hash:\n    skip()\nelse:\n    add_chunks(doc_id, version=new)\n    remove_chunks(doc_id, version=old)"
+      ],
+      "words": [
+        "parsing",
+        "ocr",
+        "chunk",
+        "overlap",
+        "token",
+        "index",
+        "metadata",
+        "access-rights"
       ]
     },
     {
@@ -233,6 +319,16 @@
         "",
         "cited = {int(n) for n in re.findall(r\"\\[(\\d+)\\]\", answer)}\nunknown = cited - set(sent_passages)\nif unknown or not cited:\n    answer = retry_or_say_not_found()",
         ""
+      ],
+      "words": [
+        "rag",
+        "retrieval",
+        "bm25",
+        "vector-search",
+        "hybrid-search",
+        "reranking",
+        "chunk",
+        "citation"
       ]
     },
     {
@@ -255,6 +351,16 @@
         "",
         "",
         "python -m pytest tests/\npython evaluate.py --set smoke --min-score 0.85 --fail-on safety"
+      ],
+      "words": [
+        "test-set",
+        "labelling",
+        "retrieval",
+        "recall",
+        "precision",
+        "faithfulness",
+        "llm-judge",
+        "ci"
       ]
     },
     {
@@ -276,6 +382,15 @@
         "",
         "",
         ""
+      ],
+      "words": [
+        "agent",
+        "tool-calling",
+        "function",
+        "argument",
+        "prompt",
+        "step-limit",
+        "api"
       ]
     },
     {
@@ -297,6 +412,16 @@
         "",
         "def approve_refund(state):\n    decision = interrupt({\"amount\": state[\"amount\"]})   # pauses here\n    return {\"approved\": decision == \"yes\"}",
         ""
+      ],
+      "words": [
+        "workflow",
+        "agent",
+        "tool-calling",
+        "state",
+        "checkpoint",
+        "context-window",
+        "orchestrator",
+        "langgraph"
       ]
     },
     {
@@ -317,6 +442,16 @@
         "",
         "",
         ""
+      ],
+      "words": [
+        "mcp",
+        "mcp-parts",
+        "agent",
+        "tool-calling",
+        "api",
+        "stateless",
+        "oauth",
+        "stdio"
       ]
     },
     {
@@ -338,6 +473,16 @@
         "end of speech + final text  300 ms\nmodel's first words         400 ms\nfirst sound                 200 ms\nnetwork                     100 ms\ntotal                      1000 ms",
         "",
         ""
+      ],
+      "words": [
+        "agent",
+        "stt",
+        "tts",
+        "streaming",
+        "latency",
+        "percentile",
+        "turn-detection",
+        "barge-in"
       ]
     },
     {
@@ -359,6 +504,16 @@
         "GET /jobs/17\n{\"status\": \"running\", \"done\": 34, \"total\": 120}",
         "tokens_per_minute = 100_000\ntokens_per_page = 2_000\npages_per_minute = tokens_per_minute / tokens_per_page    # 50",
         ""
+      ],
+      "words": [
+        "queue",
+        "worker",
+        "database",
+        "transaction",
+        "idempotent",
+        "retry",
+        "rate-limit",
+        "object-storage"
       ]
     },
     {
@@ -380,6 +535,16 @@
         "docker build -t my-app .\ndocker run -p 8000:8000 my-app        # try it here first\ngcloud run deploy my-app --source . --region asia-south1",
         "",
         "@app.get(\"/health/live\")\ndef live():\n    return {\"ok\": True}"
+      ],
+      "words": [
+        "docker",
+        "image",
+        "container",
+        "ci",
+        "registry",
+        "staging",
+        "api-key",
+        "health-check"
       ]
     },
     {
@@ -401,6 +566,15 @@
         "",
         "",
         ""
+      ],
+      "words": [
+        "trace",
+        "span",
+        "latency",
+        "percentile",
+        "token",
+        "logs",
+        "personal-data"
       ]
     },
     {
@@ -423,6 +597,16 @@
         "",
         "",
         ""
+      ],
+      "words": [
+        "agent",
+        "prompt-injection",
+        "least-privilege",
+        "authn",
+        "access-rights",
+        "sandbox",
+        "personal-data",
+        "guardrail"
       ]
     },
     {
@@ -444,6 +628,17 @@
         "x = x + attention(norm1(x))\nx = x + feed_forward(norm2(x))",
         "",
         ""
+      ],
+      "words": [
+        "transformer",
+        "token",
+        "vector",
+        "matrix",
+        "dot-product",
+        "weight",
+        "attention",
+        "softmax",
+        "gpu"
       ]
     },
     {
@@ -466,6 +661,16 @@
         "",
         "",
         ""
+      ],
+      "words": [
+        "fine-tuning",
+        "prompt",
+        "rag",
+        "weight",
+        "loss",
+        "overfitting",
+        "baseline",
+        "licence"
       ]
     },
     {
@@ -487,6 +692,16 @@
         "vllm serve <model-name> --max-model-len 8192\ncurl http://localhost:8000/v1/chat/completions \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"model\": \"<model-name>\", \"messages\": [{\"role\": \"user\", \"content\": \"Hello\"}]}'",
         "gpu_month = 2 * 730               # 1,460 dollars\nbreak_even = gpu_month / 1        # 1,460 million tokens at $1 per million",
         ""
+      ],
+      "words": [
+        "open-model",
+        "weight",
+        "gpu",
+        "quantisation",
+        "token",
+        "kv-cache",
+        "throughput",
+        "licence"
       ]
     },
     {
@@ -505,6 +720,14 @@
           "title": "Interview practice sheet",
           "path": "resources/files/interview-practice-sheet.md"
         }
+      ],
+      "words": [
+        "precision",
+        "recall",
+        "test-set",
+        "labelling",
+        "trace",
+        "evaluation"
       ]
     },
     {
@@ -527,6 +750,17 @@
           "title": "Interview practice sheet",
           "path": "resources/files/interview-practice-sheet.md"
         }
+      ],
+      "words": [
+        "rag",
+        "bm25",
+        "rrf",
+        "chunk",
+        "faithfulness",
+        "agent",
+        "mcp",
+        "llm-judge",
+        "attention"
       ]
     },
     {
@@ -545,6 +779,17 @@
           "title": "Interview practice sheet",
           "path": "resources/files/interview-practice-sheet.md"
         }
+      ],
+      "words": [
+        "cosine",
+        "dot-product",
+        "big-o",
+        "json",
+        "schema",
+        "retry",
+        "backoff",
+        "idempotency-key",
+        "window-function"
       ]
     },
     {
@@ -588,6 +833,16 @@
           "route": "system-design",
           "lesson": "ai-agent"
         }
+      ],
+      "words": [
+        "queue",
+        "worker",
+        "index",
+        "rag",
+        "latency-budget",
+        "access-rights",
+        "evaluation",
+        "prompt-injection"
       ]
     },
     {
@@ -606,6 +861,11 @@
           "title": "Interview practice sheet",
           "path": "resources/files/interview-practice-sheet.md"
         }
+      ],
+      "words": [
+        "baseline",
+        "open-model",
+        "personal-data"
       ]
     },
     {
@@ -2555,6 +2815,216 @@
             "Decide your salary range and minimum before a recruiter call"
           ]
         }
+      },
+      "words": {
+        "function": "A named set of steps that takes some input and gives back a result.",
+        "class": "A plan for objects that keep some data together with the actions on it.",
+        "module": "One Python file that other files can use.",
+        "package": "Ready-made code by other people that you install and use in your project.",
+        "venv": "A private folder of installed libraries for one project, so that two projects cannot disturb each other.",
+        "collections": "Three ways to hold many values. A list keeps order, a dictionary finds a value by its name, and a set holds each value only once.",
+        "big-o": "A short way to say how the work grows when the data grows. O(n) means twice the data takes twice the work. O(1) means the work stays the same.",
+        "type-hint": "A note in the code that says what kind of value is expected, such as a number or a text.",
+        "dataclass": "A short way in Python to make a class that mainly stores values.",
+        "pydantic": "A Python library that checks data while the program runs, and gives a clear error when something is missing or wrong.",
+        "exception": "The way Python reports that something went wrong while a program was running.",
+        "logs": "A saved record of what a program did and when.",
+        "json": "A common text format for data, made of names and values. Almost every program can read it.",
+        "pytest": "A Python tool that finds your tests, runs them and shows which ones failed.",
+        "fixture": "Something prepared before a test runs, such as a temporary folder.",
+        "async": "Python words that let a program do other work while it waits, for example for a reply from the network.",
+        "sql": "The language used to ask a database for data or to change it.",
+        "query": "A question you send to a database or a search system.",
+        "join": "Putting rows from two tables together by something they share, such as a customer number.",
+        "group-by": "The part of a database question that makes one row for each group, such as one total for each customer.",
+        "window-function": "A calculation over related rows that keeps every row, such as numbering the orders of each customer.",
+        "index": "Extra saved information that helps a system find things without looking at everything, like the index of a book.",
+        "query-plan": "The steps a database will take to answer a question. It shows if the whole table is read.",
+        "git": "A tool that saves every version of your code, so that a team can work together and go back.",
+        "commit": "One saved step in the history of the code, with a short message.",
+        "branch": "A separate line of work in Git, so that your change does not touch the main version yet.",
+        "pull-request": "A request to add your change to the main version, so that others can review it first.",
+        "shell": "A window where you run programs by typing their names.",
+        "env-var": "A setting kept outside the code, which the program reads when it starts.",
+        "process": "A program that is running on a computer right now.",
+        "port": "A number on a computer that decides which running program gets a message from the network.",
+        "api": "A fixed way for one program to ask another for something, with an agreed form for the question and the answer.",
+        "http": "The rules that browsers and servers use to ask for things and to answer.",
+        "status-code": "A number in a server’s reply that says how it went. 2xx is fine, 4xx means the caller made a mistake, 5xx means the server failed, and 429 means too many requests.",
+        "endpoint": "One address of an API that does one job, such as \"create an order\".",
+        "fastapi": "A Python library that turns your functions into web addresses that other programs can call.",
+        "authn": "Authentication checks who you are. Authorisation checks what you may do.",
+        "api-key": "A long secret text that tells a service which app is calling.",
+        "login-token": "A piece of text you get after signing in. It proves who you are until it expires.",
+        "timeout": "The longest time you wait for a reply before you give up.",
+        "retry": "Trying again after a failure that may pass by itself.",
+        "backoff": "Backoff means waiting longer before each new try. Jitter adds a small random time, so that everyone does not come back at once.",
+        "rate-limit": "How many calls you may make in a period, such as 60 a minute.",
+        "idempotency-key": "A unique id sent with an action. If the same id arrives twice, the server does the work only once.",
+        "database": "A program that keeps data safely and finds it again quickly.",
+        "cache": "A small, fast store that keeps copies of answers that are likely to be needed again.",
+        "redis": "A very fast store that keeps data in memory. It is often used for temporary copies.",
+        "model": "A program that learned from examples and gives a likely answer, not a certain one.",
+        "data-split": "The training set holds the examples a model learns from. The validation set holds other examples, used to choose settings.",
+        "leakage": "When a model sees the test answers during training, so its score looks better than it really is.",
+        "overfitting": "When a model remembers its training examples instead of learning the pattern, so it does badly on new data.",
+        "regularisation": "A small penalty in training that stops a model from relying too much on a few details.",
+        "precision": "Of everything the system said yes to, the share that was really yes.",
+        "recall": "Of all the real yes cases, the share that the system found.",
+        "f1": "One number that combines precision and recall. It is high only when both are high.",
+        "confusion-matrix": "A small table that counts the right and wrong answers of each kind.",
+        "loss": "A number that says how wrong the model is. Training tries to make it smaller.",
+        "gradient-descent": "Changing a model a little at a time, always in the direction that makes its errors smaller.",
+        "learning-rate": "The size of each small change during training. Too big and it jumps around, too small and it takes for ever.",
+        "backprop": "The method that works out how much each number inside the model added to the error.",
+        "epoch": "One full pass over all the training examples.",
+        "neural-network": "A model made of layers. Each layer turns a list of numbers into a new list and passes it on.",
+        "weight": "A number inside the model that it learned in training. Large models have billions of them.",
+        "vector": "A list of numbers. In AI it often stands for the meaning of a text.",
+        "dot-product": "Multiply the matching numbers of two lists and add the results. A large answer means the lists agree.",
+        "token": "A small piece of text, often a word or a part of one. Language models read, write and charge by tokens.",
+        "llm": "A model that reads and writes text by guessing the next small piece again and again.",
+        "context-window": "Everything the model can see at once: your instructions, the conversation, the documents and its own answer.",
+        "temperature": "A setting for how adventurous the model is. Low gives steady answers and high gives more varied ones.",
+        "top-p": "A setting that lets the model choose only from the most likely next pieces of text.",
+        "embedding": "A list of numbers that stands for the meaning of a text. Texts with a similar meaning get similar numbers.",
+        "attention": "The part of a language model that lets each word look at the other words and decide which ones matter for its meaning.",
+        "pretraining": "The first and biggest training step, in which a model learns language from a huge amount of text.",
+        "instruction-tuning": "More training on requests with good replies, so that the model learns to do what you ask.",
+        "preference-tuning": "Training that shows the model which of two answers people like better. RLHF and DPO are two ways to do it.",
+        "reasoning-model": "A language model trained to work through a problem in steps before it answers.",
+        "hallucination": "An answer that sounds sure but is false.",
+        "prompt": "The text you send to a language model: the instructions, the facts and the question.",
+        "few-shot": "Showing the model a few examples of the answer you want.",
+        "system-message": "The part of a request that holds your own rules for the model, apart from what the user types.",
+        "structured-output": "A model reply in a fixed form with named fields, so that your code can read it.",
+        "schema": "A description of the form that data must have: which fields there are, and what kind of value goes in each.",
+        "streaming": "Sending an answer piece by piece while it is still being made.",
+        "ttft": "How long a person waits before the first word of the answer appears.",
+        "finish-reason": "A note in the model’s reply that says why it stopped, for example because it was done or because it hit the length limit.",
+        "open-model": "A model that you can download and run on your own computer or server.",
+        "ollama": "Free programs that run a language model on your own computer.",
+        "embedding-model": "A model that turns a text into a list of numbers for its meaning. It does not write anything.",
+        "vector-search": "Finding texts by meaning. The question becomes a list of numbers, and you look for the saved lists closest to it.",
+        "cosine": "A measure of how much two lists of numbers point the same way. 1 means the same direction.",
+        "euclidean": "The straight-line distance between two points, as you would measure it with a ruler.",
+        "ann": "A fast way to search many vectors that looks only at a promising part, so it may miss a good result.",
+        "hnsw": "A popular fast search for vectors. It works like a road map: highways first, then the small streets.",
+        "faiss": "A free library that searches vectors inside your own program.",
+        "vector-db": "A database made to store vectors and find the closest ones quickly.",
+        "pgvector": "An add-on that lets the PostgreSQL database store and search vectors.",
+        "metadata": "Details saved about a text, such as its source, date or team.",
+        "parsing": "Turning a file or a text into a clean form that a program can use.",
+        "ocr": "Optical character recognition. It reads the text in a picture or a scanned page.",
+        "chunk": "One piece of a document, small enough to search for and to show to the model.",
+        "overlap": "A little text repeated at the edge of two neighbouring pieces, so that no idea is cut in half.",
+        "access-rights": "The rules that say who may read or change something.",
+        "hash": "A short code worked out from some data. The same data always gives the same code, so you can see if it changed.",
+        "retrieval": "Finding the passages that may hold the answer.",
+        "bm25": "A search that finds pages with the exact words of the question. Rare words count more.",
+        "hybrid-search": "Searching by exact words and by meaning at the same time, and joining the results.",
+        "rrf": "A way to join two result lists by using only the position of each result, not its score.",
+        "reranking": "Reading the first search results again more carefully and putting the best ones on top.",
+        "cross-encoder": "A model that reads a question and a passage together and says how well they fit. It is careful but slow.",
+        "citation": "A note that shows which passage a statement came from.",
+        "rag": "Retrieval-augmented generation. First find the right passages, then let the model answer from them.",
+        "test-set": "Questions or examples with known answers, kept apart to measure how good a system is.",
+        "evaluation": "Measuring how good a system’s answers are with the same questions each time.",
+        "labelling": "A person marks each example with the right answer, such as pass or fail.",
+        "kappa": "A score for how often two people agree, after taking away the agreement you would get by luck.",
+        "recall-at-k": "The share of the needed passages that are in the first k search results. For k = 5, look at the top five.",
+        "context-recall": "Context recall: did the search find everything the answer needs? Context precision: are the useful passages near the top?",
+        "faithfulness": "How much of an answer is really supported by the text the model was given.",
+        "llm-judge": "Asking a language model to grade the answers of another one.",
+        "rubric": "A written list of rules for grading an answer.",
+        "error-analysis": "Reading wrong answers one by one and sorting them by cause.",
+        "agent": "A program in which a model chooses the next step and can use tools, again and again until the task is done.",
+        "tool-calling": "The model asks for an action, such as \"look up order 81\". Your code runs it and sends back the result.",
+        "argument": "A value you give to a function when you call it, such as the order number.",
+        "step-limit": "The most steps an agent may take before it has to stop.",
+        "workflow": "A task split into steps, where your code decides which step comes next.",
+        "prompt-chaining": "Several model calls in a row, where each one uses the result of the one before.",
+        "routing": "First finding out what kind of request it is, then sending it to the right place.",
+        "orchestrator": "A lead model that splits a task, gives the parts to others and joins their results.",
+        "state": "What a running task knows so far, such as the documents it has found and the next step.",
+        "checkpoint": "A saved copy of a task’s progress, so that it can go on from there after a crash.",
+        "langgraph": "A library for building agents whose progress is saved after each step.",
+        "memory": "Short-term memory is the current conversation. Long-term memory is what you save for later ones.",
+        "multi-agent": "Several agents that work on one task and pass results to each other.",
+        "mcp": "Model Context Protocol. An open standard for connecting AI apps to tools and data, like a common plug.",
+        "mcp-parts": "The host is the AI app you use. The server offers tools or data. The client is the part of the host that talks to one server.",
+        "json-rpc": "A simple text format in which one program asks another to run something.",
+        "stateless": "A server that remembers nothing between two requests, so each request carries everything it needs.",
+        "mcp-resource": "Something the AI app can read through a server, such as a file. It does not change anything.",
+        "stdio": "Standard input and output. The simplest way for two programs on one computer to pass text to each other.",
+        "oauth": "A standard way to let one app act for you in another, without giving it your password.",
+        "tool-poisoning": "Hiding harmful orders in the description of a tool, where the model will read them.",
+        "stt": "Turning what a person says into written text.",
+        "tts": "Turning written text into a spoken voice.",
+        "vad": "Noticing when there is speech and when there is silence.",
+        "turn-detection": "Deciding that the caller has finished and it is the agent’s turn to speak.",
+        "barge-in": "When the caller starts to talk while the agent is still speaking.",
+        "latency-budget": "A time limit for each step, so that the whole reply is quick enough.",
+        "queue": "A waiting line that keeps jobs until a program is ready to take them.",
+        "worker": "A program that does jobs in the background, usually taken from a waiting line.",
+        "idempotent": "Safe to repeat. Doing it twice gives the same result as doing it once.",
+        "transaction": "Several database changes that count as one. Either all of them are saved, or none.",
+        "dead-letter": "A separate place for jobs that failed again and again, so that a person can look at them.",
+        "poison": "A job that fails every time, however often you try it.",
+        "websocket": "A connection that stays open, on which both sides can send at any time.",
+        "sse": "One open connection on which the server sends updates to the browser. Short name: SSE.",
+        "object-storage": "A place for files such as documents and photos. Each file is saved and fetched whole, by its name.",
+        "postgresql": "A free, popular database that keeps data in linked tables. It is a good first choice for most apps.",
+        "docker": "A tool that packs an app with everything it needs, so that it runs the same way on any computer.",
+        "dockerfile": "The recipe, one step on each line, that Docker follows to pack your app.",
+        "image": "A packed copy of an app that does not change. You start it to run the app.",
+        "container": "A running copy of a packed app, kept apart from everything else on the computer.",
+        "compose": "A tool that starts several packed programs together, such as an app and its database, with one command.",
+        "kubernetes": "A system that runs many containers on many machines and replaces the ones that stop.",
+        "ci": "CI runs your checks by itself on every change. CD then releases the change in the same way each time.",
+        "registry": "An online store for packed apps, from which a server downloads the one it should run.",
+        "staging": "Staging is a copy of the app for trying things out. Production is the one real users use.",
+        "rollback": "Going back to the last version that worked.",
+        "health-check": "A small question sent every few seconds to see if an app still works.",
+        "scaling": "Changing how many copies of an app run, so that it can handle more or fewer users.",
+        "trace": "The full story of one request, step by step, with the time each step took.",
+        "span": "One step in the story of a request, such as one search, with its own time and details.",
+        "opentelemetry": "A common standard for recording what each request did, which many viewing tools understand.",
+        "latency": "The time one request takes, from asking to getting the answer.",
+        "percentile": "p95 is the time within which 95 of 100 requests are answered. p50 is the same for half of them.",
+        "prompt-injection": "Text that tries to give the model new orders. It can hide in an email or a web page that the model reads.",
+        "owasp": "A group that publishes well-known lists of the biggest security risks in software.",
+        "least-privilege": "Giving a program or a person only the access that the job needs.",
+        "confused-deputy": "A program with a lot of access is tricked into using it for someone who has none.",
+        "sandbox": "A closed-off place to run code, where it cannot reach your files, passwords or network.",
+        "personal-data": "Anything that points to a person, such as a name, a phone number or a health record.",
+        "masking": "Hiding a private detail before others see it, such as writing [PHONE] in place of the number.",
+        "guardrail": "A check before or after the model that stops bad input or a bad answer.",
+        "transformer": "The design behind today’s language models. It reads all the words together and works out how they relate.",
+        "qkv": "Three lists of numbers for each piece of text: what it looks for, what it offers, and what it passes on.",
+        "matrix": "A table of numbers in rows and columns.",
+        "softmax": "A sum that turns any scores into positive numbers that add up to 1.",
+        "causal-mask": "A rule that hides later words, so that the model cannot look ahead while it learns to write.",
+        "multi-head": "Several smaller attention parts that run side by side. Each one can look for a different kind of link.",
+        "residual": "A shortcut that adds the input of a layer to its output, so that nothing gets lost on the way.",
+        "normalisation": "Bringing the numbers inside a model back to a steady size after each step.",
+        "feed-forward": "The part of a model that works on each piece of text alone, after attention has mixed them.",
+        "rope": "A common way to tell a model how far apart two words are, by turning their numbers by an angle.",
+        "kv-cache": "Saved results for the text the model has already read, so that each new word needs less work.",
+        "prompt-caching": "The provider saves its work on the start of your prompt. The next request with the same start is cheaper and faster.",
+        "fine-tuning": "Training a finished model a little more on your own examples, to change how it behaves.",
+        "lora": "A cheap way to train a model further. The big model stays as it is, and only small added parts learn.",
+        "qlora": "LoRA with the big model stored in a smaller form, so that it needs less memory.",
+        "baseline": "The simple version you compare with, to see if a change really helped.",
+        "forgetting": "When a model loses older skills because it was trained on something new.",
+        "licence": "The rules that say what you may do with a model, a dataset or a piece of software.",
+        "gpu": "A chip that does many small sums at once. Large models run on it.",
+        "quantisation": "Storing the numbers of a model in a shorter form, so that it needs less memory. Too short, and the answers get worse.",
+        "batching": "Handling requests from many people together in one go.",
+        "throughput": "How much work a system finishes in a second, for all users together.",
+        "vllm": "A free program that runs a language model on a server for many users at once.",
+        "chat-template": "The exact form in which a model expects the messages of a conversation.",
+        "self-hosted": "Hosted means another company runs the model for you. Self-hosted means you run it on your own machines."
       }
     },
     "hinglish": {
@@ -4489,7 +4959,2145 @@
             "Recruiter call se pehle salary range aur minimum decide karo"
           ]
         }
+      },
+      "words": {
+        "function": "Steps ka ek naam wala set jo input leta hai aur result deta hai.",
+        "class": "Aise objects ka plan jo data aur us par hone wale actions ko saath rakhte hain.",
+        "module": "Ek Python file jise doosri files use kar sakti hain.",
+        "package": "Doosre logon ka taiyaar code jise tum install karke apne project mein use karte ho.",
+        "venv": "Ek project ki libraries ka alag folder, taaki do projects ek doosre ko disturb na karein.",
+        "collections": "Bahut saari values rakhne ke teen tareeke. List order rakhti hai, dictionary naam se value dhoondhti hai, aur set mein har value ek hi baar hoti hai.",
+        "big-o": "Data badhne par kaam kitna badhta hai, yeh batane ka chhota tareeka. O(n) matlab data double to kaam double. O(1) matlab kaam utna hi rehta hai.",
+        "type-hint": "Code mein ek note jo batata hai ki kis tarah ki value aani chahiye, jaise number ya text.",
+        "dataclass": "Python mein aisi class banane ka chhota tareeka jo zyada tar values store karti hai.",
+        "pydantic": "Python library jo program chalte waqt data check karti hai, aur kuch missing ya galat ho to saaf error deti hai.",
+        "exception": "Program chalte waqt kuch galat ho to Python isi tareeke se batata hai.",
+        "logs": "Program ne kya kiya aur kab kiya, iska saved record.",
+        "json": "Data ka common text format, jo names aur values se banta hai. Lagbhag har program ise padh sakta hai.",
+        "pytest": "Python tool jo tumhare tests dhoondhta hai, chalata hai aur dikhata hai kaun se fail hue.",
+        "fixture": "Test chalne se pehle taiyaar ki gayi cheez, jaise ek temporary folder.",
+        "async": "Python ke words jinse program wait karte waqt doosra kaam kar sakta hai, jaise network ke reply ka wait.",
+        "sql": "Database se data maangne ya badalne ki bhasha.",
+        "query": "Database ya search system ko bheja gaya sawaal.",
+        "join": "Do tables ki rows ko kisi common cheez se jodna, jaise customer number.",
+        "group-by": "Database ke sawaal ka woh hissa jo har group ki ek row banata hai, jaise har customer ka ek total.",
+        "window-function": "Related rows par calculation jisme har row bani rehti hai, jaise har customer ke orders ko number dena.",
+        "index": "Extra saved information jisse system sab kuch dekhe bina cheezein dhoondh leta hai, jaise book ka index.",
+        "query-plan": "Database jawab dene ke liye jo steps lega. Isse dikhta hai ki poori table padhi ja rahi hai ya nahi.",
+        "git": "Tool jo code ka har version save karta hai, taaki team saath kaam kare aur peeche bhi ja sake.",
+        "commit": "Code ki history mein ek saved step, ek chhote message ke saath.",
+        "branch": "Git mein kaam ki alag line, taaki tumhara change abhi main version ko na chhue.",
+        "pull-request": "Apna change main version mein jodne ki request, taaki doosre pehle use review kar sakein.",
+        "shell": "Ek window jahan tum naam type karke programs chalate ho.",
+        "env-var": "Code ke bahar rakhi setting, jise program start hote waqt padhta hai.",
+        "process": "Woh program jo computer par abhi chal raha hai.",
+        "port": "Computer par ek number jo tay karta hai ki network se aaya message kis chalte program ko milega.",
+        "api": "Ek program ka doosre se kuch maangne ka fixed tareeka, jisme sawaal aur jawab ka form tay hota hai.",
+        "http": "Woh rules jinse browsers aur servers cheezein maangte hain aur jawab dete hain.",
+        "status-code": "Server ke reply mein ek number jo batata hai kya hua. 2xx matlab theek, 4xx matlab bhejne wale ki galti, 5xx matlab server fail hua, aur 429 matlab bahut zyada requests.",
+        "endpoint": "API ka ek address jo ek kaam karta hai, jaise \"order banao\".",
+        "fastapi": "Python library jo tumhare functions ko web addresses bana deti hai, jinhe doosre programs call kar sakte hain.",
+        "authn": "Authentication dekhta hai tum kaun ho. Authorisation dekhta hai tum kya kar sakte ho.",
+        "api-key": "Ek lamba secret text jo service ko batata hai ki kaun si app call kar rahi hai.",
+        "login-token": "Sign in karne ke baad mila text ka tukda. Expire hone tak yeh saabit karta hai ki tum kaun ho.",
+        "timeout": "Reply ke liye sabse zyada kitna wait karoge, uske baad chhod doge.",
+        "retry": "Aise failure ke baad dobara try karna jo khud theek ho sakta hai.",
+        "backoff": "Backoff matlab har nayi try se pehle zyada wait karna. Jitter thoda random time jodta hai, taaki sab ek saath wapas na aayein.",
+        "rate-limit": "Ek period mein kitni calls kar sakte ho, jaise ek minute mein 60.",
+        "idempotency-key": "Action ke saath bheji unique id. Same id do baar aaye to server kaam ek hi baar karta hai.",
+        "database": "Program jo data ko safe rakhta hai aur jaldi se dobara dhoondh deta hai.",
+        "cache": "Chhota aur fast store jo un answers ki copy rakhta hai jinki dobara zaroorat padegi.",
+        "redis": "Bahut fast store jo data ko memory mein rakhta hai. Aksar temporary copies ke liye use hota hai.",
+        "model": "Program jo examples se seekha hai aur ek sambhav jawab deta hai, pakka nahi.",
+        "data-split": "Training set mein woh examples hain jinse model seekhta hai. Validation set mein doosre examples hain, jinse settings chuni jati hain.",
+        "leakage": "Jab model training mein hi test ke jawab dekh leta hai, isliye score asal se accha dikhta hai.",
+        "overfitting": "Jab model pattern seekhne ke bajay training examples yaad kar leta hai, isliye naye data par kharab karta hai.",
+        "regularisation": "Training mein chhoti penalty jo model ko kuch hi details par zyada depend karne se rokti hai.",
+        "precision": "System ne jin par yes kaha, unme se kitne sach mein yes the.",
+        "recall": "Saare asli yes cases mein se system ne kitne dhoondhe.",
+        "f1": "Ek number jo precision aur recall ko milata hai. Dono zyada hon tabhi yeh zyada hota hai.",
+        "confusion-matrix": "Chhoti table jo har tarah ke sahi aur galat jawab ginti hai.",
+        "loss": "Number jo batata hai model kitna galat hai. Training ise chhota karne ki koshish karti hai.",
+        "gradient-descent": "Model ko thoda thoda badalna, hamesha us taraf jahan errors kam hote hain.",
+        "learning-rate": "Training mein har chhote change ka size. Bahut bada ho to idhar udhar kudta hai, bahut chhota ho to bahut time lagta hai.",
+        "backprop": "Tareeka jo nikaalta hai ki model ke andar ke har number ne error mein kitna hissa diya.",
+        "epoch": "Saare training examples par ek poora round.",
+        "neural-network": "Layers se bana model. Har layer numbers ki list ko nayi list mein badal kar aage deti hai.",
+        "weight": "Model ke andar ka number jo usne training mein seekha. Bade models mein aise arabon numbers hote hain.",
+        "vector": "Numbers ki list. AI mein yeh aksar kisi text ke matlab ko dikhati hai.",
+        "dot-product": "Do lists ke matching numbers ko multiply karke jod do. Bada answer matlab dono lists milti hain.",
+        "token": "Text ka chhota tukda, aksar ek word ya uska hissa. Language models tokens mein padhte, likhte aur charge karte hain.",
+        "llm": "Model jo text padhta aur likhta hai, baar baar agla chhota tukda guess karke.",
+        "context-window": "Model ek baar mein jo sab dekh sakta hai: tumhare instructions, conversation, documents aur uska apna jawab.",
+        "temperature": "Setting ki model kitna alag jawab dega. Low par steady jawab, high par zyada alag alag.",
+        "top-p": "Setting jisse model sirf sabse likely agle tukdon mein se chunta hai.",
+        "embedding": "Numbers ki list jo text ke matlab ko dikhati hai. Milte julte matlab wale texts ke numbers bhi milte julte hote hain.",
+        "attention": "Language model ka woh hissa jisse har word doosre words ko dekhta hai aur tay karta hai ki uske matlab ke liye kaun se zaroori hain.",
+        "pretraining": "Pehla aur sabse bada training step, jisme model bahut saare text se bhasha seekhta hai.",
+        "instruction-tuning": "Requests aur unke acche replies par aur training, taaki model tumhari baat maanna seekhe.",
+        "preference-tuning": "Training jo model ko dikhati hai ki do jawabon mein se logon ko kaun sa zyada pasand hai. RLHF aur DPO iske do tareeke hain.",
+        "reasoning-model": "Language model jo jawab dene se pehle problem ko steps mein sochne ke liye train hua hai.",
+        "hallucination": "Aisa jawab jo pakka lagta hai par galat hota hai.",
+        "prompt": "Woh text jo tum language model ko bhejte ho: instructions, facts aur sawaal.",
+        "few-shot": "Model ko apne pasand ke jawab ke kuch examples dikhana.",
+        "system-message": "Request ka woh hissa jisme model ke liye tumhare rules hote hain, user ke text se alag.",
+        "structured-output": "Model ka reply ek fixed form mein, naam wale fields ke saath, taaki tumhara code use padh sake.",
+        "schema": "Data ka form kaisa hona chahiye, iska description: kaun se fields hain aur har ek mein kaisi value aati hai.",
+        "streaming": "Jawab bante bante use tukdon mein bhejte jaana.",
+        "ttft": "Jawab ka pehla word aane tak insaan kitna wait karta hai.",
+        "finish-reason": "Model ke reply mein ek note ki woh kyun ruka, jaise kaam poora hua ya length limit aa gayi.",
+        "open-model": "Model jise tum download karke apne computer ya server par chala sakte ho.",
+        "ollama": "Free programs jo language model ko tumhare apne computer par chalate hain.",
+        "embedding-model": "Model jo text ko uske matlab wali numbers ki list mein badalta hai. Yeh kuch likhta nahi.",
+        "vector-search": "Matlab se text dhoondhna. Sawaal numbers ki list banta hai, aur tum uske sabse paas ki saved lists dhoondhte ho.",
+        "cosine": "Do numbers ki lists kitni ek hi direction mein hain, iska maap. 1 matlab same direction.",
+        "euclidean": "Do points ke beech ki seedhi doori, jaise scale se naapte ho.",
+        "ann": "Bahut saare vectors mein fast search, jo sirf kaam ke hisse ko dekhta hai, isliye koi accha result chhoot sakta hai.",
+        "hnsw": "Vectors ki popular fast search. Road map jaisi: pehle highways, phir chhoti galiyan.",
+        "faiss": "Free library jo tumhare apne program ke andar vectors search karti hai.",
+        "vector-db": "Database jo vectors store karne aur sabse paas wale jaldi dhoondhne ke liye bana hai.",
+        "pgvector": "Add-on jisse PostgreSQL database vectors store aur search kar sakta hai.",
+        "metadata": "Text ke baare mein saved details, jaise source, date ya team.",
+        "parsing": "File ya text ko saaf form mein badalna, jise program use kar sake.",
+        "ocr": "Optical character recognition. Yeh picture ya scan kiye page ka text padhta hai.",
+        "chunk": "Document ka ek tukda, itna chhota ki use search kar sako aur model ko dikha sako.",
+        "overlap": "Do paas ke tukdon ke kinare par thoda text repeat karna, taaki koi baat beech se na kate.",
+        "access-rights": "Rules jo batate hain ki kaun kya padh ya badal sakta hai.",
+        "hash": "Data se nikaala gaya chhota code. Same data se hamesha same code aata hai, isliye pata chalta hai ki kuch badla ya nahi.",
+        "retrieval": "Woh passages dhoondhna jinme jawab ho sakta hai.",
+        "bm25": "Search jo sawaal ke exact words wale pages dhoondhta hai. Kam milne wale words zyada count hote hain.",
+        "hybrid-search": "Exact words aur matlab, dono se ek saath search karna aur results jodna.",
+        "rrf": "Do result lists ko jodne ka tareeka, jo sirf har result ki position dekhta hai, score nahi.",
+        "reranking": "Pehle search results ko dobara dhyan se padh kar sabse acche ko upar rakhna.",
+        "cross-encoder": "Model jo sawaal aur passage ko saath padh kar batata hai kitna match hai. Dhyan se karta hai par slow hai.",
+        "citation": "Note jo dikhata hai ki koi baat kis passage se aayi.",
+        "rag": "Retrieval-augmented generation. Pehle sahi passages dhoondho, phir model unse jawab de.",
+        "test-set": "Aise sawaal ya examples jinke jawab pata hain, alag rakhe hue, taaki system kitna accha hai yeh naap sako.",
+        "evaluation": "Har baar same sawaalon se naapna ki system ke jawab kitne acche hain.",
+        "labelling": "Insaan har example par sahi jawab likhta hai, jaise pass ya fail.",
+        "kappa": "Do log kitni baar agree karte hain, iska score, luck wala agreement hata kar.",
+        "recall-at-k": "Zaroori passages mein se kitne pehle k search results mein hain. k = 5 ho to top paanch dekho.",
+        "context-recall": "Context recall: kya search ne jawab ke liye zaroori sab dhoondha? Context precision: kya kaam ke passages upar hain?",
+        "faithfulness": "Jawab ka kitna hissa sach mein us text se aaya jo model ko diya gaya tha.",
+        "llm-judge": "Ek language model se doosre ke jawabon ko grade karwana.",
+        "rubric": "Jawab ko grade karne ke likhe hue rules.",
+        "error-analysis": "Galat jawabon ko ek ek karke padhna aur wajah ke hisaab se group karna.",
+        "agent": "Program jisme model agla step chunta hai aur tools use kar sakta hai, baar baar, jab tak kaam poora na ho.",
+        "tool-calling": "Model ek action maangta hai, jaise \"order 81 dekho\". Tumhara code use chalata hai aur result wapas bhejta hai.",
+        "argument": "Function ko call karte waqt di gayi value, jaise order number.",
+        "step-limit": "Agent zyada se zyada kitne steps le sakta hai, uske baad rukna padega.",
+        "workflow": "Steps mein banta kaam, jisme tumhara code tay karta hai ki agla step kaun sa hai.",
+        "prompt-chaining": "Ek ke baad ek kai model calls, jisme har call pichhli ka result use karti hai.",
+        "routing": "Pehle dekhna ki request kis tarah ki hai, phir use sahi jagah bhejna.",
+        "orchestrator": "Lead model jo kaam ko baantta hai, hisse doosron ko deta hai aur results jodta hai.",
+        "state": "Chalta hua kaam ab tak kya jaanta hai, jaise mile hue documents aur agla step.",
+        "checkpoint": "Kaam ki progress ki saved copy, taaki crash ke baad wahin se aage badhe.",
+        "langgraph": "Library jisse aise agents bante hain jinki progress har step ke baad save hoti hai.",
+        "memory": "Short-term memory abhi ki conversation hai. Long-term memory woh hai jo baad ke liye save karte ho.",
+        "multi-agent": "Kai agents jo ek kaam par lagte hain aur ek doosre ko results dete hain.",
+        "mcp": "Model Context Protocol. AI apps ko tools aur data se jodne ka open standard, ek common plug jaisa.",
+        "mcp-parts": "Host woh AI app hai jo tum use karte ho. Server tools ya data deta hai. Client host ka woh hissa hai jo ek server se baat karta hai.",
+        "json-rpc": "Simple text format jisme ek program doosre se kuch chalane ko kehta hai.",
+        "stateless": "Aisa server jo do requests ke beech kuch yaad nahi rakhta, isliye har request apni zaroorat ki har cheez laati hai.",
+        "mcp-resource": "Aisi cheez jo AI app server ke zariye padh sakti hai, jaise file. Isse kuch badalta nahi.",
+        "stdio": "Standard input aur output. Ek computer par do programs ke beech text bhejne ka sabse simple tareeka.",
+        "oauth": "Ek app ko doosri app mein tumhari taraf se kaam karne dene ka standard tareeka, bina password diye.",
+        "tool-poisoning": "Tool ke description mein nuksaan wale orders chhupana, jahan model unhe padhega.",
+        "stt": "Insaan jo bolta hai use likhe hue text mein badalna.",
+        "tts": "Likhe hue text ko boli hui awaaz mein badalna.",
+        "vad": "Pehchanna ki kab koi bol raha hai aur kab chup hai.",
+        "turn-detection": "Yeh tay karna ki caller ki baat poori hui aur ab agent ke bolne ki baari hai.",
+        "barge-in": "Jab agent bol raha ho aur caller beech mein bolne lage.",
+        "latency-budget": "Har step ki time limit, taaki poora reply kaafi jaldi aaye.",
+        "queue": "Waiting line jo jobs ko tab tak rakhti hai jab tak koi program unhe lene ko ready na ho.",
+        "worker": "Program jo background mein jobs karta hai, aam taur par waiting line se uthakar.",
+        "idempotent": "Dobara karna safe hai. Do baar karne ka result ek baar jaisa hi hota hai.",
+        "transaction": "Database ke kai changes jo ek maane jate hain. Ya to sab save hote hain, ya koi nahi.",
+        "dead-letter": "Baar baar fail hue jobs ki alag jagah, taaki koi insaan unhe dekh sake.",
+        "poison": "Aisa job jo har baar fail hota hai, chahe kitni baar try karo.",
+        "websocket": "Connection jo khula rehta hai aur jis par dono sides kabhi bhi bhej sakte hain.",
+        "sse": "Ek khula connection jis par server browser ko updates bhejta hai. Chhota naam: SSE.",
+        "object-storage": "Documents aur photos jaisi files ki jagah. Har file apne naam se poori save hoti hai aur poori milti hai.",
+        "postgresql": "Free aur popular database jo data ko judi hui tables mein rakhta hai. Zyada tar apps ke liye accha pehla choice.",
+        "docker": "Tool jo app ko uski zaroorat ki har cheez ke saath pack karta hai, taaki har computer par same chale.",
+        "dockerfile": "Recipe, har line mein ek step, jise follow karke Docker tumhari app pack karta hai.",
+        "image": "App ki pack ki hui copy jo badalti nahi. App chalane ke liye ise start karte ho.",
+        "container": "Pack ki hui app ki chalti copy, computer ki baaki cheezon se alag.",
+        "compose": "Tool jo kai packed programs ko ek command se saath start karta hai, jaise app aur uska database.",
+        "kubernetes": "System jo bahut saare containers ko kai machines par chalata hai aur ruke hue ko badalta hai.",
+        "ci": "CI har change par checks khud chalata hai. CD phir change ko har baar same tareeke se release karta hai.",
+        "registry": "Packed apps ka online store, jahan se server woh app download karta hai jo use chalani hai.",
+        "staging": "Staging app ki woh copy hai jahan cheezein try karte ho. Production woh hai jo asli users use karte hain.",
+        "rollback": "Pichhle sahi chalne wale version par wapas jaana.",
+        "health-check": "Har kuch second mein bheja gaya chhota sawaal, yeh dekhne ke liye ki app chal rahi hai ya nahi.",
+        "scaling": "App ki kitni copies chalengi yeh badalna, taaki woh zyada ya kam users sambhal sake.",
+        "trace": "Ek request ki poori kahani, step by step, aur har step mein laga time.",
+        "span": "Request ki kahani ka ek step, jaise ek search, apne time aur details ke saath.",
+        "opentelemetry": "Har request ne kya kiya yeh record karne ka common standard, jise kai tools samajhte hain.",
+        "latency": "Ek request mein lagne wala time, maangne se jawab milne tak.",
+        "percentile": "p95 woh time hai jisme 100 mein se 95 requests ka jawab mil jata hai. p50 aadhi requests ke liye yahi hai.",
+        "prompt-injection": "Text jo model ko naye orders dene ki koshish karta hai. Yeh us email ya web page mein chhupa ho sakta hai jise model padhta hai.",
+        "owasp": "Group jo software ke sabse bade security risks ki jaani maani lists nikaalta hai.",
+        "least-privilege": "Program ya insaan ko sirf utna access dena jitna kaam ke liye chahiye.",
+        "confused-deputy": "Zyada access wala program dhokhe se use aise insaan ke liye kaam mein laata hai jiske paas access nahi hai.",
+        "sandbox": "Code chalane ki band jagah, jahan se woh tumhari files, passwords ya network tak nahi pahunch sakta.",
+        "personal-data": "Aisi koi bhi cheez jo kisi insaan ki pehchaan bataye, jaise naam, phone number ya health record.",
+        "masking": "Private detail ko doosron ke dekhne se pehle chhupana, jaise number ki jagah [PHONE] likhna.",
+        "guardrail": "Model se pehle ya baad ka check jo galat input ya galat jawab ko rokta hai.",
+        "transformer": "Aaj ke language models ke peeche ka design. Yeh saare words ko saath padh kar unka aapas ka rishta nikaalta hai.",
+        "qkv": "Text ke har tukde ki teen numbers ki lists: woh kya dhoondhta hai, kya offer karta hai, aur aage kya deta hai.",
+        "matrix": "Rows aur columns mein numbers ki table.",
+        "softmax": "Calculation jo kisi bhi scores ko positive numbers mein badalta hai jinka total 1 hota hai.",
+        "causal-mask": "Rule jo aage ke words chhupata hai, taaki model likhna seekhte waqt aage na dekh sake.",
+        "multi-head": "Kai chhote attention parts jo saath saath chalte hain. Har ek alag tarah ka link dhoondh sakta hai.",
+        "residual": "Shortcut jo layer ke input ko uske output mein jodta hai, taaki raaste mein kuch kho na jaye.",
+        "normalisation": "Model ke andar ke numbers ko har step ke baad wapas ek steady size mein laana.",
+        "feed-forward": "Model ka woh hissa jo attention ke baad text ke har tukde par alag se kaam karta hai.",
+        "rope": "Model ko do words ke beech ki doori batane ka common tareeka, unke numbers ko ek angle se ghuma kar.",
+        "kv-cache": "Model jo text padh chuka hai uske saved results, taaki har naye word mein kam kaam lage.",
+        "prompt-caching": "Provider tumhare prompt ki shuruaat par kiya kaam save karta hai. Same shuruaat wali agli request sasti aur fast hoti hai.",
+        "fine-tuning": "Taiyaar model ko apne examples par thoda aur train karna, taaki uska behaviour badle.",
+        "lora": "Model ko aur train karne ka sasta tareeka. Bada model waisa hi rehta hai, aur sirf jode gaye chhote parts seekhte hain.",
+        "qlora": "LoRA jisme bada model chhote form mein store hota hai, isliye kam memory lagti hai.",
+        "baseline": "Woh simple version jisse compare karte ho, yeh dekhne ke liye ki change se sach mein fayda hua ya nahi.",
+        "forgetting": "Jab model kuch naya seekhte hue purani skills kho deta hai.",
+        "licence": "Rules jo batate hain ki tum model, dataset ya software ke saath kya kar sakte ho.",
+        "gpu": "Chip jo bahut saare chhote hisaab ek saath karti hai. Bade models isi par chalte hain.",
+        "quantisation": "Model ke numbers ko chhote form mein store karna, taaki kam memory lage. Bahut chhota karo to jawab kharab hote hain.",
+        "batching": "Kai logon ki requests ko ek saath handle karna.",
+        "throughput": "System ek second mein kitna kaam poora karta hai, saare users ka mila kar.",
+        "vllm": "Free program jo language model ko server par ek saath kai users ke liye chalata hai.",
+        "chat-template": "Woh exact form jisme model conversation ke messages chahta hai.",
+        "self-hosted": "Hosted matlab doosri company tumhare liye model chalati hai. Self-hosted matlab tum apni machines par chalate ho."
       }
     }
-  }
+  },
+  "words": [
+    {
+      "id": "function",
+      "name": "Function",
+      "lesson": "python",
+      "idea": 0
+    },
+    {
+      "id": "class",
+      "name": "Class",
+      "lesson": "python",
+      "idea": 0
+    },
+    {
+      "id": "module",
+      "name": "Module",
+      "lesson": "python",
+      "idea": 0
+    },
+    {
+      "id": "package",
+      "name": "Package (library)",
+      "lesson": "python",
+      "idea": 0
+    },
+    {
+      "id": "venv",
+      "name": "Virtual environment",
+      "match": [
+        "virtual environments?"
+      ],
+      "lesson": "python",
+      "idea": 0
+    },
+    {
+      "id": "collections",
+      "name": "List, dictionary and set",
+      "lesson": "python",
+      "idea": 1
+    },
+    {
+      "id": "big-o",
+      "name": "Big O, such as O(n)",
+      "match": [
+        "O\\([^)]*\\)"
+      ],
+      "lesson": "python",
+      "idea": 1
+    },
+    {
+      "id": "type-hint",
+      "name": "Type hint",
+      "match": [
+        "type hints?"
+      ],
+      "lesson": "python",
+      "idea": 2
+    },
+    {
+      "id": "dataclass",
+      "name": "Dataclass",
+      "match": [
+        "dataclass(?:es)?"
+      ],
+      "lesson": "python",
+      "idea": 2
+    },
+    {
+      "id": "pydantic",
+      "name": "Pydantic",
+      "match": [
+        "Pydantic"
+      ],
+      "lesson": "python",
+      "idea": 2
+    },
+    {
+      "id": "exception",
+      "name": "Exception",
+      "lesson": "python",
+      "idea": 3
+    },
+    {
+      "id": "logs",
+      "name": "Log",
+      "match": [
+        "logs",
+        "logging"
+      ],
+      "lesson": "python",
+      "idea": 3
+    },
+    {
+      "id": "json",
+      "name": "JSON",
+      "match": [
+        "JSON"
+      ],
+      "lesson": "python",
+      "idea": 3
+    },
+    {
+      "id": "pytest",
+      "name": "pytest",
+      "match": [
+        "pytest"
+      ],
+      "lesson": "python",
+      "idea": 4
+    },
+    {
+      "id": "fixture",
+      "name": "Fixture",
+      "match": [
+        "fixtures?"
+      ],
+      "lesson": "python",
+      "idea": 4
+    },
+    {
+      "id": "async",
+      "name": "async and await",
+      "match": [
+        "async def",
+        "async",
+        "await"
+      ],
+      "lesson": "python",
+      "idea": 5
+    },
+    {
+      "id": "sql",
+      "name": "SQL",
+      "match": [
+        "SQL"
+      ],
+      "lesson": "sql-git",
+      "idea": 0
+    },
+    {
+      "id": "query",
+      "name": "Query",
+      "match": [
+        "quer(?:y|ies)"
+      ],
+      "not": [
+        "transformers",
+        "interview-ai"
+      ],
+      "lesson": "sql-git",
+      "idea": 0
+    },
+    {
+      "id": "join",
+      "name": "Join",
+      "match": [
+        "(?:INNER |LEFT )?JOIN"
+      ],
+      "lesson": "sql-git",
+      "idea": 0
+    },
+    {
+      "id": "group-by",
+      "name": "GROUP BY",
+      "match": [
+        "GROUP BY"
+      ],
+      "lesson": "sql-git",
+      "idea": 0
+    },
+    {
+      "id": "window-function",
+      "name": "Window function",
+      "match": [
+        "window functions?",
+        "ROW_NUMBER"
+      ],
+      "lesson": "sql-git",
+      "idea": 1
+    },
+    {
+      "id": "index",
+      "name": "Index",
+      "match": [
+        "index(?:es)?"
+      ],
+      "lesson": "sql-git",
+      "idea": 2
+    },
+    {
+      "id": "query-plan",
+      "name": "Query plan",
+      "match": [
+        "query plans?",
+        "EXPLAIN"
+      ],
+      "lesson": "sql-git",
+      "idea": 2
+    },
+    {
+      "id": "git",
+      "name": "Git",
+      "match": [
+        "Git"
+      ],
+      "not": [
+        "deployment"
+      ],
+      "lesson": "sql-git",
+      "idea": 3
+    },
+    {
+      "id": "commit",
+      "name": "Commit",
+      "match": [
+        "commits?"
+      ],
+      "lesson": "sql-git",
+      "idea": 3
+    },
+    {
+      "id": "branch",
+      "name": "Branch",
+      "lesson": "sql-git",
+      "idea": 3
+    },
+    {
+      "id": "pull-request",
+      "name": "Pull request",
+      "match": [
+        "pull requests?"
+      ],
+      "lesson": "sql-git",
+      "idea": 3
+    },
+    {
+      "id": "shell",
+      "name": "Shell (command line)",
+      "match": [
+        "shell",
+        "command line"
+      ],
+      "lesson": "sql-git",
+      "idea": 4
+    },
+    {
+      "id": "env-var",
+      "name": "Environment variable",
+      "match": [
+        "environment variables?"
+      ],
+      "lesson": "sql-git",
+      "idea": 4
+    },
+    {
+      "id": "process",
+      "name": "Process",
+      "lesson": "sql-git",
+      "idea": 4
+    },
+    {
+      "id": "port",
+      "name": "Port",
+      "match": [
+        "ports?"
+      ],
+      "lesson": "sql-git",
+      "idea": 4
+    },
+    {
+      "id": "api",
+      "name": "API",
+      "match": [
+        "APIs?"
+      ],
+      "lesson": "apis",
+      "idea": 0
+    },
+    {
+      "id": "http",
+      "name": "HTTP",
+      "match": [
+        "HTTP"
+      ],
+      "lesson": "apis",
+      "idea": 0
+    },
+    {
+      "id": "status-code",
+      "name": "Status code",
+      "match": [
+        "status codes?",
+        "[45]xx",
+        "429"
+      ],
+      "lesson": "apis",
+      "idea": 0
+    },
+    {
+      "id": "endpoint",
+      "name": "Endpoint",
+      "match": [
+        "endpoints?"
+      ],
+      "lesson": "apis",
+      "idea": 1
+    },
+    {
+      "id": "fastapi",
+      "name": "FastAPI",
+      "match": [
+        "FastAPI"
+      ],
+      "lesson": "apis",
+      "idea": 1
+    },
+    {
+      "id": "authn",
+      "name": "Authentication and authorisation",
+      "match": [
+        "authentication",
+        "authori[sz]ation"
+      ],
+      "lesson": "apis",
+      "idea": 2
+    },
+    {
+      "id": "api-key",
+      "name": "API key",
+      "match": [
+        "API keys?"
+      ],
+      "lesson": "apis",
+      "idea": 2
+    },
+    {
+      "id": "login-token",
+      "name": "Sign-in token",
+      "match": [
+        "sign-in tokens?",
+        "JWT"
+      ],
+      "lesson": "apis",
+      "idea": 2
+    },
+    {
+      "id": "timeout",
+      "name": "Timeout",
+      "match": [
+        "timeouts?"
+      ],
+      "lesson": "apis",
+      "idea": 3
+    },
+    {
+      "id": "retry",
+      "name": "Retry",
+      "match": [
+        "retr(?:y|ies|ying)"
+      ],
+      "lesson": "apis",
+      "idea": 3
+    },
+    {
+      "id": "backoff",
+      "name": "Backoff and jitter",
+      "match": [
+        "backoff",
+        "jitter"
+      ],
+      "lesson": "apis",
+      "idea": 3
+    },
+    {
+      "id": "rate-limit",
+      "name": "Rate limit",
+      "match": [
+        "rate limits?"
+      ],
+      "lesson": "apis",
+      "idea": 3
+    },
+    {
+      "id": "idempotency-key",
+      "name": "Idempotency key",
+      "match": [
+        "idempotency keys?"
+      ],
+      "lesson": "apis",
+      "idea": 3
+    },
+    {
+      "id": "database",
+      "name": "Database",
+      "match": [
+        "databases?"
+      ],
+      "lesson": "apis",
+      "idea": 4
+    },
+    {
+      "id": "cache",
+      "name": "Cache",
+      "match": [
+        "caches?",
+        "cached",
+        "caching"
+      ],
+      "lesson": "apis",
+      "idea": 4
+    },
+    {
+      "id": "redis",
+      "name": "Redis",
+      "match": [
+        "Redis"
+      ],
+      "lesson": "apis",
+      "idea": 4
+    },
+    {
+      "id": "model",
+      "name": "Model",
+      "lesson": "ml-basics",
+      "idea": 0
+    },
+    {
+      "id": "data-split",
+      "name": "Training set and validation set",
+      "match": [
+        "training sets?",
+        "validation sets?"
+      ],
+      "lesson": "ml-basics",
+      "idea": 0
+    },
+    {
+      "id": "leakage",
+      "name": "Data leakage",
+      "match": [
+        "data leakage"
+      ],
+      "lesson": "ml-basics",
+      "idea": 0
+    },
+    {
+      "id": "overfitting",
+      "name": "Overfitting",
+      "match": [
+        "overfit(?:s|ting)?"
+      ],
+      "lesson": "ml-basics",
+      "idea": 1
+    },
+    {
+      "id": "regularisation",
+      "name": "Regularisation",
+      "match": [
+        "regulari[sz]ation"
+      ],
+      "lesson": "ml-basics",
+      "idea": 1
+    },
+    {
+      "id": "precision",
+      "name": "Precision",
+      "match": [
+        "precision"
+      ],
+      "lesson": "ml-basics",
+      "idea": 2
+    },
+    {
+      "id": "recall",
+      "name": "Recall",
+      "match": [
+        "recall"
+      ],
+      "lesson": "ml-basics",
+      "idea": 2
+    },
+    {
+      "id": "f1",
+      "name": "F1 score",
+      "match": [
+        "F1"
+      ],
+      "lesson": "ml-basics",
+      "idea": 2
+    },
+    {
+      "id": "confusion-matrix",
+      "name": "Confusion matrix",
+      "match": [
+        "confusion matrix"
+      ],
+      "lesson": "ml-basics",
+      "idea": 2
+    },
+    {
+      "id": "loss",
+      "name": "Loss",
+      "match": [
+        "(?:training |validation )?loss(?! of)"
+      ],
+      "not": [
+        "serving"
+      ],
+      "lesson": "ml-basics",
+      "idea": 3
+    },
+    {
+      "id": "gradient-descent",
+      "name": "Gradient descent",
+      "match": [
+        "gradient descent"
+      ],
+      "lesson": "ml-basics",
+      "idea": 3
+    },
+    {
+      "id": "learning-rate",
+      "name": "Learning rate",
+      "match": [
+        "learning rate"
+      ],
+      "lesson": "ml-basics",
+      "idea": 3
+    },
+    {
+      "id": "backprop",
+      "name": "Backpropagation",
+      "match": [
+        "backpropagation"
+      ],
+      "lesson": "ml-basics",
+      "idea": 3
+    },
+    {
+      "id": "epoch",
+      "name": "Epoch",
+      "match": [
+        "epochs?"
+      ],
+      "lesson": "ml-basics",
+      "idea": 3
+    },
+    {
+      "id": "neural-network",
+      "name": "Neural network",
+      "match": [
+        "neural networks?"
+      ],
+      "lesson": "ml-basics",
+      "idea": 4
+    },
+    {
+      "id": "weight",
+      "name": "Weight (parameter)",
+      "match": [
+        "weights",
+        "parameters?"
+      ],
+      "not": [
+        "llm-basics",
+        "security",
+        "transformers"
+      ],
+      "lesson": "ml-basics",
+      "idea": 4
+    },
+    {
+      "id": "vector",
+      "name": "Vector",
+      "match": [
+        "vectors?"
+      ],
+      "lesson": "ml-basics",
+      "idea": 5
+    },
+    {
+      "id": "dot-product",
+      "name": "Dot product",
+      "match": [
+        "dot products?"
+      ],
+      "lesson": "ml-basics",
+      "idea": 5
+    },
+    {
+      "id": "token",
+      "name": "Token",
+      "match": [
+        "tokens?"
+      ],
+      "not": [
+        "apis",
+        "mcp"
+      ],
+      "lesson": "llm-basics",
+      "idea": 0
+    },
+    {
+      "id": "llm",
+      "name": "Language model (LLM)",
+      "match": [
+        "(?:large )?language models?",
+        "LLMs?"
+      ],
+      "lesson": "llm-basics",
+      "idea": 1
+    },
+    {
+      "id": "context-window",
+      "name": "Context window",
+      "match": [
+        "context windows?"
+      ],
+      "lesson": "llm-basics",
+      "idea": 2
+    },
+    {
+      "id": "temperature",
+      "name": "Temperature",
+      "match": [
+        "temperature"
+      ],
+      "lesson": "llm-basics",
+      "idea": 3
+    },
+    {
+      "id": "top-p",
+      "name": "Top-p",
+      "match": [
+        "top-p"
+      ],
+      "lesson": "llm-basics",
+      "idea": 3
+    },
+    {
+      "id": "embedding",
+      "name": "Embedding",
+      "match": [
+        "embeddings?"
+      ],
+      "lesson": "llm-basics",
+      "idea": 4
+    },
+    {
+      "id": "attention",
+      "name": "Attention",
+      "match": [
+        "(?:self-)?attention"
+      ],
+      "not": [
+        "ml-basics",
+        "security"
+      ],
+      "lesson": "llm-basics",
+      "idea": 5
+    },
+    {
+      "id": "pretraining",
+      "name": "Pretraining",
+      "match": [
+        "pretraining"
+      ],
+      "lesson": "llm-basics",
+      "idea": 6
+    },
+    {
+      "id": "instruction-tuning",
+      "name": "Instruction tuning",
+      "match": [
+        "instruction tuning"
+      ],
+      "lesson": "llm-basics",
+      "idea": 6
+    },
+    {
+      "id": "preference-tuning",
+      "name": "Preference tuning (RLHF, DPO)",
+      "match": [
+        "preference tuning",
+        "RLHF",
+        "DPO"
+      ],
+      "lesson": "llm-basics",
+      "idea": 6
+    },
+    {
+      "id": "reasoning-model",
+      "name": "Reasoning model",
+      "match": [
+        "reasoning models?"
+      ],
+      "lesson": "llm-basics",
+      "idea": 6
+    },
+    {
+      "id": "hallucination",
+      "name": "Hallucination",
+      "match": [
+        "hallucinations?"
+      ],
+      "lesson": "llm-basics",
+      "idea": 7
+    },
+    {
+      "id": "prompt",
+      "name": "Prompt",
+      "match": [
+        "prompts?",
+        "prompting"
+      ],
+      "not": [
+        "mcp"
+      ],
+      "lesson": "prompting",
+      "idea": 0
+    },
+    {
+      "id": "few-shot",
+      "name": "Few-shot prompting",
+      "match": [
+        "few-shot(?: prompting)?"
+      ],
+      "lesson": "prompting",
+      "idea": 1
+    },
+    {
+      "id": "system-message",
+      "name": "System message",
+      "match": [
+        "system messages?"
+      ],
+      "lesson": "llm-apis",
+      "idea": 0
+    },
+    {
+      "id": "structured-output",
+      "name": "Structured output",
+      "match": [
+        "structured outputs?"
+      ],
+      "lesson": "llm-apis",
+      "idea": 1
+    },
+    {
+      "id": "schema",
+      "name": "Schema",
+      "match": [
+        "schemas?"
+      ],
+      "lesson": "llm-apis",
+      "idea": 1
+    },
+    {
+      "id": "streaming",
+      "name": "Streaming",
+      "match": [
+        "streaming"
+      ],
+      "lesson": "llm-apis",
+      "idea": 2
+    },
+    {
+      "id": "ttft",
+      "name": "Time to first token",
+      "match": [
+        "time to first token"
+      ],
+      "lesson": "llm-apis",
+      "idea": 2
+    },
+    {
+      "id": "finish-reason",
+      "name": "Finish reason",
+      "match": [
+        "finish reasons?"
+      ],
+      "lesson": "llm-apis",
+      "idea": 4
+    },
+    {
+      "id": "open-model",
+      "name": "Open model (open weight)",
+      "match": [
+        "open models?",
+        "open.weights?"
+      ],
+      "lesson": "llm-apis",
+      "idea": 6
+    },
+    {
+      "id": "ollama",
+      "name": "Ollama and llama.cpp",
+      "match": [
+        "Ollama",
+        "llama\\.cpp"
+      ],
+      "lesson": "llm-apis",
+      "idea": 6
+    },
+    {
+      "id": "embedding-model",
+      "name": "Embedding model",
+      "match": [
+        "embedding models?"
+      ],
+      "lesson": "embeddings",
+      "idea": 0
+    },
+    {
+      "id": "vector-search",
+      "name": "Vector search (semantic search)",
+      "match": [
+        "vector search",
+        "semantic search"
+      ],
+      "lesson": "embeddings",
+      "idea": 0
+    },
+    {
+      "id": "cosine",
+      "name": "Cosine similarity",
+      "match": [
+        "cosine similarity",
+        "cosine"
+      ],
+      "lesson": "embeddings",
+      "idea": 1
+    },
+    {
+      "id": "euclidean",
+      "name": "Euclidean distance",
+      "match": [
+        "euclidean(?: distance)?"
+      ],
+      "lesson": "embeddings",
+      "idea": 1
+    },
+    {
+      "id": "ann",
+      "name": "Approximate index",
+      "match": [
+        "approximate index(?:es)?"
+      ],
+      "lesson": "embeddings",
+      "idea": 2
+    },
+    {
+      "id": "hnsw",
+      "name": "HNSW",
+      "match": [
+        "HNSW"
+      ],
+      "lesson": "embeddings",
+      "idea": 2
+    },
+    {
+      "id": "faiss",
+      "name": "FAISS",
+      "match": [
+        "FAISS"
+      ],
+      "lesson": "embeddings",
+      "idea": 3
+    },
+    {
+      "id": "vector-db",
+      "name": "Vector database",
+      "match": [
+        "vector databases?"
+      ],
+      "lesson": "embeddings",
+      "idea": 3
+    },
+    {
+      "id": "pgvector",
+      "name": "pgvector",
+      "match": [
+        "pgvector"
+      ],
+      "lesson": "embeddings",
+      "idea": 3
+    },
+    {
+      "id": "metadata",
+      "name": "Metadata",
+      "match": [
+        "metadata"
+      ],
+      "lesson": "embeddings",
+      "idea": 4
+    },
+    {
+      "id": "parsing",
+      "name": "Parsing",
+      "match": [
+        "pars(?:e|ed|ing)"
+      ],
+      "lesson": "ingestion",
+      "idea": 0
+    },
+    {
+      "id": "ocr",
+      "name": "OCR",
+      "match": [
+        "OCR"
+      ],
+      "lesson": "ingestion",
+      "idea": 1
+    },
+    {
+      "id": "chunk",
+      "name": "Chunk",
+      "match": [
+        "chunks?",
+        "chunking"
+      ],
+      "lesson": "ingestion",
+      "idea": 2
+    },
+    {
+      "id": "overlap",
+      "name": "Overlap",
+      "match": [
+        "overlap"
+      ],
+      "not": [
+        "voice"
+      ],
+      "lesson": "ingestion",
+      "idea": 3
+    },
+    {
+      "id": "access-rights",
+      "name": "Access rights",
+      "match": [
+        "access rights",
+        "access rules",
+        "permissions"
+      ],
+      "lesson": "ingestion",
+      "idea": 4
+    },
+    {
+      "id": "hash",
+      "name": "Hash",
+      "match": [
+        "hash"
+      ],
+      "lesson": "ingestion",
+      "idea": 5
+    },
+    {
+      "id": "retrieval",
+      "name": "Retrieval",
+      "match": [
+        "retrieval"
+      ],
+      "lesson": "hybrid",
+      "idea": 0
+    },
+    {
+      "id": "bm25",
+      "name": "BM25 (keyword search)",
+      "match": [
+        "BM25",
+        "keyword search"
+      ],
+      "lesson": "hybrid",
+      "idea": 0
+    },
+    {
+      "id": "hybrid-search",
+      "name": "Hybrid search",
+      "match": [
+        "hybrid search"
+      ],
+      "lesson": "hybrid",
+      "idea": 0
+    },
+    {
+      "id": "rrf",
+      "name": "Reciprocal rank fusion",
+      "match": [
+        "(?:reciprocal )?rank fusion"
+      ],
+      "lesson": "hybrid",
+      "idea": 1
+    },
+    {
+      "id": "reranking",
+      "name": "Reranking",
+      "match": [
+        "rerank(?:er|ing)?"
+      ],
+      "lesson": "hybrid",
+      "idea": 2
+    },
+    {
+      "id": "cross-encoder",
+      "name": "Cross-encoder",
+      "match": [
+        "cross-encoders?"
+      ],
+      "lesson": "hybrid",
+      "idea": 2
+    },
+    {
+      "id": "citation",
+      "name": "Citation",
+      "match": [
+        "citations?"
+      ],
+      "lesson": "hybrid",
+      "idea": 4
+    },
+    {
+      "id": "rag",
+      "name": "RAG",
+      "match": [
+        "RAG"
+      ],
+      "lesson": "fine-tuning",
+      "idea": 0
+    },
+    {
+      "id": "test-set",
+      "name": "Test set (evaluation set)",
+      "match": [
+        "test sets?",
+        "evaluation sets?"
+      ],
+      "lesson": "evaluation",
+      "idea": 0
+    },
+    {
+      "id": "evaluation",
+      "name": "Evaluation",
+      "match": [
+        "evaluations?"
+      ],
+      "lesson": "evaluation",
+      "idea": 0
+    },
+    {
+      "id": "labelling",
+      "name": "Labelling",
+      "match": [
+        "labell?(?:ed|ing)"
+      ],
+      "not": [
+        "prompting"
+      ],
+      "lesson": "evaluation",
+      "idea": 1
+    },
+    {
+      "id": "kappa",
+      "name": "Cohen’s kappa",
+      "match": [
+        "Cohen[’']s kappa",
+        "kappa"
+      ],
+      "lesson": "evaluation",
+      "idea": 1
+    },
+    {
+      "id": "recall-at-k",
+      "name": "Recall@k",
+      "match": [
+        "recall@(?:k|\\d+)"
+      ],
+      "lesson": "evaluation",
+      "idea": 2
+    },
+    {
+      "id": "context-recall",
+      "name": "Context recall and context precision",
+      "match": [
+        "context recall",
+        "context precision"
+      ],
+      "lesson": "evaluation",
+      "idea": 2
+    },
+    {
+      "id": "faithfulness",
+      "name": "Faithfulness",
+      "match": [
+        "faithful(?:ness)?"
+      ],
+      "lesson": "evaluation",
+      "idea": 3
+    },
+    {
+      "id": "llm-judge",
+      "name": "LLM as a judge",
+      "match": [
+        "(?:LLM )?as a judge",
+        "judge model"
+      ],
+      "lesson": "evaluation",
+      "idea": 4
+    },
+    {
+      "id": "rubric",
+      "name": "Rubric",
+      "match": [
+        "rubrics?"
+      ],
+      "lesson": "evaluation",
+      "idea": 4
+    },
+    {
+      "id": "error-analysis",
+      "name": "Error analysis",
+      "match": [
+        "error analysis"
+      ],
+      "lesson": "evaluation",
+      "idea": 5
+    },
+    {
+      "id": "agent",
+      "name": "Agent",
+      "match": [
+        "agents?",
+        "agentic"
+      ],
+      "lesson": "tools",
+      "idea": 0
+    },
+    {
+      "id": "tool-calling",
+      "name": "Tool calling",
+      "match": [
+        "tool calls?",
+        "tool calling"
+      ],
+      "lesson": "tools",
+      "idea": 0
+    },
+    {
+      "id": "argument",
+      "name": "Argument",
+      "match": [
+        "arguments?"
+      ],
+      "not": [
+        "interview-behavioural"
+      ],
+      "lesson": "tools",
+      "idea": 2
+    },
+    {
+      "id": "step-limit",
+      "name": "Step limit",
+      "match": [
+        "step limits?"
+      ],
+      "lesson": "tools",
+      "idea": 4
+    },
+    {
+      "id": "workflow",
+      "name": "Workflow",
+      "match": [
+        "workflows?"
+      ],
+      "lesson": "workflows",
+      "idea": 0
+    },
+    {
+      "id": "prompt-chaining",
+      "name": "Prompt chaining",
+      "match": [
+        "prompt chaining",
+        "chaining"
+      ],
+      "lesson": "workflows",
+      "idea": 0
+    },
+    {
+      "id": "routing",
+      "name": "Routing",
+      "match": [
+        "routing"
+      ],
+      "lesson": "workflows",
+      "idea": 0
+    },
+    {
+      "id": "orchestrator",
+      "name": "Orchestrator",
+      "match": [
+        "orchestrators?"
+      ],
+      "lesson": "workflows",
+      "idea": 1
+    },
+    {
+      "id": "state",
+      "name": "State",
+      "lesson": "workflows",
+      "idea": 2
+    },
+    {
+      "id": "checkpoint",
+      "name": "Checkpoint",
+      "match": [
+        "checkpoint(?:s|er)?"
+      ],
+      "lesson": "workflows",
+      "idea": 2
+    },
+    {
+      "id": "langgraph",
+      "name": "LangGraph",
+      "match": [
+        "LangGraph"
+      ],
+      "lesson": "workflows",
+      "idea": 2
+    },
+    {
+      "id": "memory",
+      "name": "Short-term and long-term memory",
+      "match": [
+        "(?:short|long)-term memory"
+      ],
+      "lesson": "workflows",
+      "idea": 3
+    },
+    {
+      "id": "multi-agent",
+      "name": "Multi-agent system",
+      "match": [
+        "multi-agent"
+      ],
+      "lesson": "workflows",
+      "idea": 5
+    },
+    {
+      "id": "mcp",
+      "name": "MCP",
+      "match": [
+        "MCP",
+        "Model Context Protocol"
+      ],
+      "lesson": "mcp",
+      "idea": 0
+    },
+    {
+      "id": "mcp-parts",
+      "name": "Host, client and server (in MCP)",
+      "lesson": "mcp",
+      "idea": 0
+    },
+    {
+      "id": "json-rpc",
+      "name": "JSON-RPC",
+      "match": [
+        "JSON-RPC"
+      ],
+      "lesson": "mcp",
+      "idea": 0
+    },
+    {
+      "id": "stateless",
+      "name": "Stateless",
+      "match": [
+        "stateless"
+      ],
+      "lesson": "mcp",
+      "idea": 0
+    },
+    {
+      "id": "mcp-resource",
+      "name": "Resource (in MCP)",
+      "lesson": "mcp",
+      "idea": 1
+    },
+    {
+      "id": "stdio",
+      "name": "stdio",
+      "match": [
+        "stdio",
+        "standard (?:input|output|error)"
+      ],
+      "lesson": "mcp",
+      "idea": 2
+    },
+    {
+      "id": "oauth",
+      "name": "OAuth",
+      "match": [
+        "OAuth"
+      ],
+      "lesson": "mcp",
+      "idea": 4
+    },
+    {
+      "id": "tool-poisoning",
+      "name": "Tool poisoning",
+      "match": [
+        "tool poisoning"
+      ],
+      "lesson": "mcp",
+      "idea": 4
+    },
+    {
+      "id": "stt",
+      "name": "Speech to text",
+      "match": [
+        "speech to text",
+        "speech-to-text",
+        "speech recognition"
+      ],
+      "lesson": "voice",
+      "idea": 0
+    },
+    {
+      "id": "tts",
+      "name": "Text to speech",
+      "match": [
+        "text to speech",
+        "text-to-speech"
+      ],
+      "lesson": "voice",
+      "idea": 0
+    },
+    {
+      "id": "vad",
+      "name": "Voice activity detection",
+      "match": [
+        "voice activity detection"
+      ],
+      "lesson": "voice",
+      "idea": 1
+    },
+    {
+      "id": "turn-detection",
+      "name": "Turn detection",
+      "match": [
+        "turn detection"
+      ],
+      "lesson": "voice",
+      "idea": 1
+    },
+    {
+      "id": "barge-in",
+      "name": "Barge-in",
+      "match": [
+        "barge-in"
+      ],
+      "lesson": "voice",
+      "idea": 2
+    },
+    {
+      "id": "latency-budget",
+      "name": "Latency budget",
+      "match": [
+        "latency budgets?"
+      ],
+      "lesson": "voice",
+      "idea": 3
+    },
+    {
+      "id": "queue",
+      "name": "Queue",
+      "match": [
+        "queues?"
+      ],
+      "lesson": "pipelines",
+      "idea": 0
+    },
+    {
+      "id": "worker",
+      "name": "Worker",
+      "match": [
+        "workers?"
+      ],
+      "not": [
+        "workflows"
+      ],
+      "lesson": "pipelines",
+      "idea": 0
+    },
+    {
+      "id": "idempotent",
+      "name": "Idempotent",
+      "match": [
+        "idempotent"
+      ],
+      "lesson": "pipelines",
+      "idea": 1
+    },
+    {
+      "id": "transaction",
+      "name": "Transaction",
+      "match": [
+        "transactions?"
+      ],
+      "lesson": "pipelines",
+      "idea": 1
+    },
+    {
+      "id": "dead-letter",
+      "name": "Dead-letter queue",
+      "match": [
+        "dead-letter queues?"
+      ],
+      "lesson": "pipelines",
+      "idea": 2
+    },
+    {
+      "id": "poison",
+      "name": "Poison message",
+      "match": [
+        "poison messages?"
+      ],
+      "lesson": "pipelines",
+      "idea": 2
+    },
+    {
+      "id": "websocket",
+      "name": "WebSocket",
+      "match": [
+        "WebSockets?"
+      ],
+      "lesson": "pipelines",
+      "idea": 3
+    },
+    {
+      "id": "sse",
+      "name": "Server-sent events",
+      "match": [
+        "server-sent events",
+        "SSE"
+      ],
+      "lesson": "pipelines",
+      "idea": 3
+    },
+    {
+      "id": "object-storage",
+      "name": "Object storage",
+      "match": [
+        "object storage"
+      ],
+      "lesson": "pipelines",
+      "idea": 5
+    },
+    {
+      "id": "postgresql",
+      "name": "PostgreSQL",
+      "match": [
+        "PostgreSQL"
+      ],
+      "lesson": "pipelines",
+      "idea": 5
+    },
+    {
+      "id": "docker",
+      "name": "Docker",
+      "match": [
+        "Docker"
+      ],
+      "lesson": "deployment",
+      "idea": 0
+    },
+    {
+      "id": "dockerfile",
+      "name": "Dockerfile",
+      "match": [
+        "Dockerfiles?"
+      ],
+      "lesson": "deployment",
+      "idea": 0
+    },
+    {
+      "id": "image",
+      "name": "Image (in Docker)",
+      "match": [
+        "Docker images?",
+        "base image"
+      ],
+      "lesson": "deployment",
+      "idea": 0
+    },
+    {
+      "id": "container",
+      "name": "Container",
+      "match": [
+        "containers?"
+      ],
+      "lesson": "deployment",
+      "idea": 0
+    },
+    {
+      "id": "compose",
+      "name": "Docker Compose",
+      "match": [
+        "Docker Compose",
+        "Compose"
+      ],
+      "lesson": "deployment",
+      "idea": 1
+    },
+    {
+      "id": "kubernetes",
+      "name": "Kubernetes",
+      "match": [
+        "Kubernetes"
+      ],
+      "lesson": "deployment",
+      "idea": 1
+    },
+    {
+      "id": "ci",
+      "name": "CI/CD",
+      "match": [
+        "CI/CD",
+        "CI"
+      ],
+      "lesson": "deployment",
+      "idea": 2
+    },
+    {
+      "id": "registry",
+      "name": "Registry",
+      "match": [
+        "registry"
+      ],
+      "lesson": "deployment",
+      "idea": 3
+    },
+    {
+      "id": "staging",
+      "name": "Staging and production",
+      "match": [
+        "staging"
+      ],
+      "lesson": "deployment",
+      "idea": 4
+    },
+    {
+      "id": "rollback",
+      "name": "Roll back",
+      "match": [
+        "roll(?:ing)? back",
+        "rollback"
+      ],
+      "lesson": "deployment",
+      "idea": 4
+    },
+    {
+      "id": "health-check",
+      "name": "Health check",
+      "match": [
+        "health checks?"
+      ],
+      "lesson": "deployment",
+      "idea": 5
+    },
+    {
+      "id": "scaling",
+      "name": "Scaling",
+      "match": [
+        "scaling"
+      ],
+      "lesson": "deployment",
+      "idea": 5
+    },
+    {
+      "id": "trace",
+      "name": "Trace",
+      "match": [
+        "traces?",
+        "tracing"
+      ],
+      "not": [
+        "tools"
+      ],
+      "lesson": "observability",
+      "idea": 0
+    },
+    {
+      "id": "span",
+      "name": "Span",
+      "match": [
+        "spans?"
+      ],
+      "lesson": "observability",
+      "idea": 0
+    },
+    {
+      "id": "opentelemetry",
+      "name": "OpenTelemetry",
+      "match": [
+        "OpenTelemetry"
+      ],
+      "lesson": "observability",
+      "idea": 0
+    },
+    {
+      "id": "latency",
+      "name": "Latency",
+      "match": [
+        "latency"
+      ],
+      "lesson": "observability",
+      "idea": 2
+    },
+    {
+      "id": "percentile",
+      "name": "p50 and p95",
+      "match": [
+        "p50",
+        "p95"
+      ],
+      "lesson": "observability",
+      "idea": 2
+    },
+    {
+      "id": "prompt-injection",
+      "name": "Prompt injection",
+      "match": [
+        "prompt injections?"
+      ],
+      "lesson": "security",
+      "idea": 0
+    },
+    {
+      "id": "owasp",
+      "name": "OWASP",
+      "match": [
+        "OWASP"
+      ],
+      "lesson": "security",
+      "idea": 0
+    },
+    {
+      "id": "least-privilege",
+      "name": "Least privilege",
+      "match": [
+        "least privilege"
+      ],
+      "lesson": "security",
+      "idea": 1
+    },
+    {
+      "id": "confused-deputy",
+      "name": "Confused deputy",
+      "match": [
+        "confused deputy"
+      ],
+      "lesson": "security",
+      "idea": 2
+    },
+    {
+      "id": "sandbox",
+      "name": "Sandbox",
+      "match": [
+        "sandbox"
+      ],
+      "lesson": "security",
+      "idea": 3
+    },
+    {
+      "id": "personal-data",
+      "name": "Personal data",
+      "match": [
+        "personal data"
+      ],
+      "lesson": "security",
+      "idea": 4
+    },
+    {
+      "id": "masking",
+      "name": "Masking",
+      "match": [
+        "masking"
+      ],
+      "not": [
+        "transformers"
+      ],
+      "lesson": "security",
+      "idea": 4
+    },
+    {
+      "id": "guardrail",
+      "name": "Guardrail",
+      "match": [
+        "guardrails?"
+      ],
+      "lesson": "security",
+      "idea": 5
+    },
+    {
+      "id": "transformer",
+      "name": "Transformer",
+      "match": [
+        "transformers?"
+      ],
+      "lesson": "transformers",
+      "idea": 0
+    },
+    {
+      "id": "qkv",
+      "name": "Query, key and value",
+      "lesson": "transformers",
+      "idea": 0
+    },
+    {
+      "id": "matrix",
+      "name": "Matrix",
+      "match": [
+        "matri(?:x|ces)"
+      ],
+      "lesson": "transformers",
+      "idea": 0
+    },
+    {
+      "id": "softmax",
+      "name": "Softmax",
+      "match": [
+        "softmax"
+      ],
+      "lesson": "transformers",
+      "idea": 1
+    },
+    {
+      "id": "causal-mask",
+      "name": "Causal mask",
+      "match": [
+        "causal mask"
+      ],
+      "lesson": "transformers",
+      "idea": 1
+    },
+    {
+      "id": "multi-head",
+      "name": "Multi-head attention",
+      "match": [
+        "multi-head attention",
+        "attention heads?"
+      ],
+      "lesson": "transformers",
+      "idea": 2
+    },
+    {
+      "id": "residual",
+      "name": "Residual connection",
+      "match": [
+        "residual connections?"
+      ],
+      "lesson": "transformers",
+      "idea": 3
+    },
+    {
+      "id": "normalisation",
+      "name": "Normalisation (in a model)",
+      "match": [
+        "normali[sz]ation"
+      ],
+      "lesson": "transformers",
+      "idea": 3
+    },
+    {
+      "id": "feed-forward",
+      "name": "Feed-forward layer",
+      "match": [
+        "feed-forward(?: layers?)?"
+      ],
+      "lesson": "transformers",
+      "idea": 3
+    },
+    {
+      "id": "rope",
+      "name": "Rotary positions (RoPE)",
+      "match": [
+        "RoPE",
+        "rotary positions?"
+      ],
+      "lesson": "transformers",
+      "idea": 4
+    },
+    {
+      "id": "kv-cache",
+      "name": "KV cache",
+      "match": [
+        "KV cache"
+      ],
+      "lesson": "transformers",
+      "idea": 5
+    },
+    {
+      "id": "prompt-caching",
+      "name": "Prompt caching",
+      "match": [
+        "prompt caching"
+      ],
+      "lesson": "transformers",
+      "idea": 5
+    },
+    {
+      "id": "fine-tuning",
+      "name": "Fine-tuning",
+      "match": [
+        "fine-tun(?:e|ed|ing)"
+      ],
+      "lesson": "fine-tuning",
+      "idea": 0
+    },
+    {
+      "id": "lora",
+      "name": "LoRA",
+      "match": [
+        "LoRA"
+      ],
+      "lesson": "fine-tuning",
+      "idea": 2
+    },
+    {
+      "id": "qlora",
+      "name": "QLoRA",
+      "match": [
+        "QLoRA"
+      ],
+      "lesson": "fine-tuning",
+      "idea": 2
+    },
+    {
+      "id": "baseline",
+      "name": "Baseline",
+      "match": [
+        "baselines?",
+        "baselined"
+      ],
+      "lesson": "fine-tuning",
+      "idea": 4
+    },
+    {
+      "id": "forgetting",
+      "name": "Catastrophic forgetting",
+      "match": [
+        "catastrophic forgetting"
+      ],
+      "lesson": "fine-tuning",
+      "idea": 5
+    },
+    {
+      "id": "licence",
+      "name": "Licence",
+      "match": [
+        "licen[cs]es?"
+      ],
+      "lesson": "fine-tuning",
+      "idea": 6
+    },
+    {
+      "id": "gpu",
+      "name": "GPU",
+      "match": [
+        "GPUs?"
+      ],
+      "lesson": "serving",
+      "idea": 0
+    },
+    {
+      "id": "quantisation",
+      "name": "Quantisation",
+      "match": [
+        "quanti[sz]ation"
+      ],
+      "lesson": "serving",
+      "idea": 1
+    },
+    {
+      "id": "batching",
+      "name": "Batching",
+      "match": [
+        "(?:continuous )?batching"
+      ],
+      "lesson": "serving",
+      "idea": 2
+    },
+    {
+      "id": "throughput",
+      "name": "Throughput",
+      "match": [
+        "throughput"
+      ],
+      "lesson": "serving",
+      "idea": 2
+    },
+    {
+      "id": "vllm",
+      "name": "vLLM",
+      "match": [
+        "vLLM"
+      ],
+      "lesson": "serving",
+      "idea": 3
+    },
+    {
+      "id": "chat-template",
+      "name": "Chat template",
+      "match": [
+        "chat templates?"
+      ],
+      "lesson": "serving",
+      "idea": 3
+    },
+    {
+      "id": "self-hosted",
+      "name": "Hosted and self-hosted",
+      "match": [
+        "self-hosted"
+      ],
+      "lesson": "serving",
+      "idea": 4
+    }
+  ]
 }
