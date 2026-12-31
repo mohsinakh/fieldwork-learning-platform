@@ -111,6 +111,19 @@ for (const id of routeIds) {
   }
   lessonCount += lessons.length; routes.push(route);
 }
+// Each word needs a meaning in both languages, a working pattern and an idea that explains it.
+let wordCount = 0;
+for (const route of routes) {
+  const ids = new Set((route.words || []).map(word => word.id));
+  assert.equal(ids.size, (route.words || []).length, `Duplicate word in ${route.id}`);
+  for (const word of route.words || []) {
+    assert.ok(word.name && route.text.en.words[word.id] && route.text.hinglish.words[word.id], `Word ${word.id} needs a name and a meaning in both languages`);
+    assert.ok(route.text.en.lessons[word.lesson]?.learn?.[word.idea], `Word ${word.id} points to a missing idea`);
+    for (const spelling of word.match || []) new RegExp(`^(?:${spelling})$`);
+    wordCount++;
+  }
+  for (const lesson of route.lessons) for (const id of lesson.words || []) assert.ok(ids.has(id), `${route.id}/${lesson.id} uses the unknown word ${id}`);
+}
 // Links between routes and lessons must open a page that exists.
 for (const route of routes) for (const lesson of route.lessons) {
   for (const link of [lesson.help, ...(lesson.related || [])].filter(Boolean)) { const target = routes.find(entry => entry.id === link.route); assert.ok(target && (!link.lesson || target.lessons.some(entry => entry.id === link.lesson)), `${route.id}/${lesson.id} links to a missing page`); }
@@ -121,4 +134,4 @@ const studyLinks = ['https://github.com/mohsinakh/sketchspace', 'https://github.
 const publicContent = studyLinks.reduce((text, link) => text.replaceAll(link, ''), JSON.stringify({book,resources,languages,routes}).replaceAll('\\n', ' ')) + await readFile(resolve(root,'index.html'),'utf8');
 assert.ok(!/linkedin\.com\/in\/|github\.com\/|mailto:|[\w.+-]+@[\w.-]+\.[a-z]{2,}/i.test(publicContent), 'Personal profile or email found in public content');
 await access(resolve(root, 'assets/favicon.svg'));
-console.log(`Checked ${routeIds.length} career ${routeIds.length === 1 ? 'route' : 'routes'} with ${lessonCount} topics and ${diagramCount} diagrams, ${book.chapters.length} chapters, ${book.sources.length} source references, ${resources.length} resource files, both reading languages, and public content privacy.`);
+console.log(`Checked ${routeIds.length} career ${routeIds.length === 1 ? 'route' : 'routes'} with ${lessonCount} topics, ${diagramCount} diagrams and ${wordCount} explained words, ${book.chapters.length} chapters, ${book.sources.length} source references, ${resources.length} resource files, both reading languages, and public content privacy.`);

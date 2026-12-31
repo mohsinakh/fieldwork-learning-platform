@@ -262,6 +262,7 @@ document.addEventListener('change',event=>{
   if(el.id==='plan-date' && el.value){selectedDate=el.value;render();}
 
 });
+document.addEventListener('input',event=>handleRouteInput(event.target));
 document.addEventListener('submit',event=>{
   if(event.target.id==='global-search'){event.preventDefault();searchGuide(new FormData(event.target).get('q').trim());}
   if(event.target.id==='job-form'){event.preventDefault();saveJob(event.target);}

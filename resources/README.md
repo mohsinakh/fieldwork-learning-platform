@@ -16,6 +16,7 @@ Each route is one JSON file. The site builds its navigation link, home card, top
 | `text.en`, `text.hinglish` | Titles and all reading text, keyed by stage and lesson ID |
 | `map` | Optional. A diagram of the whole route, with its caption and steps in each language's `map` |
 | `links` | Optional. Study material for the whole route, with a `linksNote` in each language |
+| `words` | Optional. The technical words of the route, see below |
 
 A `topic` lesson needs `hours` and a `depth` of `deep`, `working` or `optional`. Its text has `title`, `summary`, `learn`, `enough`, `deeper`, `build` and `check`. To teach each point instead of only listing it, add `explain`: one entry for each `learn` item, in the same order, with a one or two sentence `brief` and a `full` list of paragraphs. Code examples are the same in both languages, so they go in the lesson's own `code` list, with an empty string where a point has none. An `interview` lesson needs `minutes`. Its text has `title`, `summary`, `sections`, `questions`, `example` and `check`. It can also have a `tool` with a `url` and an optional `source` link, and a `tool` title and text in each language, which adds a practice box above the questions. Keep interview questions in English in both languages, and translate the answers.
 
@@ -56,7 +57,23 @@ A diagram is rows of one to three boxes, and arrows between them:
 - Use `null` in a row to leave a place empty. `bands`, such as `[{"from": 0, "to": 1, "label": "Offline"}]`, shade a group of rows.
 - Labels are the same in both languages, so keep them short.
 
-`npm run check` reports labels that do not fit, arrows that cross a box, missing steps and links to pages that do not exist.
+## Explain technical words
+
+A route can hold a list of `words`. Every other text on the route then shows these words with dots under them, and a tap opens the meaning. The route page gets a "Look up a word" button that opens the full list, and the search finds the words too.
+
+```json
+{ "id": "cache", "name": "Cache", "match": ["Caches?", "caching"], "not": ["login"], "lesson": "parts", "idea": 2 }
+```
+
+- The meaning is in `text.en.words.cache` and `text.hinglish.words.cache`. Write one or two short sentences, and do not use another unexplained word in them.
+- `lesson` and `idea` say where the word is taught. "Read the full explanation" opens that idea. Counting starts at 0.
+- `match` lists the spellings to look for, as regular expressions. A spelling in capital letters, such as `REST`, matches only in capitals. Leave `match` out for a word that is only in the list.
+- `not` lists lessons where the same spelling means something else.
+- A lesson can have its own `words`, a short list of word IDs, nine at most. They appear as "Words to know first" at the top of the lesson.
+
+Each idea marks a word once, and never marks the word that it teaches itself.
+
+`npm run check` reports a word without a meaning in one of the languages, a word that points to a missing idea, labels that do not fit, arrows that cross a box, missing steps and links to pages that do not exist.
 
 ## Before you publish a change
 
