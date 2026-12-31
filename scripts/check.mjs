@@ -129,9 +129,9 @@ for (const route of routes) for (const lesson of route.lessons) {
   for (const link of [lesson.help, ...(lesson.related || [])].filter(Boolean)) { const target = routes.find(entry => entry.id === link.route); assert.ok(target && (!link.lesson || target.lessons.some(entry => entry.id === link.lesson)), `${route.id}/${lesson.id} links to a missing page`); }
   for (const [id, i] of lesson.patterns || []) assert.ok(route.text.en.lessons[id]?.explain?.[i]?.facts?.remember, `${route.id}/${lesson.id} names a missing pattern`);
 }
-// Study links on GitHub that are meant to be public. Any other profile or repository link fails the check.
+// Study links on GitHub that are meant to be public. Any other profile or repository link fails the check. GitHub's own documentation at docs.github.com is fine.
 const studyLinks = ['https://github.com/mohsinakh/sketchspace', 'https://github.com/karanpratapsingh/system-design', 'https://gist.github.com/jboner/2841832'];
 const publicContent = studyLinks.reduce((text, link) => text.replaceAll(link, ''), JSON.stringify({book,resources,languages,routes}).replaceAll('\\n', ' ')) + await readFile(resolve(root,'index.html'),'utf8');
-assert.ok(!/linkedin\.com\/in\/|github\.com\/|mailto:|[\w.+-]+@[\w.-]+\.[a-z]{2,}/i.test(publicContent), 'Personal profile or email found in public content');
+assert.ok(!/linkedin\.com\/in\/|(?<!docs\.)github\.com\/|mailto:|[\w.+-]+@[\w.-]+\.[a-z]{2,}/i.test(publicContent), 'Personal profile or email found in public content');
 await access(resolve(root, 'assets/favicon.svg'));
 console.log(`Checked ${routeIds.length} career ${routeIds.length === 1 ? 'route' : 'routes'} with ${lessonCount} topics, ${diagramCount} diagrams and ${wordCount} explained words, ${book.chapters.length} chapters, ${book.sources.length} source references, ${resources.length} resource files, both reading languages, and public content privacy.`);

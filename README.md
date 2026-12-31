@@ -10,6 +10,7 @@ Career routes that take you from the basics to interviews, and a job guide for t
 
 - **The AI engineer route.** [22 topics](https://mohsinakh.github.io/fieldwork-learning-platform/#route/ai-engineer) from Python basics to running AI in production. Each one explains every idea twice, a short version and a full explanation you can open, and says how many hours to plan, how deep to go and what to build. Lessons with technical terms start with the words to know first, and you can tap any of [208 technical words](https://mohsinakh.github.io/fieldwork-learning-platform/#route/ai-engineer/words) to see what it means.
 - **The system design route.** [47 lessons](https://mohsinakh.github.io/fieldwork-learning-platform/#route/system-design) for complete beginners and up. The first lesson explains in plain words what a server, a database, a cache and the other parts are. Then come networks, databases, services and security, always with why to add a part, what you gain and what it costs. After that there are 30 patterns to remember, designs for normal apps and AI systems, and case studies of a social feed, Netflix, Amazon and Uber. Every lesson has diagrams, and you can tap any of [189 technical words](https://mohsinakh.github.io/fieldwork-learning-platform/#route/system-design/words) to see what it means.
+- **The DevOps route.** [37 lessons](https://mohsinakh.github.io/fieldwork-learning-platform/#route/devops) on how code reaches users and keeps running. It starts with what a server, a build and a pipeline are, then covers Linux, Git, pipelines, containers, Kubernetes, the cloud, monitoring, incidents and security, always with why to use a part, what you gain and what it costs. After that there are 18 patterns to remember, five designs to build step by step, case studies of Amazon, Google and Netflix, the lessons of four famous outages, and interview practice. You can tap any of [148 technical words](https://mohsinakh.github.io/fieldwork-learning-platform/#route/devops/words) to see what it means.
 - **Interview rounds.** The AI engineer route ends with six lessons and 40 practice questions on projects, AI concepts, coding, system design, client cases and behavioural rounds. Suggested answers stay hidden until you open them.
 - **The job guide.** Eleven chapters with checklists that remember what you have done. You can search the text and switch language at any time.
 - **A chapter for freshers.** [Start here](https://mohsinakh.github.io/fieldwork-learning-platform/#booklet/fresher-actions) if you have no experience yet. It has introductions you can copy and a checklist for applying from your phone.
@@ -21,6 +22,8 @@ Career routes that take you from the basics to interviews, and a job guide for t
 ![The AI engineer route](docs/reader.png)
 
 ![A lesson in the system design route](docs/system-design.png)
+
+![A lesson in the DevOps route](docs/devops.png)
 
 ## Credits
 
