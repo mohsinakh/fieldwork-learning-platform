@@ -160,6 +160,14 @@ main { min-width: 0; padding: 28px 16px 120px; }
 .idea-example { margin-bottom: 14px; padding: 14px 16px 0; border-radius: 12px; background: var(--surface); }
 .facts { display: grid; gap: 12px; margin-top: 16px; padding: 16px; border-radius: 12px; background: var(--surface); }
 .facts dt { color: var(--accent); font-size: 1rem; font-weight: 600; }
+.word { min-height: 0; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; line-height: inherit; text-align: inherit; text-decoration: underline dotted var(--accent) 2px; text-underline-offset: 4px; cursor: pointer; }
+.word:hover { color: var(--accent); }
+.word-list { display: grid; gap: 14px; margin-top: 14px; }
+.words-first .word-list { padding: 18px; border-radius: 12px; background: var(--surface); }
+.word-list dt { font-weight: 600; }
+.word-list [hidden] { display: none; }
+.word-meaning { font-size: 1.125rem; }
+.word-filter { margin-top: 24px; }
 .table-wrap { margin-top: 16px; overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; font-size: 1rem; line-height: 1.45; }
 th, td { padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
@@ -263,6 +271,7 @@ dialog::backdrop { background: rgb(8 10 16 / .65); }
   .home-lower, .planner-grid { grid-template-columns: 1.5fr 1fr; gap: 56px; }
   dialog { padding: 28px; }
   .facts > div { display: grid; grid-template-columns: 8.5rem 1fr; gap: 16px; }
+  .word-list > div { display: grid; grid-template-columns: 11rem 1fr; gap: 16px; }
   .diagram { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 24px; align-items: center; padding: 20px; }
 }
 @media (min-width: 1000px) {

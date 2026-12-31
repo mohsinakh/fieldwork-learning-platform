@@ -4,6 +4,13 @@
 // translations; user-entered tasks, applications and form values are excluded.
 const interfaceHinglish = {
   "Skip to content": "Seedhe content par jao",
+  "Words to know first": "Pehle yeh words jaan lo",
+  "Tap any word with dots under it to see its meaning.": "Jis word ke neeche dots hain us par tap karo, matlab dikh jayega.",
+  "Look up a word": "Kisi word ka matlab dekho",
+  "All words, A to Z": "Saare words, A se Z",
+  "Every technical word on this route in plain language. Open a word to read more about it.": "Is route ka har technical word simple bhasha mein. Zyada padhne ke liye word kholo.",
+  "Find a word": "Word dhoondho",
+  "No word matches. Try fewer letters.": "Koi word nahi mila. Kam letters try karo.",
   "Main navigation": "Main navigation",
   "Applications": "Applications",
   "Study plan": "Study plan",
